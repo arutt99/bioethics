@@ -51,6 +51,7 @@ if (source.schemaVersion === 1) {
 need(source.schemaVersion === 2, "schemaVersion must be 2");
 need(/^[a-z0-9][a-z0-9-]*$/.test(source.id || ""), "id must use lowercase letters, numbers and hyphens");
 for (const k of ["version", "title", "items", "worksheet", "prompts"]) need(source[k], `missing "${k}"`);
+need(source.sequential === undefined || typeof source.sequential === "boolean", '"sequential" must be true or false');
 need(source.start || ((source.parts || []).length && source.parts.every((p) => p.start)), 'missing "start" (on the case, or on every part)');
 
 const KINDS = ["record", "person", "background", "policy"];
@@ -311,6 +312,8 @@ function assemble(part, partIndex) {
     version: source.version,
     title: source.title,
     versionNote: source.versionNote || null,
+    // Sections open one at a time, each once the earlier ones are complete.
+    sequential: source.sequential === true,
     start: (part && part.start) || source.start,
     caseFile: (part && part.caseFile) || source.caseFile || null,
     part: part

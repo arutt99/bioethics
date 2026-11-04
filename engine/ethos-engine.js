@@ -72,6 +72,7 @@
       lists: {},
       restated: {},
       position: {},
+      reached: {},
       updated: null,
     };
   }
@@ -345,6 +346,52 @@
     return answered ? "In progress" : "Not started";
   }
 
+  // ---------- Sequential cases ----------
+  // With "sequential: true", a section opens once every earlier section is complete, and
+  // stays open after that (state.reached), so editing an earlier answer never locks work.
+
+  var SEQUENTIAL = !!CASE.sequential;
+
+  // Done enough to open the next section: every required answer is written.
+  function sectionDone(section) {
+    var st = sectionStatus(section);
+    if (st === null || st === "Complete") return true;
+    if (st === "In progress") return false;
+    var ids = sectionPrompts(section);
+    return ids.length > 0 && !ids.some(function (id) {
+      return PROMPTS[id] && isRequired(PROMPTS[id]);
+    });
+  }
+
+  // Marks newly opened sections and returns the ones opened by this call.
+  function updateReached() {
+    var opened = [];
+    if (!SEQUENTIAL) return opened;
+    for (var i = 0; i < SECTIONS.length; i++) {
+      var id = SECTIONS[i].id;
+      if (!state.reached[id]) {
+        state.reached[id] = true;
+        if (i > 0) opened.push(SECTIONS[i]);
+      }
+      if (!sectionDone(SECTIONS[i])) break;
+    }
+    if (opened.length) save();
+    return opened;
+  }
+
+  function isOpen(section) {
+    return !SEQUENTIAL || !!state.reached[section.id];
+  }
+
+  // The furthest section a student can work in.
+  function latestOpen() {
+    var last = SECTIONS[0];
+    SECTIONS.forEach(function (s) {
+      if (isOpen(s)) last = s;
+    });
+    return last;
+  }
+
   function allMissing() {
     var out = [];
     SECTIONS.forEach(function (s) {
@@ -369,6 +416,7 @@
   }
 
   function go(view, focusTarget) {
+    view = allowedView(view);
     trackReturn(currentView(), view);
     state.position[POSITION] = view;
     // Remember the last place worked on, for "Continue where you left off".
@@ -382,6 +430,14 @@
       if (focusTarget) target.scrollIntoView({ block: "center" });
       else window.scrollTo(0, 0);
     }
+  }
+
+  // A locked section, reached by a saved position or an old link, shows the latest open one.
+  function allowedView(view) {
+    if (view.indexOf("ws:") !== 0) return view;
+    var i = sectionIndex(view.slice(3));
+    if (i === -1 || isOpen(SECTIONS[i])) return view;
+    return "ws:" + latestOpen().id;
   }
 
   // Leaving a worksheet step for the case file remembers the step and the last field
@@ -431,6 +487,11 @@
   }
 
   function goToPrompt(section, promptId) {
+    if (!isOpen(section)) {
+      // Missing answers in a locked section: start with what's missing where the student is.
+      section = latestOpen();
+      promptId = missingIn(section)[0];
+    }
     go("ws:" + section.id);
     var field = main.querySelector('.field[data-prompt="' + promptId + '"]');
     if (!field) return;
@@ -465,6 +526,12 @@
   }
 
   function renderNav() {
+    var opened = updateReached();
+    if (opened.length && currentView().indexOf("ws:") === 0) {
+      var hint = main.querySelector(".next-status");
+      if (hint) hint.textContent = "";
+      announce((FILE_STEP ? "Step " : "Section ") + outlineNumber(opened[0].id) + ", " + opened[0].title + ", is now open.");
+    }
     nav.textContent = "";
     var view = currentView();
     nav.appendChild(el("h2", { text: "Consultation" }));
@@ -495,6 +562,11 @@
         node = el("div", { className: "step locked" }, [
           el("span", { className: "num", text: String(o.number), "aria-hidden": "true" }),
           el("span", null, [o.title, el("span", { className: "status", text: status })]),
+        ]);
+      } else if (!isOpen(SECTIONS[i])) {
+        node = el("div", { className: "step locked" }, [
+          el("span", { className: "num", text: String(o.number), "aria-hidden": "true" }),
+          el("span", null, [o.title, el("span", { className: "status", text: "Locked: opens when the earlier " + (FILE_STEP ? "steps are" : "sections are") + " complete" })]),
         ]);
       } else {
         var st = sectionStatus(SECTIONS[i]);
@@ -1560,7 +1632,9 @@
   // ---------- Page views ----------
 
   function render() {
-    var view = currentView();
+    updateReached();
+    var view = allowedView(currentView());
+    state.position[POSITION] = view;
     syncOptionPrompts();
     // Opening an item marks it before the navigation column counts it.
     if (view.indexOf("item:") === 0 && ITEMS[view.slice(5)] && !state.opened[view.slice(5)]) {
@@ -1658,6 +1732,7 @@
         className: "btn",
         text: next ? "Next: " + next.title : PART && !PART.last ? "Save your " + PART.label + " record" : "Review and download your report",
         onclick: function () {
+          if (next && SEQUENTIAL && !isOpen(next)) return blockNext(section, next);
           go(next ? "ws:" + next.id : "report");
         },
       })
@@ -1672,7 +1747,59 @@
         },
       })
     );
+    if (SEQUENTIAL && next) main.appendChild(el("p", { className: "status-message next-status" }));
     main.appendChild(el("div", { className: "actions" }, buttons));
+  }
+
+  // In a sequential case, "Next" points to what's still missing instead of moving on.
+  function blockNext(section, next) {
+    // The unfinished section may be an earlier one, if an answer there was erased.
+    var stuck = section;
+    for (var k = 0; k < sectionIndex(next.id); k++) {
+      if (!sectionDone(SECTIONS[k])) {
+        stuck = SECTIONS[k];
+        break;
+      }
+    }
+    if (stuck !== section) {
+      var hint = main.querySelector(".next-status");
+      var where = (FILE_STEP ? "Step " : "Section ") + outlineNumber(stuck.id) + ", “" + stuck.title + "”";
+      var text = "An earlier answer is missing. Finish " + where + ", to open “" + next.title + "”.";
+      if (hint) {
+        hint.textContent = text + " ";
+        hint.appendChild(
+          el("button", {
+            type: "button",
+            className: "link-button",
+            text: "Go to " + stuck.title,
+            onclick: function () {
+              goToPrompt(stuck, missingIn(stuck)[0]);
+            },
+          })
+        );
+      }
+      announce(text);
+      return;
+    }
+    var missing = missingIn(section);
+    var first = null;
+    missing.forEach(function (id) {
+      var field = main.querySelector('.field[data-prompt="' + id + '"]');
+      if (!field) return;
+      field.hidden = false;
+      fieldError(field, "This answer is required.");
+      first = first || field;
+    });
+    var msg = "Answer the required " + (missing.length === 1 ? "question" : "questions") + " in this " + (FILE_STEP ? "step" : "section") + " to open “" + next.title + "”.";
+    var status = main.querySelector(".next-status");
+    if (status) status.textContent = msg;
+    announce(msg);
+    var target = first && document.getElementById(domId(first.getAttribute("data-prompt")));
+    if (target && target.tagName === "FIELDSET") target = target.querySelector("input") || target;
+    if (target) {
+      target.focus();
+      target.scrollIntoView({ block: "center" });
+    }
   }
 
   // ---------- Footer: clear saved answers ----------

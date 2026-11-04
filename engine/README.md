@@ -74,6 +74,7 @@ A case file is an ES module (`export default { ... }`) or JSON.
 | `schemaVersion` | `2` |
 | `id`, `version`, `title` | Stable lowercase id; version string shown in reports |
 | `versionNote` | Optional banner on the opening screen (for drafts) |
+| `sequential` | Optional. `true` opens worksheet sections one at a time: each opens once every earlier section has all its required answers, and stays open after that, so editing an earlier answer never locks later work. Locked sections show as "Locked" in the navigation column, and Next points out what's missing instead of moving on. The case file and the Report page are always open. Default `false`: any order |
 | `start` | Opening screen: `heading`, `lead`, `startLabel` (default "Open the case file"), `sections[]`. Can be set per part instead |
 | `caseFile` | Optional `{ heading, intro[], step, navLabel }`. `heading` and `intro` appear above the tiles (for example, roundtable instructions). `step` makes the case file a numbered step; `navLabel` is its name in the navigation column. Can be set per part |
 | `items` | The case file: `{ id: item }`. See below |
@@ -205,6 +206,7 @@ Some cases ask students to answer specific questions instead of working through 
 - **Explain terms where they're needed.** A `concepts` block in the section holds short, expandable definitions (autonomy, paternalism, capacity).
 - **Bracket the case.** A quick first-reaction `choice` before the questions, and a `trajectory` block at the end, show students their first and final views side by side.
 - **End with a decision.** A `choice` with a fixed option set, a required defense and an objection, then a `perspectives` block that opens only once they've chosen.
+- **One question at a time.** Set `sequential: true` so each question opens only after the earlier ones are answered. Answered questions stay open.
 - **Individual work.** Relabel the name fields the engine adds for teams: `"team.name": { type: "text", label: "Your name", shortLabel: "Name" }`. The report and Word export use each field's `shortLabel`.
 
 ```js
@@ -213,6 +215,7 @@ export default {
   id: "my-question-set",
   version: "0.1-draft",
   title: "My Question Set",
+  sequential: true,
   start: { heading: "My Question Set", lead: "...", sections: [{ heading: "What you will do", paragraphs: ["Read the case file, then answer four questions in any order."] }] },
   items: { /* the case restated as records and people, plus background */ },
   worksheet: [
