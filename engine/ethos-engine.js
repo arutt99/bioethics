@@ -839,7 +839,7 @@
         el("div", { className: "callout" }, [
           el("p", {
             text:
-              "This comparison opens after you choose your recommendation" +
+              "This comparison opens after you make your choice" +
               (where ? " in “" + where.title + "”." : "."),
           }),
         ])
@@ -848,7 +848,7 @@
     }
     nodes = nodes.concat(paragraphs(block.intro));
     var body = perspectiveBody;
-    nodes.push(el("div", { className: "card" }, [el("h4", { text: "Your recommendation: " + mine.title })].concat(body(mine))));
+    nodes.push(el("div", { className: "card" }, [el("h4", { text: "Your choice: " + mine.title })].concat(body(mine))));
     nodes.push(el("h4", { text: "The other options" }));
     opts.forEach(function (opt) {
       if (opt.id === mine.id) return;
@@ -1289,6 +1289,9 @@
       part: PART ? PART.label : null,
       team: value("team.name"),
       members: value("team.members"),
+      // A case can relabel these, for example "Name" for individual work.
+      teamLabel: (PROMPTS["team.name"] && PROMPTS["team.name"].shortLabel) || "Team",
+      membersLabel: (PROMPTS["team.members"] && PROMPTS["team.members"].shortLabel) || "Members",
       date: new Date().toLocaleString(),
       missingCount: allMissing().length,
       sections: sections,
@@ -1365,9 +1368,9 @@
     var meta = el("dl", null, [
       el("dt", { text: "Case" }),
       el("dd", { text: model.caseTitle + " (version " + model.version + ")" + (model.part ? ", " + model.part : "") }),
-      el("dt", { text: "Team" }),
+      el("dt", { text: model.teamLabel }),
       el("dd", { text: model.team || "Not given" }),
-      el("dt", { text: "Members" }),
+      el("dt", { text: model.membersLabel }),
       el("dd", { text: model.members || "Not given" }),
       el("dt", { text: "Prepared" }),
       el("dd", { text: model.date }),

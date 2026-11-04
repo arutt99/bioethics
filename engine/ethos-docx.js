@@ -53,8 +53,8 @@
     body.push(para("Title", run(m.title)));
     var meta = [
       ["Case", m.caseTitle + " (version " + m.version + ")" + (m.part ? ", " + m.part : "")],
-      ["Team", m.team || "Not given"],
-      ["Members", m.members || "Not given"],
+      [m.teamLabel || "Team", m.team || "Not given"],
+      [m.membersLabel || "Members", m.members || "Not given"],
       ["Exported", m.date],
     ];
     meta.forEach(function (row) {

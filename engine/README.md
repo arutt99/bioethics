@@ -195,3 +195,64 @@ export default {
 ```
 
 For a follow-up, add a later part whose case file holds a record of what happened ("Six weeks later") and a worksheet section with `step: 6` titled "Assess the consequences". It carries the action plan forward and asks how things went, judged against the plan.
+
+## Skeleton for a question set
+
+Some cases ask students to answer specific questions instead of working through all six steps. Leave out `caseFile.step`, `options` blocks, `dissent` and `consultNote`, and make each question a worksheet section. The navigation column numbers the sections, and the report and Word export follow the same order.
+
+- **One prompt per question mark.** Split compound source questions ("Is it ever right…? If so, is this such a case?") into separate prompts, so students answer every part.
+- **Anchor each question in the text.** A `quote` block at the top of the section restates the passage the question is about, and an `items` block links the case-file items that help most.
+- **Explain terms where they're needed.** A `concepts` block in the section holds short, expandable definitions (autonomy, paternalism, capacity).
+- **Bracket the case.** A quick first-reaction `choice` before the questions, and a `trajectory` block at the end, show students their first and final views side by side.
+- **End with a decision.** A `choice` with a fixed option set, a required defense and an objection, then a `perspectives` block that opens only once they've chosen.
+- **Individual work.** Relabel the name fields the engine adds for teams: `"team.name": { type: "text", label: "Your name", shortLabel: "Name" }`. The report and Word export use each field's `shortLabel`.
+
+```js
+export default {
+  schemaVersion: 2,
+  id: "my-question-set",
+  version: "0.1-draft",
+  title: "My Question Set",
+  start: { heading: "My Question Set", lead: "...", sections: [{ heading: "What you will do", paragraphs: ["Read the case file, then answer four questions in any order."] }] },
+  items: { /* the case restated as records and people, plus background */ },
+  worksheet: [
+    { id: "first", title: "Your first reaction", blocks: [{ type: "prompts", ids: ["first-view", "first-why"] }] },
+    {
+      id: "q1",
+      title: "Judging competence",
+      blocks: [
+        { type: "quote", paragraphs: ["The passage from the case this question is about."], source: "From the case" },
+        { type: "concepts", heading: "Key ideas", items: [{ title: "Capacity", paragraphs: ["..."] }] },
+        { type: "items", heading: "Useful for this question", ids: ["consult"] },
+        { type: "prompts", ids: ["q1-how", "q1-when"] },
+      ],
+    },
+    /* one section per question ... */
+    {
+      id: "decision",
+      title: "Continue or stop?",
+      blocks: [
+        { type: "prompts", ids: ["decision", "why", "objection"] },
+        { type: "perspectives", heading: "How the options compare", prompt: "decision" },
+      ],
+    },
+    {
+      id: "reflect",
+      title: "Looking back",
+      blocks: [
+        { type: "trajectory", heading: "Your first reaction and your final answer", steps: [{ label: "First reaction", ids: ["first-view", "first-why"] }, { label: "Final answer", ids: ["decision", "why"] }] },
+        { type: "prompts", ids: ["reflect-change"] },
+      ],
+    },
+  ],
+  prompts: {
+    "team.name": { type: "text", label: "Your name", shortLabel: "Name" },
+    "first-view": { type: "choice", options: "decision", label: "Your first reaction: what should happen?", shortLabel: "First reaction", required: true },
+    decision: { type: "choice", options: "decision", label: "What should happen?", shortLabel: "Decision", required: true },
+    /* first-why, q1-how, q1-when, why, objection, reflect-change ... */
+  },
+  optionSets: { decision: [{ id: "continue", title: "Continue", description: "..." }, { id: "stop", title: "Stop", description: "..." }] },
+  perspectives: { continue: { addresses: ["..."], leavesOpen: ["..."] }, stop: { addresses: ["..."], leavesOpen: ["..."] } },
+  report: { title: "Case answers", filename: "my-question-set-answers.html", sections: [{ title: "First reaction", ids: ["first-view", "first-why"] } /* one per question */] },
+};
+```
