@@ -26,18 +26,23 @@ node tools/migrate-case.mjs ~/ETHOS-private/cases/nurse-code.mjs ~/ETHOS-private
 
 The converter turns stakeholders into people in the case file, evidence cards into records, and stages into worksheet sections. It prints a list of things to review by hand, including adding medical background items.
 
-## The six-step method
+## The five questions
 
-Cases follow the method students use to solve cases:
+Cases follow the five questions students use in *Bedside Judgment* to work through a hard case:
 
-1. Identify the moral problem
-2. Gather relevant information (the case file)
-3. Identify the available options and their likely consequences
-4. Identify and evaluate arguments for and against the options
-5. Choose a course of action and defend it
-6. Carry out the chosen action and assess its consequences
+1. What exactly is being decided, and who gets to decide?
+2. What are we actually disagreeing about?
+3. What reasons are being given, and what rule connects each to its conclusion?
+4. What's the strongest case for the other side, and where could each argument break?
+5. What should be done, what does that still owe the people it goes against, and what would change my mind?
 
-Set `caseFile.step: 2` and the navigation column becomes a numbered list of steps, with the case file in second place. Write the other five steps as worksheet sections. A skeleton is at the end of this file.
+Write one worksheet section per question, and set `labels: { worksheet: "The five questions", section: "Question" }`. The navigation column then lists Question 1 to Question 5, with the case file above them. The case file is not a numbered step: students open it whenever a question sends them looking, most often in question 2 (is this a disagreement about a fact?) and question 4 (what fact would break this argument?). A skeleton is at the end of this file.
+
+Earlier cases used a six-step method with the case file as step 2 (`caseFile.step: 2`). The engine still builds them, but new cases should follow the five questions. A case can use `labels` or `caseFile.step`, not both.
+
+### Fitting a case into 50 to 60 minutes
+
+A consult day gives a case 50 to 60 minutes of a 75-minute session. Keep the case file to about 8 to 10 items, so a committee of four or five can split them two each and report back in about 15 minutes. Mark as required only the answers the debrief depends on.
 
 ## What students see
 
@@ -47,15 +52,15 @@ A page has two areas, and students move between them freely:
 
 - **Case file.** Numbered tiles grouped into *Records and documents*, *People involved*, *Medical background*, and *Policies, codes and law*. Students open any tile in any order; nothing is required. Each tile shows whether it has been opened. People have expandable interview questions. Every item has an optional notes box, and any notes appear at the end of the report.
 - **Worksheet.** The written sections. Students can answer them in any order. The navigation column shows each section as Not started, In progress, or Complete.
-- **Their own options.** In step 3, students list the options they can see (two to start, with Add and Remove) and write the likely consequences of each. Step 4 shows each named option again for arguments for and against. In step 5 they choose from their own list. The options you wrote for the case appear only after they choose, as "Options others have considered."
+- **Their own options.** In question 1, students list the real options (two to start, with Add and Remove) and write the likely consequences of each. Question 3 shows each named option again for the reasons for and against it. In question 5 they choose from their own list. The options you wrote for the case appear only after they choose, as "Options others have considered."
 
 The **Report** page lists any missing required answers (each one links to its field), then shows a preview with Download and Print or save as PDF. Students can download an incomplete report; it says how many answers were missing.
 
 Other behavior:
 
 - **Export to Word** sits in the header, which stays at the top of the screen on every page. At any point it saves everything entered so far as a `.docx` file for uploading to the LMS. The file is named after the report (`report.filename` with `.docx`) and has a letterhead, case details, and every report section as a real Word heading. If required answers are still missing, it is marked as work in progress. The file is built in the browser, with no library or network, so the page's security policy is unchanged.
-- The report and the Word export never leave work out. Any answer a case's report outline doesn't list appears at the end under "Also recorded", by step.
-- Students can open the case file from any step, through the navigation column or the Back to the case file button. When they came from a step, the case file and every item offer **Return to Step N**, which takes them back to the box they were last writing in. Answers are kept throughout.
+- The report and the Word export never leave work out. Any answer a case's report outline doesn't list appears at the end under "Also recorded", by section.
+- Students can open the case file from any question, through the navigation column or the Back to the case file button. When they came from a question, the case file and every item offer **Return to Question N** (**Return to Step N** in a six-step case), which takes them back to the box they were last writing in. Answers are kept throughout.
 - Item numbers follow release order and never change between parts, so you can say "Ana takes items 1 to 3" at a roundtable.
 - In a later part, the case file keeps every earlier item and adds the new ones at the top under **New in Part 2**, with a New tag.
 - Answers autosave to `localStorage` on this device, under one key per case. Parts of the same case share that key, so Part 2 picks up Part 1 answers in the same browser. If they are missing, Part 2 asks students to restate them, and the report says the answers were restated.
@@ -75,9 +80,10 @@ A case file is an ES module (`export default { ... }`) or JSON.
 | `id`, `version`, `title` | Stable lowercase id; version string shown in reports |
 | `versionNote` | Optional banner on the opening screen (for drafts) |
 | `start` | Opening screen: `heading`, `lead`, `startLabel` (default "Open the case file"), `sections[]`. Can be set per part instead |
-| `caseFile` | Optional `{ heading, intro[], step, navLabel }`. `heading` and `intro` appear above the tiles (for example, roundtable instructions). `step` makes the case file a numbered step; `navLabel` is its name in the navigation column. Can be set per part |
+| `labels` | Optional `{ worksheet, section }`: the worksheet's name in the navigation column and the name of one section. For the five questions: `{ worksheet: "The five questions", section: "Question" }` |
+| `caseFile` | Optional `{ heading, intro[], step, navLabel }`. `heading` and `intro` appear above the tiles (for example, roundtable instructions). `step` makes the case file a numbered step (six-step cases only); `navLabel` is its name in the navigation column. Can be set per part |
 | `items` | The case file: `{ id: item }`. See below |
-| `worksheet` | Written sections: `[{ id, title, introduction[], blocks[], step }]`. Sections are numbered in order; `step` repeats an earlier number, for a follow-up such as "6 Assess the consequences" in a later part. Use it only on the last sections |
+| `worksheet` | Written sections: `[{ id, title, introduction[], blocks[], step }]`. Sections are numbered in order; `step` repeats an earlier number, for a follow-up such as a second Question 5 in a later part. Use it only on the last sections |
 | `prompts` | `{ id: { type: textarea\|text\|choice\|listChoice, label, shortLabel, help, required, requiredIf: { prompt, equals }, options, restateLabel, rows } }`. `team.name` and `team.members` are added if missing. A `requiredIf` prompt appears only when its condition holds. If a student changes the choice after writing, the text stays on screen, labelled as left out of the report |
 | `optionSets` | `{ name: [{ id, title, description }] }` |
 | `perspectives` | `{ optionId: { addresses[], leavesOpen[] } }`, shown in a `perspectives` block |
@@ -129,14 +135,14 @@ dementia: {
 | Block | Contents |
 | --- | --- |
 | `options` | Students list their own options. `{ id, heading, intro[], fields[{ key, label, help }], min (default 2), max (default 6), required, addLabel, reportLabel, nameLabel, nameHelp }`. An option is a course of action someone in the case could take, such as "tell the truth" or "shade the truth". Each one has a name plus these fields. The name's help text defaults to "A course of action someone in the case could take, in a few words." Set `nameHelp` to give a case-specific example |
-| `optionFields` | More fields for each named option from an `options` block, in a later step. `{ list, heading, intro[], fields[{ key, label }], required }` |
-| `dissent` | The committee vote. Write just `{ type: "dissent" }`, usually in step 5. Students choose Unanimous or Not unanimous. Not unanimous opens a required **Minority view**: the dissenting position, its strongest reason, and what would change the majority's mind. Optional `heading`, `intro`, `required` |
-| `consultNote` | The note the committee leaves in the chart for the clinician who asked, usually in step 6. `{ to, from, re, wordLimit, heading, intro, fields, required }`. `to` is the requesting clinician (for example "Dr. A. Rivera, attending"); `from` defaults to "Clinical Ethics Committee" plus the team name; `re` defaults to the case title. The default fields are ethical question, relevant facts, recommendation, reasons, and next steps and follow-up. A word count guides length (default 250 words) but never blocks |
+| `optionFields` | More fields for each named option from an `options` block, in a later section. `{ list, heading, intro[], fields[{ key, label }], required }` |
+| `dissent` | The committee vote. Write just `{ type: "dissent" }`, usually in question 5. Students choose Unanimous or Not unanimous. Not unanimous opens a required **Minority view**: the dissenting position, its strongest reason, and what would change the majority's mind. Optional `heading`, `intro`, `required` |
+| `consultNote` | The note the committee leaves in the chart for the clinician who asked, usually in question 5. `{ to, from, re, wordLimit, heading, intro, fields, required }`. `to` is the requesting clinician (for example "Dr. A. Rivera, attending"); `from` defaults to "Clinical Ethics Committee" plus the team name; `re` defaults to the case title. The default fields follow the four-part recommendation: ethical question, relevant facts, recommendation, why this recommendation, what it still owes, and next steps and follow-up (including what would change the recommendation). A word count guides length (default 250 words) but never blocks |
 | `perspectives` | Either `{ heading, intro[], prompt }` for a `choice` prompt (shows the chosen option and the rest), or `{ heading, intro[], after, options }` to show an option set only once the prompt named by `after` is answered |
 
 A `listChoice` prompt (`{ type: "listChoice", list: "<options block id>" }`) offers the student's own named options as radio buttons. A case can have one `dissent` and one `consultNote`. Both always reach the report without being listed: the consult note opens the report of its part and the final report, and the committee vote closes them. List their ids in a report section yourself (`committee.vote`, `committee.dissent`, `note.question`, and so on) to place them elsewhere.
 
-An `options` block, its `optionFields`, and any `listChoice` from it must be in the same part, and a `listChoice` can't be carried forward. Carry forward the written defense instead. So split a case into parts before step 3 or after step 5, not in between.
+An `options` block, its `optionFields`, and any `listChoice` from it must be in the same part, and a `listChoice` can't be carried forward. Carry forward the written defense instead. Because the option list is made in question 1 and chosen from in question 5, split a case into parts only after question 5. A two-part case runs all five questions to a provisional recommendation in Part 1. Part 2 adds the new information, asks question 4 again (does the new information break any argument?), and asks for a final recommendation in writing, with the provisional one carried forward.
 
 Use stable prompt ids. Answers are saved by id, so renaming a label is safe but reusing an id for a different question attaches old answers to it.
 
@@ -144,7 +150,7 @@ Use stable prompt ids. Answers are saved by id, so renaming a label is safe but 
 
 A later part adds items to the case file. It doesn't have to change anyone's mind: most of the time it's simply more to weigh, such as a new person to hear from, a document, or a changed constraint. Write the prompt so that keeping a view is as acceptable as changing it, for example: "Does the new information change your recommendation, or how you would carry it out? It's fine if it doesn't. Explain why."
 
-## Skeleton for the six-step method
+## Skeleton for the five questions
 
 ```js
 export default {
@@ -152,46 +158,104 @@ export default {
   id: "my-case",
   version: "0.1-draft",
   title: "My Case",
-  caseFile: { step: 2, navLabel: "Gather relevant information", heading: "Gather relevant information" },
-  items: { /* records, people, medical background, policies */ },
+  labels: { worksheet: "The five questions", section: "Question" },
+  caseFile: {
+    heading: "Case file",
+    intro: ["Split the items among the committee, read them, and report back. Come back here whenever a question sends you looking."],
+  },
+  items: { /* about 8 to 10: records, people, medical background, policies */ },
   worksheet: [
-    { id: "problem", title: "Identify the moral problem", blocks: [{ type: "prompts", ids: ["problem", "initial-view"] }] },
     {
-      id: "options",
-      title: "Identify the options and their likely consequences",
-      blocks: [{ type: "options", id: "opts", intro: ["List every course of action you can see, including ones you'd reject."], nameHelp: "For example: tell the truth, or shade the truth.", fields: [{ key: "consequences", label: "Likely consequences" }] }],
-    },
-    {
-      id: "arguments",
-      title: "Evaluate arguments for and against",
-      blocks: [{ type: "optionFields", list: "opts", fields: [{ key: "for", label: "Arguments for" }, { key: "against", label: "Arguments against" }] }],
-    },
-    {
-      id: "choose",
-      title: "Choose a course of action and defend it",
+      id: "q1",
+      title: "What exactly is being decided, and who gets to decide?",
+      introduction: ["Name the real options, which are often more than the two people are arguing about."],
       blocks: [
-        { type: "prompts", ids: ["choice", "defense", "objection"] },
-        { type: "dissent" },
-        { type: "perspectives", heading: "Options others have considered", after: "choice", options: "case-options" },
+        { type: "prompts", ids: ["decision", "deciders", "initial-view"] },
+        {
+          type: "options",
+          id: "opts",
+          heading: "The real options",
+          intro: ["List every course of action you can see, including ones you'd reject."],
+          nameHelp: "For example: stop dialysis, change the schedule, or try dialysis at home.",
+          fields: [{ key: "consequences", label: "Likely consequences" }],
+        },
       ],
     },
     {
-      id: "act",
-      title: "Carry out the chosen action",
+      id: "q2",
+      title: "What are we actually disagreeing about?",
+      introduction: ["Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, what matters most by argument, and who decides by law, policy, or the patient's own authority."],
+      blocks: [{ type: "prompts", ids: ["disagreements"] }],
+    },
+    {
+      id: "q3",
+      title: "What reasons are being given, and what rule connects each to its conclusion?",
       blocks: [
+        {
+          type: "optionFields",
+          list: "opts",
+          intro: ["For each option, give the grounds (the facts offered) and the warrant (the rule that connects them to the option)."],
+          fields: [{ key: "for", label: "Reasons for" }, { key: "against", label: "Reasons against" }],
+        },
+        { type: "prompts", ids: ["warrant"] },
+      ],
+    },
+    {
+      id: "q4",
+      title: "What's the strongest case for the other side, and where could each argument break?",
+      blocks: [{ type: "prompts", ids: ["strongest", "breaks"] }],
+    },
+    {
+      id: "q5",
+      title: "What should be done, what does that still owe the people it goes against, and what would change my mind?",
+      introduction: ["Choose from your own options, then write the consult note. Its last three parts are the rest of question 5: why the recommendation wins, what it still owes, and what would change it."],
+      blocks: [
+        { type: "prompts", ids: ["choice"] },
+        { type: "dissent" },
         { type: "consultNote", to: "Dr. A. Rivera, attending physician, 4 West" },
-        { type: "prompts", ids: ["plan", "watch-for"] },
+        { type: "perspectives", heading: "Options others have considered", after: "choice", options: "case-options" },
       ],
     },
   ],
   prompts: {
-    choice: { type: "listChoice", list: "opts", label: "Which of your options do you choose?", shortLabel: "Chosen option", required: true },
-    plan: { type: "textarea", label: "Who does what first, and what could go wrong?", shortLabel: "Action plan", required: true },
-    "watch-for": { type: "textarea", label: "How will you know whether it worked, and what would make you revisit the decision?", shortLabel: "What to watch for", required: true },
-    /* problem, initial-view, defense, objection ... */
+    decision: { type: "textarea", label: "What exactly has to be decided, and by when?", shortLabel: "The decision", required: true },
+    deciders: { type: "textarea", label: "Who gets to decide, and who decides what? Who else is affected?", shortLabel: "Who decides", required: true },
+    "initial-view": { type: "textarea", label: "Your committee's first view, before you've opened much of the case file. It's fine if it changes.", shortLabel: "First view", required: true },
+    disagreements: {
+      type: "textarea",
+      label: "Name each disagreement in the case. Is it about a fact, what a word means, what matters most, or who decides? How would each be settled?",
+      shortLabel: "The disagreements",
+      required: true,
+    },
+    warrant: {
+      type: "textarea",
+      label: "Pick the argument the case turns on. State its claim, grounds, and warrant. If the warrant is unstated, put it in words its holder would recognize as their own.",
+      shortLabel: "Claim, grounds, and warrant",
+      required: true,
+    },
+    strongest: { type: "textarea", label: "State the strongest case for the position your committee is leaning against.", shortLabel: "Strongest case for the other side", required: true },
+    breaks: {
+      type: "textarea",
+      label: "Where could each argument break? Name the fact, word, or rule each one depends on, and say what the case file shows about it.",
+      shortLabel: "Where each argument breaks",
+      required: true,
+    },
+    choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Recommendation", required: true },
   },
-  report: { title: "Consultation report", filename: "my-case-report.html", sections: [{ title: "Options", lists: ["opts"] } /* ... */] },
+  optionSets: { "case-options": [/* your own options, shown after students choose */] },
+  perspectives: { /* optionId: { addresses[], leavesOpen[] } */ },
+  report: {
+    title: "Consultation report",
+    filename: "my-case-report.html",
+    sections: [
+      { title: "1. What is being decided", ids: ["decision", "deciders", "initial-view"], lists: ["opts"] },
+      { title: "2. The disagreements", ids: ["disagreements"] },
+      { title: "3. Reasons and warrants", ids: ["warrant"] },
+      { title: "4. The other side", ids: ["strongest", "breaks"] },
+      { title: "5. Recommendation", ids: ["choice"] },
+    ],
+  },
 };
 ```
 
-For a follow-up, add a later part whose case file holds a record of what happened ("Six weeks later") and a worksheet section with `step: 6` titled "Assess the consequences". It carries the action plan forward and asks how things went, judged against the plan.
+For a two-part case, Part 1 holds all five sections and ends with the provisional recommendation. Part 2 adds the new items, then a section with `step: 4` that asks whether the new information breaks any argument, and a section with `step: 5` that carries the provisional recommendation forward (`carryForward`) and asks for the final one in writing. Ask in a way that makes keeping a view as acceptable as changing it.

@@ -287,6 +287,16 @@
     )
   );
 
+  // Names for the worksheet and its sections. A case that follows the five questions
+  // sets labels: { worksheet: "The five questions", section: "Question" }.
+  var LABELS = CASE.labels || {};
+  var SECTION_NOUN = LABELS.section || (FILE_STEP ? "Step" : null);
+  var WORKSHEET_NAME = LABELS.worksheet || (FILE_STEP ? "Steps" : "Worksheet");
+
+  function sectionName(id) {
+    return SECTION_NOUN ? SECTION_NOUN + " " + outlineNumber(id) : null;
+  }
+
   function isRequired(p) {
     if (p.requiredIf) return value(p.requiredIf.prompt) === p.requiredIf.equals;
     return !!p.required;
@@ -417,7 +427,7 @@
     return el("button", {
       type: "button",
       className: className,
-      text: "Return to " + (FILE_STEP ? "Step " + outlineNumber(section.id) + ": " : "") + section.title,
+      text: "Return to " + (SECTION_NOUN ? sectionName(section.id) + ": " : "") + section.title,
       onclick: function () {
         var id = returnField;
         go(view);
@@ -480,7 +490,7 @@
     if (!FILE_STEP) top.appendChild(el("li", null, [fileButton("•")]));
     nav.appendChild(top);
 
-    nav.appendChild(el("h3", { text: FILE_STEP ? "Steps" : "Worksheet" }));
+    nav.appendChild(el("h3", { text: WORKSHEET_NAME }));
     var list = el("ol");
     var fileShown = false;
     CASE.outline.forEach(function (o) {
@@ -594,7 +604,7 @@
           el("button", {
             type: "button",
             className: "btn",
-            text: "Go to the worksheet",
+            text: LABELS.worksheet ? "Go to " + LABELS.worksheet.charAt(0).toLowerCase() + LABELS.worksheet.slice(1) : "Go to the worksheet",
             onclick: function () {
               go("ws:" + firstOpenSection().id);
             },
@@ -939,7 +949,7 @@
   }
 
   // More fields for each option listed in an earlier section (for example, arguments
-  // for and against in the step after options and consequences).
+  // for and against, in a later section).
   function renderOptionFields(block) {
     var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
     var named = namedOptions(block.list);
@@ -947,7 +957,7 @@
     if (!named.length) {
       nodes.push(
         el("div", { className: "callout attention" }, [
-          el("p", { text: "This step works from the options you list" + (home ? " in “" + home.title + "”" : "") + ". Name at least one option there first." }),
+          el("p", { text: "This " + (SECTION_NOUN || "section").toLowerCase() + " works from the options you list" + (home ? " in “" + home.title + "”" : "") + ". Name at least one option there first." }),
           home
             ? el("button", {
                 type: "button",
@@ -1331,7 +1341,7 @@
         seen[id] = true;
         items.push({ label: p.shortLabel || p.label, answer: describeAnswer(id), note: null, missing: "" });
       });
-      if (items.length) out.push({ title: "Also recorded: " + (FILE_STEP ? "Step " + outlineNumber(s.id) + ", " : "") + s.title, items: items });
+      if (items.length) out.push({ title: "Also recorded: " + (SECTION_NOUN ? sectionName(s.id) + ", " : "") + s.title, items: items });
     });
     return out;
   }
@@ -1638,7 +1648,7 @@
 
   function renderSection(section) {
     var i = sectionIndex(section.id);
-    main.appendChild(el("p", { className: "stage-label", text: (FILE_STEP ? "Step " : "Worksheet · Section ") + outlineNumber(section.id) + " of " + STEP_COUNT }));
+    main.appendChild(el("p", { className: "stage-label", text: (SECTION_NOUN ? SECTION_NOUN + " " : "Worksheet · Section ") + outlineNumber(section.id) + " of " + STEP_COUNT }));
     main.appendChild(el("h2", { text: section.title }));
     paragraphs(section.introduction, "lead").forEach(function (n) {
       main.appendChild(n);

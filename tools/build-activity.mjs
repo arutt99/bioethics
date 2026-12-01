@@ -70,8 +70,9 @@ const NOTE_FIELDS = [
   { key: "question", label: "Ethical question", help: "One sentence." },
   { key: "facts", label: "Relevant facts", help: "Only the facts the recommendation depends on." },
   { key: "recommendation", label: "Recommendation", help: "What the committee recommends, in plain words." },
-  { key: "reasons", label: "Reasons", help: "The main reasons, and the strongest concern you weighed against them." },
-  { key: "followup", label: "Next steps and follow-up", help: "Who does what next, and when the committee will check back." },
+  { key: "reasons", label: "Why this recommendation", help: "The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them." },
+  { key: "owed", label: "What it still owes", help: "What the recommendation still owes the people it goes against." },
+  { key: "followup", label: "Next steps and follow-up", help: "Who does what next, when the committee will check back, and what would change the recommendation." },
 ];
 const standardBlocks = []; // [kind, section id, block]
 for (const s of source.worksheet || []) {
@@ -233,6 +234,13 @@ for (const s of source.worksheet || []) {
 }
 const fileStep = source.caseFile && source.caseFile.step;
 need(fileStep === undefined || (Number.isInteger(fileStep) && fileStep >= 1 && fileStep <= (source.worksheet || []).length + 1), "caseFile.step must be a whole number from 1 to one more than the number of worksheet sections");
+const labels = source.labels;
+need(
+  labels === undefined ||
+    (labels && typeof labels === "object" && !Array.isArray(labels) && ["worksheet", "section"].every((k) => labels[k] === undefined || (typeof labels[k] === "string" && labels[k].trim()))),
+  "labels must be an object with optional text for worksheet and section"
+);
+need(!(labels && fileStep), "use labels or caseFile.step, not both: a case that follows the five questions keeps the case file outside the numbered questions");
 if (errors.length) fail(`case file has problems:\n  ${errors.join("\n  ")}`);
 
 // ---------- Number the case-file items ----------
@@ -313,6 +321,7 @@ function assemble(part, partIndex) {
     versionNote: source.versionNote || null,
     start: (part && part.start) || source.start,
     caseFile: (part && part.caseFile) || source.caseFile || null,
+    labels: source.labels || null,
     part: part
       ? { id: part.id, label: part.label, order: partIndex, last: partIndex === partsList.length - 1, end: part.end || null }
       : null,
