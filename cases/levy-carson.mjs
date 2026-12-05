@@ -4,18 +4,18 @@
 // "ETHOS Case Draft – Ch11 – Martha Levy and Mr. Carson (0.2)" in the instructor's Drive,
 // which restates "The Nurse Who Thought the ANA Code of Ethics for Nurses Was Wrong".
 // Teaching notes, the debrief, and the items to verify stay in that Google Doc.
-// Items whose notes say "Decided 2026-12-04" or "Drafted" go beyond the source and are
-// awaiting the instructor's review; medical background also needs a clinician's check.
+// Facts decided on 2026-12-04 beyond the source were approved by the instructor on
+// 2026-12-05. The medical background still needs a clinician's check.
 //
 // Build: node tools/build-activity.mjs cases/levy-carson.mjs docs/activities
 
 export default {
   schemaVersion: 2,
   id: "levy-carson",
-  version: "0.2-draft",
+  version: "0.3-draft",
   title: "Martha Levy and Mr. Carson",
   versionNote:
-    "Draft 0.2. The medical background still needs a clinician's check, and several facts are awaiting the author's review.",
+    "Draft 0.3. The medical background still needs a clinician's check.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {
@@ -144,7 +144,7 @@ export default {
           ],
         },
       ],
-      notes: "Source, except the plan after removal (Decided 2026-12-04, awaiting review; the source gives no plan).",
+      notes: "Source, except the plan after removal (decided 2026-12-04, approved by the instructor 2026-12-05; the source gives no plan).",
     },
 
     levy: {
@@ -184,7 +184,7 @@ export default {
           ],
         },
       ],
-      notes: "First three answers restate the source. The last two were Decided 2026-12-04 and await review (invented testimony).",
+      notes: "First three answers restate the source. The last two are invented testimony, approved by the instructor 2026-12-05.",
     },
 
     myers: {
@@ -210,7 +210,7 @@ export default {
           answer: ["Not that I know of. I'm going by what I know of him, the same way I did with his foot."],
         },
       ],
-      notes: "First three answers restate the source. The last was Decided 2026-12-04 and awaits review.",
+      notes: "First three answers restate the source. The last is invented, approved by the instructor 2026-12-05.",
     },
 
     physician: {
@@ -231,7 +231,7 @@ export default {
           answer: ["Then someone else on the shift can. I'm not asking her to change her beliefs. I'm asking that his guardian's decision be carried out tonight."],
         },
       ],
-      notes: "First two answers restate the source. The third was Decided 2026-12-04 and awaits review (invented testimony).",
+      notes: "First two answers restate the source. The third is invented testimony, approved by the instructor 2026-12-05.",
     },
 
     "tube-feeding": {
@@ -325,7 +325,7 @@ export default {
         },
       ],
       limits: ["The state law and the home's policy are invented for this case. Your own state's law may differ."],
-      notes: "Decided 2026-12-04, awaiting review. Both invented and labeled as invented; the policy is modeled on section 5.2 of the 2025 ANA Code.",
+      notes: "Both invented and labeled as invented; approved by the instructor 2026-12-05. The policy is modeled on section 5.2 of the 2025 ANA Code.",
     },
   },
 
@@ -486,7 +486,7 @@ export default {
       addresses: ["Her conscience, fully."],
       leavesOpen: ["Continuity of care for Mr. Carson.", "The burden on colleagues."],
     },
-    notes: "Option set and perspectives drafted by Claude. Review before use.",
+    notes: "Option set and perspectives drafted by Claude; approved by the instructor 2026-12-05.",
   },
 
   report: {
