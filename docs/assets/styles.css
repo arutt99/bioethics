@@ -262,9 +262,6 @@ main.wrap {
   background: rgba(255, 255, 255, 0.4);
   transform: rotate(-2deg);
 }
-.stamp-open {
-  color: var(--stamp);
-}
 .stamp-soon {
   color: var(--attention);
 }

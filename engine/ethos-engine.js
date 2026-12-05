@@ -501,7 +501,7 @@
       var i = sectionIndex(o.id);
       var node;
       if (i === -1) {
-        var status = PART && o.partOrder < PART.order ? "Done in " + o.partLabel : o.partLabel + ": opens with a new code";
+        var status = PART && o.partOrder < PART.order ? "Done in " + o.partLabel : o.partLabel + ": opens separately";
         node = el("div", { className: "step locked" }, [
           el("span", { className: "num", text: String(o.number), "aria-hidden": "true" }),
           el("span", null, [o.title, el("span", { className: "status", text: status })]),

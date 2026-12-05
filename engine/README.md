@@ -1,20 +1,20 @@
 # ETHOS consultation engine
 
-The engine turns a private **case file** into self-contained activity pages. The engine (this folder) is public and contains no case content. Case files and the pages built from them are private until encrypted.
+The engine turns a private **case file** into self-contained activity pages. The engine (this folder) is public and contains no case content. Case files stay in the private repository `arutt99/ethos-private`; the pages built from them are published open, with no access code.
 
 ```text
-private case file (.mjs) ──build──▶ private original(s) ──encrypt──▶ docs/activities/
+private case file (.mjs) ──build──▶ docs/activities/<case>.html
 ```
 
 ## Build a case
 
 ```bash
-node tools/build-activity.mjs ~/ETHOS-private/cases/nurse-code.mjs ~/ETHOS-private/originals
+node tools/build-activity.mjs ../ethos-private/cases/mary-thompson.mjs docs/activities
 ```
 
-Then open the built file in a browser to review it, and encrypt each part with `tools/encrypt-activity.sh`, using an unrelated passphrase for each part.
+To review a draft first, build into a folder outside this repository (such as `../ethos-private/originals`) and open the file in a browser.
 
-The build refuses to write inside this repository. It removes every key named `notes` (instructor notes) and fails if a part would contain text from a later part.
+Inside this repository, the build writes only to `docs/activities`. It removes every key named `notes` (instructor notes) and fails if a part would contain text from a later part.
 
 ### Cases in the old guided format
 

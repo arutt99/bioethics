@@ -63,7 +63,6 @@
       link.href = activity.path;
       link.setAttribute("aria-label", "Open case: " + activity.title);
       footer.appendChild(link);
-      footer.appendChild(el("span", "stamp stamp-open", "Access code required"));
     } else {
       footer.appendChild(el("span", "stamp stamp-soon", "Coming soon"));
     }
