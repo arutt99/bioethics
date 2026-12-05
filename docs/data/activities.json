@@ -23,6 +23,28 @@
       "status": "available",
       "order": 2,
       "path": "activities/levy-carson.html"
+    },
+    {
+      "id": "downs-jenkins",
+      "title": "Marion Downs and Miss Jenkins",
+      "topic": "Stories, words, and seeing",
+      "week": null,
+      "description": "A community health nurse is asked to sign a referral for guardianship of a 72-year-old woman who lives in a very dirty room, pays her rent, and wants to be left alone. She asks the ethics committee whether to sign, and what the referral should say.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 3,
+      "path": "activities/downs-jenkins.html"
+    },
+    {
+      "id": "hodges-miller",
+      "title": "Ellen Hodges and Mrs. Miller",
+      "topic": "When clinical judgment goes wrong",
+      "week": null,
+      "description": "After a patient dies following a resident's rushed airway procedure and a failed oxygen tank, the night nurse is asked to keep the details from the husband. He is coming tonight for his wife's belongings, and she asks the ethics committee what to say.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 4,
+      "path": "activities/hodges-miller.html"
     }
   ]
 }
