@@ -129,7 +129,7 @@ Each entry in `docs/data/activities.json` looks like this:
 
 `coming-soon` and `hidden` only change the homepage. A file in `docs/activities/` can still be opened by anyone who knows its address.
 
-The pages for *The Nurse Who Thought the Code Was Wrong* and the demonstration activity were published before the codes were dropped and still ask for one. Their readable originals aren't in either repository, so rebuild them from their case files, or remove them, when you can. `npm run check` warns about each one until then.
+The list currently holds one case, *Mary and Dr. Thompson* (draft 0.2). The older locked pages (the Nurse case and the demonstration activity) were removed on 2026-12-05.
 
 ## Replace an activity
 
