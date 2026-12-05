@@ -1,13 +1,11 @@
 // Build an activity page from a case file and the ETHOS engine.
 //
 // Usage:
-//   node tools/build-activity.mjs /path/to/private/cases/my-case.mjs docs/activities
+//   node tools/build-activity.mjs cases/my-case.mjs docs/activities
 //
-// The case file (.mjs with a default export, or .json) holds the case content and its
-// instructor notes, and stays private. The build strips every `notes` key, so the page it
-// writes holds only what students see. Write to docs/activities to publish the case, or
-// to a folder outside this repository to review a draft first. Inside this repository,
-// docs/activities is the only folder the build will write to.
+// The case file (.mjs with a default export, or .json) lives in cases/. The build strips
+// every `notes` key, so the page it writes holds only what students see. Inside this
+// repository, docs/activities is the only folder the build will write to.
 //
 // A case with "parts" produces one file per part. Each part file contains its own
 // worksheet sections and prompts, the case-file items released so far, and the labels

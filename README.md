@@ -22,11 +22,12 @@ docs/                      ← published by GitHub Pages
     activities.json        the activity list you edit
   activities/
     *.html                 pages built by tools/build-activity.mjs
+cases/                     case files (.mjs), one per case, in the engine's format
 engine/                    reusable case-file consultation engine (no case content)
 planning/                  design manual and build brief (not published to the site)
 .githooks/pre-commit       runs npm run check before each commit
 tools/
-  build-activity.mjs       builds activity pages from a private case file
+  build-activity.mjs       builds activity pages from a case file
   migrate-case.mjs         converts an old guided-format case to the case-file format
   check.mjs                pre-publish check (npm run check)
 package.json               npm scripts (no dependencies)
@@ -34,7 +35,7 @@ package.json               npm scripts (no dependencies)
 
 ## The one rule
 
-**Case files, instructor notes, and source documents never go in this repository.** They live in the private repository `arutt99/ethos-private`. Only pages built by `tools/build-activity.mjs` are published, and the build strips every instructor note. Anything committed here stays in the public history even after you delete it, and every published case can be read by anyone who finds the site.
+**This repository is public, and anything committed stays in its history even after you delete it.** Case files live in `cases/`, so anyone can read them, including their `notes` keys (the build strips notes only from the published page). Keep teaching notes, debriefs, and answer keys in your Google Docs, and keep your source documents out of the repository.
 
 ## One-time setup
 
@@ -50,7 +51,7 @@ package.json               npm scripts (no dependencies)
 
 ### On your computer
 
-You need [Node.js](https://nodejs.org/) (version 18 or newer) and Git. Clone this repository and `ethos-private` side by side, then turn on the pre-commit check:
+You need [Node.js](https://nodejs.org/) (version 18 or newer) and Git. Clone the repository, then turn on the pre-commit check:
 
 ```bash
 npm ci
@@ -60,14 +61,14 @@ This sets up `.githooks/pre-commit`, which runs `npm run check` before each comm
 
 ## Add an activity
 
-1. Write or update the case file in `ethos-private/cases/` (see [`engine/README.md`](engine/README.md) for the format). Name it with lowercase letters, numbers, and hyphens, such as `mary-thompson.mjs`. Its `id` becomes the page's web address.
+1. Write or update the case file in `cases/` (see [`engine/README.md`](engine/README.md) for the format). Name it with lowercase letters, numbers, and hyphens, such as `mary-thompson.mjs`. Its `id` becomes the page's web address.
 2. Build it straight into the site:
 
    ```bash
-   node tools/build-activity.mjs ../ethos-private/cases/mary-thompson.mjs docs/activities
+   node tools/build-activity.mjs cases/mary-thompson.mjs docs/activities
    ```
 
-   To review a draft before publishing, build into `../ethos-private/originals` instead and open the file in a browser.
+   Preview it with `npm run serve` before you push. A built page goes live when it reaches `main`.
 3. Add an entry to `docs/data/activities.json` (see below).
 4. Run the check, then preview the site locally:
 
