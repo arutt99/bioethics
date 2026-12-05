@@ -1,8 +1,7 @@
 // Local pre-publish check. Run with: npm run check
-// Fails if activities.json is broken, a listed activity file is missing, any page in
-// docs/activities/ is not a StatiCrypt-encrypted file with the site's security settings,
-// another page is published, or an unencrypted original is anywhere in the repository.
-import { execFileSync } from "node:child_process";
+// Fails if activities.json is broken, a listed activity file is missing, a page in
+// docs/activities/ is missing the site's security policy or isn't an engine-built case,
+// or another page is published.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, dirname, relative } from "node:path";
@@ -40,23 +39,21 @@ if (data) {
 }
 
 // 2. Everything published under docs/activities/
-function isEncrypted(html) {
-  return html.includes("staticryptConfig") && /"staticryptEncryptedMsgUniqueVariableName":"[0-9a-f]{64,}/.test(html);
-}
-
+// Cases are published readable. A page still encrypted from the old access-code setup is
+// flagged so it can be rebuilt from its case file.
+const isEncrypted = (html) => html.includes("staticryptConfig");
+const isEngineBuilt = (html) => html.includes('<script id="ethos-case"') && !html.includes("{{CASE_JSON}}");
 const hasPolicy = (html) => /<meta\s+http-equiv="Content-Security-Policy"\s+content="default-src 'none';/.test(html);
-const salts = new Map();
 
-function checkEncryptedPage(rel, html) {
-  if (!/"isRememberEnabled":false/.test(html)) {
-    errors.push(`${rel} lets browsers remember the code. Re-encrypt it with tools/encrypt-activity.sh.`);
-  }
+function checkActivityPage(rel, html) {
   if (!hasPolicy(html)) {
-    errors.push(`${rel} has no Content-Security-Policy. Re-encrypt it with tools/encrypt-activity.sh.`);
+    errors.push(`${rel} has no Content-Security-Policy. Rebuild it with tools/build-activity.mjs.`);
   }
-  const salt = (html.match(/"staticryptSaltUniqueVariableName":"([0-9a-f]+)"/) || [])[1];
-  if (salt && salts.has(salt)) warnings.push(`${rel} shares its salt with ${salts.get(salt)}. Re-encrypt one of them.`);
-  else if (salt) salts.set(salt, rel);
+  if (isEncrypted(html)) {
+    warnings.push(`${rel} still asks for an access code. Rebuild it from its case file with tools/build-activity.mjs.`);
+  } else if (!isEngineBuilt(html)) {
+    errors.push(`${rel} is not a case built with tools/build-activity.mjs.`);
+  }
 }
 
 function walk(dir, skip = []) {
@@ -71,15 +68,10 @@ if (existsSync(activitiesDir)) {
   for (const file of walk(activitiesDir)) {
     const rel = relative(docs, file).split("\\").join("/");
     if (/\.html?$/i.test(rel)) {
-      const html = readFileSync(file, "utf8");
-      if (!isEncrypted(html)) {
-        errors.push(`${rel} is not a StatiCrypt-encrypted file. Never publish an original activity.`);
-      } else {
-        checkEncryptedPage(rel, html);
-      }
+      checkActivityPage(rel, readFileSync(file, "utf8"));
       if (!referenced.has(rel)) warnings.push(`${rel} is published but not listed in activities.json.`);
     } else if (!name(rel).startsWith(".")) {
-      warnings.push(`${rel} is a supporting file and is publicly readable. Confirm it contains no protected content.`);
+      warnings.push(`${rel} is a supporting file. Prefer self-contained cases.`);
     }
   }
 }
@@ -93,33 +85,15 @@ for (const file of walk(docs)) {
   const rel = relative(docs, file).split("\\").join("/");
   if (!/\.html?$/i.test(rel) || rel.startsWith("activities/")) continue;
   if (rel !== "index.html") {
-    errors.push(`docs/${rel} is published but is not the homepage or an encrypted activity. Remove it.`);
+    errors.push(`docs/${rel} is published but is not the homepage or an activity. Remove it.`);
   } else if (!hasPolicy(readFileSync(file, "utf8"))) {
     errors.push("docs/index.html has lost its Content-Security-Policy meta tag.");
   }
 }
 
-// 4. Files that should never be in the public repository
-for (const forbidden of [".staticrypt.json", "originals", "protected-output", ".env"]) {
+// 4. Private authoring files that don't belong in the public repository
+for (const forbidden of ["originals", ".env"]) {
   if (existsSync(join(root, forbidden))) errors.push(`${forbidden} must not be inside the repository.`);
-}
-
-// 5. Unencrypted originals built by the engine, anywhere in the repository (tracked or about to be).
-let candidates;
-try {
-  candidates = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" })
-    .split("\0")
-    .filter(Boolean)
-    .map((p) => join(root, p));
-} catch {
-  candidates = walk(root, ["node_modules", ".git"]);
-}
-for (const file of candidates) {
-  if (!/\.html?$/i.test(file) || !existsSync(file)) continue;
-  const text = readFileSync(file, "utf8");
-  if (text.includes('<script id="ethos-case"') && !text.includes("{{CASE_JSON}}")) {
-    errors.push(`${relative(root, file)} looks like an unencrypted activity original. Move it out of the repository now.`);
-  }
 }
 
 for (const w of warnings) console.warn(`warning: ${w}`);

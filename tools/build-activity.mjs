@@ -1,11 +1,13 @@
-// Build a private, unencrypted activity file from a case file and the ETHOS engine.
+// Build an activity page from a case file and the ETHOS engine.
 //
 // Usage:
-//   node tools/build-activity.mjs /path/to/private/cases/my-case.mjs /path/to/private/originals
+//   node tools/build-activity.mjs /path/to/private/cases/my-case.mjs docs/activities
 //
-// The case file (.mjs with a default export, or .json) holds the case content and stays
-// private. The output folder must be OUTSIDE this repository: the built files are
-// originals, and must be encrypted with tools/encrypt-activity.sh before publishing.
+// The case file (.mjs with a default export, or .json) holds the case content and its
+// instructor notes, and stays private. The build strips every `notes` key, so the page it
+// writes holds only what students see. Write to docs/activities to publish the case, or
+// to a folder outside this repository to review a draft first. Inside this repository,
+// docs/activities is the only folder the build will write to.
 //
 // A case with "parts" produces one file per part. Each part file contains its own
 // worksheet sections and prompts, the case-file items released so far, and the labels
@@ -24,14 +26,15 @@ function fail(msg) {
 }
 
 const [casePath, outDir] = process.argv.slice(2);
-if (!casePath || !outDir) fail("Usage: node tools/build-activity.mjs <case.mjs|case.json> <private output folder>");
+if (!casePath || !outDir) fail("Usage: node tools/build-activity.mjs <case.mjs|case.json> <output folder, e.g. docs/activities>");
 if (!existsSync(casePath)) fail(`Case file not found: ${casePath}`);
 
 mkdirSync(outDir, { recursive: true });
 const outAbs = realpathSync(resolve(outDir));
 const rootAbs = realpathSync(root);
-if (outAbs === rootAbs || outAbs.startsWith(rootAbs + sep)) {
-  fail(`Refusing: the output folder is inside the public repository (${rootAbs}). Use your private authoring folder.`);
+const publishAbs = join(rootAbs, "docs", "activities");
+if ((outAbs === rootAbs || outAbs.startsWith(rootAbs + sep)) && outAbs !== publishAbs) {
+  fail(`Refusing: inside this repository, build only into docs/activities (got ${outAbs}).`);
 }
 
 const source =
@@ -400,4 +403,4 @@ if (source.parts && source.parts.length) {
   writeFileSync(file, render(assemble(null, 0), source.title, eyebrow));
   console.log(`Built ${file}`);
 }
-console.log("These are unencrypted originals. Keep them private; publish only the output of tools/encrypt-activity.sh.");
+console.log(outAbs === publishAbs ? "Published pages are readable by anyone. Add each to docs/data/activities.json, then run npm run check." : "Review these, then build again into docs/activities to publish.");

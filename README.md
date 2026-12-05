@@ -3,7 +3,7 @@
 A static course website for interactive ETHOS bioethics activities, hosted free on GitHub Pages.
 
 - Students browse the activity list without an account.
-- Each activity is an encrypted HTML page. Students need that activity's access code to open it.
+- Each activity is an open HTML page built from a case file. Students don't need a code.
 - You (the instructor) control what's listed by editing one file: `docs/data/activities.json`.
 
 The full requirements are in [`planning/ETHOS_GitHub_Pages_Build_Brief.md`](planning/ETHOS_GitHub_Pages_Build_Brief.md). The case-design guide is [`planning/ETHOS_Bioethics_Simulator_Design_and_Iteration_Manual.docx`](planning/ETHOS_Bioethics_Simulator_Design_and_Iteration_Manual.docx).
@@ -21,33 +21,20 @@ docs/                      ← published by GitHub Pages
   data/
     activities.json        the activity list you edit
   activities/
-    demo-activity.html     ENCRYPTED files only
-    nurse-code-part-1.html
-    nurse-code-part-2.html
+    *.html                 pages built by tools/build-activity.mjs
 engine/                    reusable case-file consultation engine (no case content)
 planning/                  design manual and build brief (not published to the site)
 .githooks/pre-commit       runs npm run check before each commit
 tools/
-  build-activity.mjs       builds private activity pages from a private case file
+  build-activity.mjs       builds activity pages from a private case file
   migrate-case.mjs         converts an old guided-format case to the case-file format
-  encrypt-activity.sh      encrypts one original into docs/activities/
-  password_template.html   the styled code-entry screen
   check.mjs                pre-publish check (npm run check)
-package.json               pins StatiCrypt 3.5.4
+package.json               npm scripts (no dependencies)
 ```
 
 ## The one rule
 
-**Original activity files and access codes never go in this repository**, not even briefly. Anything committed stays in the public history even after you delete it. Keep them in a private folder elsewhere on your computer, for example:
-
-```text
-~/ETHOS-private/          ← never inside this repository
-  originals/
-    consultation-01.html
-  codes.txt               ← or a password manager
-```
-
-`.gitignore` blocks some common names as a backup, but it can't protect a file that's already committed.
+**Case files, instructor notes, and source documents never go in this repository.** They live in the private repository `arutt99/ethos-private`. Only pages built by `tools/build-activity.mjs` are published, and the build strips every instructor note. Anything committed here stays in the public history even after you delete it, and every published case can be read by anyone who finds the site.
 
 ## One-time setup
 
@@ -59,31 +46,30 @@ package.json               pins StatiCrypt 3.5.4
 4. On the same Pages screen, tick **Enforce HTTPS** once it becomes available.
 5. Only you should have write access. Check **Settings → Collaborators**.
 6. Turn on two-factor authentication for your GitHub account (**your profile picture → Settings → Password and authentication**). Anyone who gets into your account could change what students see on this site, so this is the most important protection.
-7. Under **Settings → Code security**, turn on **Secret scanning** and **Push protection**, and **Dependabot alerts**.
+7. Under **Settings → Code security**, turn on **Dependabot alerts**.
 
 ### On your computer
 
-You need [Node.js](https://nodejs.org/) (version 18 or newer) and Git. Clone the repository, then install the pinned encryption tool:
+You need [Node.js](https://nodejs.org/) (version 18 or newer) and Git. Clone this repository and `ethos-private` side by side, then turn on the pre-commit check:
 
 ```bash
 npm ci
 ```
 
-This also turns on a pre-commit check (`.githooks/pre-commit`) that runs `npm run check` before each commit, so an unencrypted original is stopped before it reaches the public history. Don't bypass it with `--no-verify`.
+This sets up `.githooks/pre-commit`, which runs `npm run check` before each commit.
 
 ## Add an activity
 
-1. Finish and test the original HTML in your private folder. Name it with lowercase letters, numbers, and hyphens, such as `consultation-01.html`. That name becomes its web address.
-2. Choose a passphrase of at least 16 characters as its code, such as four or more unrelated words. Don't reuse a code, and don't base it on the activity's name or the course. Anyone can download the encrypted page and try guesses on their own computer as fast as it allows, so length is what keeps the activity closed. Write it down privately.
-3. Encrypt it. The tool asks for the code twice and refuses codes shorter than 16 characters. The code never appears in a script or your shell history:
+1. Write or update the case file in `ethos-private/cases/` (see [`engine/README.md`](engine/README.md) for the format). Name it with lowercase letters, numbers, and hyphens, such as `mary-thompson.mjs`. Its `id` becomes the page's web address.
+2. Build it straight into the site:
 
    ```bash
-   tools/encrypt-activity.sh ~/ETHOS-private/originals/consultation-01.html "Bioethics Consultation"
+   node tools/build-activity.mjs ../ethos-private/cases/mary-thompson.mjs docs/activities
    ```
 
-   The encrypted copy is saved to `docs/activities/consultation-01.html`. The script refuses to run if the original is inside this repository.
-4. Add an entry to `docs/data/activities.json` (see below).
-5. Run the check, then preview the site locally:
+   To review a draft before publishing, build into `../ethos-private/originals` instead and open the file in a browser.
+3. Add an entry to `docs/data/activities.json` (see below).
+4. Run the check, then preview the site locally:
 
    ```bash
    npm run check
@@ -93,28 +79,14 @@ This also turns on a pre-commit check (`.githooks/pre-commit`) that runs `npm ru
    npm run serve
    ```
 
-   Open <http://localhost:8000/>, open the activity, and test both a wrong code and the right one.
-6. Commit and push to `main`. Wait for the Pages deployment to finish.
-7. Open the live activity, confirm the code prompt appears, and test the code.
-8. Give students the code when you're ready.
+   Open <http://localhost:8000/> and open the activity.
+5. Commit and push to `main`. Wait for the Pages deployment to finish, then open the live activity.
 
-**Supporting files.** Encryption covers only the HTML file. Images, scripts, or PDFs the activity links to stay publicly readable. Prefer self-contained activities. If you must publish a supporting file, make sure it contains nothing you want protected. `npm run check` lists any you publish.
-
-## Build a consultation case with the engine
-
-New consultation cases can be written as a private case file and built with the engine in `engine/`. See [`engine/README.md`](engine/README.md) for the format.
-
-```bash
-node tools/build-activity.mjs ~/ETHOS-private/cases/nurse-code.mjs ~/ETHOS-private/originals
-```
-
-This writes one original per part into your private folder. Open them in a browser to review, then encrypt each with `tools/encrypt-activity.sh` as above.
-
-Cases written for the earlier guided version of the engine need converting once with `tools/migrate-case.mjs` (see [`engine/README.md`](engine/README.md)). The published nurse-code pages keep working as they are until you rebuild them.
+**Supporting files.** Prefer self-contained activities. `npm run check` lists any supporting files you publish.
 
 ### Cases released in parts
 
-A case split into parts (for example, so new information reaches the whole class at the same moment) produces one file per part. Each part's case file keeps the earlier items and adds its own, marked New. Give each part its own unrelated passphrase. List each part in `activities.json`. Announce the Part 2 code when you want the new information to arrive.
+A case split into parts produces one file per part. Each part's case file keeps the earlier items and adds its own, marked New. List each part in `activities.json`. To hold a later part back, set its `status` to `coming-soon` (or `hidden`) and change it to `available` when you want the new information to arrive. Remember that a status changes only the homepage: anyone who guesses the page's address can open it, so don't publish a later part's file until you're ready for students to see it.
 
 Students can save their work at any point with **Export to Word** in the case header. It downloads a `.docx` file of everything entered so far, ready to upload to the LMS.
 
@@ -151,47 +123,33 @@ Each entry in `docs/data/activities.json` looks like this:
 
 | `status` | On the homepage | What it means |
 | --- | --- | --- |
-| `available` | Folder with **Open case** and an **Access code required** stamp | The code prompt is reachable. Students still need the code. |
+| `available` | Folder with **Open case** | Students can open it. |
 | `coming-soon` | Folder with a **Coming soon** stamp, no link | Display only. |
 | `hidden` | Not shown | Display only. |
 
-`coming-soon` and `hidden` only change the homepage. A file in `docs/activities/` can still be opened by anyone who knows its address, which is why every published activity must be encrypted.
+`coming-soon` and `hidden` only change the homepage. A file in `docs/activities/` can still be opened by anyone who knows its address.
 
-Never put a code, or anything that hints at one, in this file.
+The pages for *The Nurse Who Thought the Code Was Wrong* and the demonstration activity were published before the codes were dropped and still ask for one. Their readable originals aren't in either repository, so rebuild them from their case files, or remove them, when you can. `npm run check` warns about each one until then.
 
-The current list contains the two parts of *The Nurse Who Thought the Code Was Wrong* (draft 0.1, not yet approved), a working demonstration activity and two entries marked `[Placeholder]`. Replace or remove the placeholders when you add real activities. Change the demo's `status` to `hidden` (or delete its entry and file) once you no longer need it.
+## Replace an activity
 
-## Replace an activity or change its code
+Edit the case file, build it again into `docs/activities` (the same `id` keeps links working), check, commit, and push. Test the live page.
 
-Edit the private original, run `tools/encrypt-activity.sh` again with the same filename (so links keep working), check, commit, and push. Test the live page.
+## What the site does and doesn't do
 
-Changing a code does **not** revoke access. Anyone who unlocked the old version may have saved it, and older encrypted versions remain in the public Git history.
-
-## What this protects, and what it doesn't
-
-This is practical control over *when* a class can open an activity. It is not identity verification or exam security.
-
-- Students can share codes with each other.
-- Once unlocked, an activity can be saved by the student.
-- The code-entry screen asks for the code again after every reload. It doesn't remember codes.
-- Nothing is collected centrally. Student work leaves the browser only through the activity's own report download, if it has one.
+Cases are open: anyone with the site's address can read every published case. Nothing is collected centrally. Student work stays in the browser and leaves it only through the case's own Export to Word or report download.
 
 ### Security settings built into the site
 
-- **Content Security Policy.** Every page carries a policy in a `<meta>` tag, because GitHub Pages can't send security headers. The homepage may load only this site's own files. Activity pages may run only their own inline code, and the policy stays in force after the code is entered, so an activity can't fetch anything or send student answers anywhere. As a result, activities must be self-contained: images must be embedded (`data:` URLs) or placed next to the page, and nothing can load from other websites. `npm run check` fails if a page loses its policy.
-- **No "remember me".** Codes aren't stored in the browser. `npm run check` fails if an activity was encrypted with remembering turned on.
+- **Content Security Policy.** Every page carries a policy in a `<meta>` tag, because GitHub Pages can't send security headers. The homepage may load only this site's own files. Activity pages may run only their own inline code, so an activity can't fetch anything or send student answers anywhere. As a result, activities must be self-contained: images must be embedded (`data:` URLs) or placed next to the page, and nothing can load from other websites. `npm run check` fails if a page loses its policy.
 - **No referrer.** Pages tell the browser not to pass their address to other sites.
-- **Pre-publish checks** run on your computer before each commit and on GitHub on every push. They fail if a page in `docs/activities/` isn't encrypted, if any page other than the homepage is published, or if an unencrypted activity original is found anywhere in the repository.
-- **Pinned tools.** StatiCrypt is pinned to an exact version, and the GitHub Actions in the check workflow are pinned to exact commits. Dependabot proposes updates to the actions as pull requests for you to review.
+- **Pre-publish checks** run on your computer before each commit and on GitHub on every push. They fail if a page in `docs/activities/` wasn't built by the engine or lacks its policy, or if any page other than the homepage is published.
+- **Pinned actions.** The GitHub Actions in the check workflow are pinned to exact commits. Dependabot proposes updates to them as pull requests for you to review.
 
 ### Opening student reports
 
 A downloaded report is an ordinary HTML file, and a student can edit it before submitting. Treat submitted `.html` files like any web page from an unknown source: open them in a web browser, and don't trust links inside them. If you'd rather avoid this, ask students to submit the **Print or save as PDF** version instead.
 
-## Tool versions
-
-- StatiCrypt **3.5.4**, pinned in `package.json` and `package-lock.json`. See the [StatiCrypt documentation](https://github.com/robinmoisson/staticrypt). If you upgrade it, re-check `tools/password_template.html` against the new version's default template.
-
 ## Automated check
 
-`.github/workflows/check.yml` runs `npm run check` on every push and pull request. It fails if `activities.json` is broken, a listed activity file is missing, any page in `docs/activities/` is not encrypted with the site's security settings, any other page is published, or an unencrypted original is in the repository. The same check runs before each commit on your computer. That matters more, because by the time GitHub runs it, the commit is already public.
+`.github/workflows/check.yml` runs `npm run check` on every push and pull request. It fails if `activities.json` is broken, a listed activity file is missing, any page in `docs/activities/` isn't an engine-built case with its security policy, or any other page is published. The same check runs before each commit on your computer.

@@ -6,8 +6,5 @@
     "prepare": "git config core.hooksPath .githooks",
     "check": "node tools/check.mjs",
     "serve": "python3 -m http.server 8000 --directory docs"
-  },
-  "devDependencies": {
-    "staticrypt": "3.5.4"
   }
 }
