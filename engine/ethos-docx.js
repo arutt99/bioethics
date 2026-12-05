@@ -121,8 +121,8 @@
     );
   }
 
-  function coreXml(m) {
-    var now = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  function coreXml(m, stamp) {
+    var now = stamp.toISOString().replace(/\.\d{3}Z$/, "Z");
     return (
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" ' +
@@ -145,6 +145,38 @@
     );
   }
 
+  // The export time, kept in the file's custom properties (File > Info > Properties >
+  // Advanced Properties > Custom in Word). Unlike the visible "Exported" line, these
+  // don't show on the page, aren't read by screen readers, and survive re-saving in
+  // Word. The time comes from the computer's clock.
+  function customXml(m, stamp) {
+    var local;
+    try {
+      local = stamp.toLocaleString("en-US", { dateStyle: "full", timeStyle: "long" });
+    } catch (e) {
+      local = stamp.toString();
+    }
+    var props = [
+      ["ETHOS exported", "lpwstr", local],
+      ["ETHOS exported (UTC)", "filetime", stamp.toISOString().replace(/\.\d{3}Z$/, "Z")],
+      ["ETHOS case", "lpwstr", m.caseTitle + " (version " + m.version + ")" + (m.part ? ", " + m.part : "")],
+    ];
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" ' +
+      'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">' +
+      props
+        .map(function (p, i) {
+          return (
+            '<property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="' + (i + 2) + '" name="' + xml(p[0]) + '">' +
+            "<vt:" + p[1] + ">" + xml(p[2]) + "</vt:" + p[1] + "></property>"
+          );
+        })
+        .join("") +
+      "</Properties>"
+    );
+  }
+
   var CONTENT_TYPES =
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
@@ -153,6 +185,7 @@
     '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
     '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
     '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+    '<Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/>' +
     "</Types>";
 
   var ROOT_RELS =
@@ -160,6 +193,7 @@
     '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
     '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties" Target="docProps/custom.xml"/>' +
     "</Relationships>";
 
   var DOC_RELS =
@@ -251,13 +285,15 @@
   }
 
   function build(model) {
+    var stamp = new Date();
     var chunks = zip([
       { name: "[Content_Types].xml", data: CONTENT_TYPES },
       { name: "_rels/.rels", data: ROOT_RELS },
       { name: "word/document.xml", data: documentXml(model) },
       { name: "word/_rels/document.xml.rels", data: DOC_RELS },
       { name: "word/styles.xml", data: stylesXml() },
-      { name: "docProps/core.xml", data: coreXml(model) },
+      { name: "docProps/core.xml", data: coreXml(model, stamp) },
+      { name: "docProps/custom.xml", data: customXml(model, stamp) },
     ]);
     return new Blob(chunks, { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
   }

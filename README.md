@@ -91,6 +91,8 @@ A case split into parts produces one file per part. Each part's case file keeps 
 
 Students can save their work at any point with **Export to Word** in the case header. It downloads a `.docx` file of everything entered so far, ready to upload to the LMS.
 
+Each exported file records when it was exported, in its document properties rather than on the page. In Word, open File > Info > Properties > Advanced Properties > Custom to see **ETHOS exported** (local date, time, and time zone), **ETHOS exported (UTC)**, and **ETHOS case**. Re-saving in Word keeps these. They come from the student's computer clock and can be edited by someone who knows where to look, so treat them as a check, not proof. Converting the file to a Google Doc drops them.
+
 Answers carry from Part 1 to Part 2 only in the same browser on the same device. Otherwise, students restate their provisional recommendation from their downloaded Part 1 record. Ask students to submit both the Part 1 record and the final report.
 
 ## Edit the activity list
