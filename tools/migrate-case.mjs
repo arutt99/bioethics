@@ -2,7 +2,7 @@
 // case-file format (schemaVersion 2).
 //
 // Usage:
-//   node tools/migrate-case.mjs /path/to/private/cases/old-case.mjs /path/to/private/cases/new-case.mjs
+//   node tools/migrate-case.mjs old-case.mjs cases/new-case.mjs
 //
 // What it does:
 //   - each stakeholder becomes a "person" item in the case file
@@ -13,13 +13,11 @@
 //
 // Read the output before building: the converter can't write medical background
 // items, and stage text that talks about a "reveal" or about unlocking the next
-// stage needs rewording by hand. Both files stay private: the output must be
-// outside this repository.
+// stage needs rewording by hand.
 import { readFileSync, writeFileSync, realpathSync, existsSync } from "node:fs";
 import { join, dirname, resolve, extname, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const root = realpathSync(join(dirname(fileURLToPath(import.meta.url)), ".."));
 
 function fail(msg) {
   console.error(`error: ${msg}`);
@@ -31,7 +29,6 @@ if (!inPath || !outPath) fail("Usage: node tools/migrate-case.mjs <old-case.mjs|
 if (!existsSync(inPath)) fail(`Case file not found: ${inPath}`);
 const outAbs = resolve(outPath);
 const outDir = realpathSync(dirname(outAbs));
-if (outDir === root || outDir.startsWith(root + sep)) fail(`Refusing: the output is inside the public repository (${root}). Use your private authoring folder.`);
 if (existsSync(outAbs)) fail(`${outAbs} already exists. Choose a new file name.`);
 
 const old =

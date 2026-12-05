@@ -1,18 +1,18 @@
 # ETHOS consultation engine
 
-The engine turns a private **case file** into self-contained activity pages. The engine (this folder) is public and contains no case content. Case files stay in the private repository `arutt99/ethos-private`; the pages built from them are published open, with no access code.
+The engine turns a **case file** into self-contained activity pages. The engine (this folder) contains no case content. Case files live in `cases/`, and the pages built from them are published open, with no access code.
 
 ```text
-private case file (.mjs) ──build──▶ docs/activities/<case>.html
+cases/<case>.mjs ──build──▶ docs/activities/<case>.html
 ```
 
 ## Build a case
 
 ```bash
-node tools/build-activity.mjs ../ethos-private/cases/mary-thompson.mjs docs/activities
+node tools/build-activity.mjs cases/mary-thompson.mjs docs/activities
 ```
 
-To review a draft first, build into a folder outside this repository (such as `../ethos-private/originals`) and open the file in a browser.
+Preview it with `npm run serve` before you push.
 
 Inside this repository, the build writes only to `docs/activities`. It removes every key named `notes` (instructor notes) and fails if a part would contain text from a later part.
 
@@ -21,7 +21,7 @@ Inside this repository, the build writes only to `docs/activities`. It removes e
 Cases written before the case-file redesign (`schemaVersion: 1`) must be converted once:
 
 ```bash
-node tools/migrate-case.mjs ~/ETHOS-private/cases/nurse-code.mjs ~/ETHOS-private/cases/nurse-code-v2.mjs
+node tools/migrate-case.mjs old-case.mjs cases/new-case.mjs
 ```
 
 The converter turns stakeholders into people in the case file, evidence cards into records, and stages into worksheet sections. It prints a list of things to review by hand, including adding medical background items.
