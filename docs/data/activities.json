@@ -3,26 +3,37 @@
   "courseDescription": "Interactive cases for ethical inquiry and discussion.",
   "activities": [
     {
-      "id": "mary-thompson",
-      "title": "Mary and Dr. Thompson",
-      "topic": "Medical aid in dying",
+      "id": "whitfield-dining-room",
+      "title": "Miss Whitfield and the Dining Room",
+      "topic": "What ethics is and how moral reasons work",
       "week": null,
-      "description": "A family physician asks the ethics committee for advice: his long-time patient, who has advanced leukemia, has asked him for a strong dose of sleeping pills in a state where assisted suicide is illegal.",
-      "durationMinutes": null,
+      "description": "A care-home supervisor must decide today whether to keep holding a grieving, thinning resident to the rule that residents who can walk eat in the dining room. A short scaffolding case: sort the questions, find the reasons, and weigh one fact at a time.",
+      "durationMinutes": 30,
       "status": "available",
       "order": 1,
-      "path": "activities/mary-thompson.html"
+      "path": "activities/whitfield-dining-room.html"
     },
     {
-      "id": "levy-carson",
-      "title": "Martha Levy and Mr. Carson",
-      "topic": "Conscience and professional duty",
+      "id": "porter-sunday-request",
+      "title": "Baby Elias and the Sunday Request",
+      "topic": "Arguments and disagreements",
       "week": null,
-      "description": "A nursing-home nurse is told to stop a resident's tube feedings at his guardian's request. Her religious commitments tell her not to take part, and her profession's code seems to say she should. She asks the ethics committee what to do before the physician arrives tonight.",
-      "durationMinutes": null,
+      "description": "On a Sunday afternoon, the parents of a two-week-old on a ventilator ask that it be removed tonight, two days after everyone expected him to die and after his breathing has improved. A short scaffolding case: sort the facts, lay out the arguments, and name the disagreement.",
+      "durationMinutes": 30,
       "status": "available",
       "order": 2,
-      "path": "activities/levy-carson.html"
+      "path": "activities/porter-sunday-request.html"
+    },
+    {
+      "id": "reese-tracheostomy",
+      "title": "Mr. Reese and the Tracheostomy",
+      "topic": "Reasoning through hard cases",
+      "week": null,
+      "description": "A man with no one to speak for him is due for a routine tracheostomy on his twelfth day in intensive care, and the team is hesitant. A short scaffolding case: line up clear cases, test for consistency, and write a full recommendation.",
+      "durationMinutes": 35,
+      "status": "available",
+      "order": 3,
+      "path": "activities/reese-tracheostomy.html"
     },
     {
       "id": "downs-jenkins",
@@ -32,7 +43,7 @@
       "description": "A community health nurse is asked to sign a referral for guardianship of a 72-year-old woman who lives in a very dirty room, pays her rent, and wants to be left alone. She asks the ethics committee whether to sign, and what the referral should say.",
       "durationMinutes": null,
       "status": "available",
-      "order": 3,
+      "order": 4,
       "path": "activities/downs-jenkins.html"
     },
     {
@@ -43,8 +54,30 @@
       "description": "After a patient dies following a resident's rushed airway procedure and a failed oxygen tank, the night nurse is asked to keep the details from the husband. He is coming tonight for his wife's belongings, and she asks the ethics committee what to say.",
       "durationMinutes": null,
       "status": "available",
-      "order": 4,
+      "order": 5,
       "path": "activities/hodges-miller.html"
+    },
+    {
+      "id": "levy-carson",
+      "title": "Martha Levy and Mr. Carson",
+      "topic": "Conscience and professional duty",
+      "week": null,
+      "description": "A nursing-home nurse is told to stop a resident's tube feedings at his guardian's request. Her religious commitments tell her not to take part, and her profession's code seems to say she should. She asks the ethics committee what to do before the physician arrives tonight.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 12,
+      "path": "activities/levy-carson.html"
+    },
+    {
+      "id": "mary-thompson",
+      "title": "Mary and Dr. Thompson",
+      "topic": "Medical aid in dying",
+      "week": null,
+      "description": "A family physician asks the ethics committee for advice: his long-time patient, who has advanced leukemia, has asked him for a strong dose of sleeping pills in a state where assisted suicide is illegal.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 18,
+      "path": "activities/mary-thompson.html"
     }
   ]
 }

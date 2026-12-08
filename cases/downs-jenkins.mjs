@@ -1,22 +1,25 @@
 // Marion Downs and Miss Jenkins: a community health nurse is asked to sign a referral
 // for guardianship of a 72-year-old woman who lives in a very dirty room and wants to be left alone.
 //
-// Committee consult for Chapter 3, Stories, Words, and Seeing. Built from
-// "ETHOS Case Draft – Ch03 – Marion Downs and Miss Jenkins (0.1)" in the instructor's Drive,
+// Committee consult for Chapter 4, Stories, Words, and Seeing. Built from
+// "ETHOS Case Draft – Ch04 – Marion Downs and Miss Jenkins (0.1)" in the instructor's Drive,
 // which restates "The Patient Who Did Not Want to Be Clean".
 // Teaching notes, the debrief, and the items to verify stay in that Google Doc.
 // Facts beyond the source were decided by Claude on 2026-12-05 and await the instructor's review.
 // The background item needs a check of its definitions and a clinician's check.
+// Version 0.2 on ETHOS (2026-12-07) follows the draft's later changes: the question wording
+// used in Chapter 3, an "Is the rule right?" prompt in question 4, and a consult-note field on
+// whether the rule holds up.
 //
 // Build: node tools/build-activity.mjs cases/downs-jenkins.mjs docs/activities
 
 export default {
   schemaVersion: 2,
   id: "downs-jenkins",
-  version: "0.1-draft",
+  version: "0.2-draft",
   title: "Marion Downs and Miss Jenkins",
   versionNote:
-    "Draft 0.1. Some facts, the background, and the law are still being checked.",
+    "Draft 0.2. Some facts, the background, and the law are still being checked.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {
@@ -358,7 +361,7 @@ export default {
   worksheet: [
     {
       id: "q1",
-      title: "What exactly is being decided, and who gets to decide?",
+      title: "What's being decided, and who decides?",
       introduction: ["Name the real options, which are often more than the two people are arguing about."],
       blocks: [
         { type: "items", heading: "Start with these", ids: ["request", "referral", "jenkins"] },
@@ -383,7 +386,7 @@ export default {
     },
     {
       id: "q3",
-      title: "What reasons are being given, and what rule connects each to its conclusion?",
+      title: "What reasons are being given, and what rule connects them to the conclusion?",
       blocks: [
         {
           type: "optionFields",
@@ -400,18 +403,38 @@ export default {
     {
       id: "q4",
       title: "What's the strongest case for the other side, and where could each argument break?",
-      blocks: [{ type: "prompts", ids: ["strongest", "breaks", "neighbors"] }],
+      blocks: [{ type: "prompts", ids: ["strongest", "breaks", "neighbors", "rule-right"] }],
     },
     {
       id: "q5",
-      title: "What should be done, what does that still owe the people it goes against, and what would change my mind?",
+      title: "What should be done, what is still owed, and what would change my mind?",
       introduction: [
-        "Choose from your own options, then write the consult note. Its last three parts are the rest of question 5: why the recommendation wins, what it still owes, and what would change it.",
+        "Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, whether the rule it turns on holds up, what it still owes, and what would change it.",
       ],
       blocks: [
         { type: "prompts", ids: ["choice"] },
         { type: "dissent" },
-        { type: "consultNote", to: "Marion Downs, RN, and Denise Alvarez, RN" },
+        {
+          type: "consultNote",
+          to: "Marion Downs, RN, and Denise Alvarez, RN",
+          fields: [
+            { key: "question", label: "Ethical question", help: "One sentence." },
+            { key: "facts", label: "Relevant facts", help: "Only the facts the recommendation depends on." },
+            { key: "recommendation", label: "Recommendation", help: "What the committee recommends, in plain words." },
+            {
+              key: "reasons",
+              label: "Why this recommendation",
+              help: "The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them.",
+            },
+            {
+              key: "rule",
+              label: "Whether the rule holds up",
+              help: "The rule the recommendation turns on, such as the reporting law, and whether it is right as written.",
+            },
+            { key: "owed", label: "What it still owes", help: "What the recommendation still owes the people it goes against." },
+            { key: "followup", label: "Next steps and follow-up", help: "Who does what next, when the committee will check back, and what would change the recommendation." },
+          ],
+        },
         { type: "prompts", ids: ["rewrite"] },
         { type: "perspectives", heading: "Options others have considered", intro: ["Compare your list with these. None of them is the answer."], after: "choice", options: "case-options" },
       ],
@@ -494,6 +517,16 @@ export default {
       shortLabel: "The neighbors",
       required: true,
     },
+    "rule-right": {
+      type: "textarea",
+      label:
+        "Is the rule right? This case's invented reporting law requires a report only when an older adult can't, because of an impairment, get the care she needs. Should the duty turn on inability, or also cover an adult who can but won't? Should it apply only to people 60 and older? Give the strongest argument for the law as written and the strongest for changing it.",
+      shortLabel: "Is the rule right?",
+      help: "The law is in the item on guardianship, adult protective services, and the city.",
+      required: true,
+      rows: 6,
+      notes: "Added 2026-12-07 after the case audit (light depth); review against the Writing Guide.",
+    },
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Recommendation", required: true },
     rewrite: {
       type: "textarea",
@@ -550,7 +583,7 @@ export default {
       { title: "1. What is being decided", ids: ["decision", "deciders", "initial-view"], lists: ["opts"] },
       { title: "2. The disagreements", ids: ["disagreements", "labels", "story"] },
       { title: "3. Reasons and warrants", ids: ["warrant", "how-far"] },
-      { title: "4. The other side", ids: ["strongest", "breaks", "neighbors"] },
+      { title: "4. The other side", ids: ["strongest", "breaks", "neighbors", "rule-right"] },
       { title: "5. Recommendation", ids: ["choice", "rewrite"] },
     ],
   },

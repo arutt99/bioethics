@@ -131,7 +131,9 @@ for (const [id, p] of Object.entries(prompts)) {
   if (p.type === "choice") need(optionSets[p.options], `prompt ${id}: unknown option set "${p.options}"`);
   if (p.requiredIf) need(prompts[p.requiredIf.prompt], `prompt ${id}: requiredIf points to unknown prompt`);
 }
-const BLOCKS = ["text", "callout", "list", "quote", "record", "items", "concepts", "prompts", "options", "optionFields", "consultNote", "carryForward", "trajectory", "perspectives"];
+const BLOCKS = ["text", "callout", "list", "quote", "record", "items", "concepts", "prompts", "options", "optionFields", "consultNote", "carryForward", "trajectory", "perspectives", "reveal"];
+// Blocks a reveal block may hold: content only, never answers.
+const REVEAL_INNER = ["text", "callout", "list", "quote", "record", "items"];
 // Option lists students write themselves ("options" blocks), by block id.
 const listBlocks = {};
 const sectionOfList = {};
@@ -182,9 +184,19 @@ for (const s of source.worksheet || []) {
       need(prompts[b.prompt] && prompts[b.prompt].type === "choice", `section ${s.id}: perspectives needs a choice prompt, or "after" and "options"`);
     }
     if (b.type === "carryForward") for (const id of b.ids) need(!prompts[id] || prompts[id].type !== "listChoice", `section ${s.id}: a list choice can't be carried forward; carry forward the written justification instead`);
+    if (b.type === "reveal") {
+      need(prompts[b.after] && ["textarea", "text", "choice"].includes(prompts[b.after].type), `section ${s.id}: reveal "after" must name a text or choice prompt`);
+      need(Array.isArray(b.blocks) && b.blocks.every((x) => REVEAL_INNER.includes(x.type)), `section ${s.id}: a reveal block holds only ${REVEAL_INNER.join(", ")} blocks`);
+      for (const x of b.blocks || []) if (x.type === "items") for (const id of x.ids) need(items[id], `section ${s.id}: unknown item "${id}"`);
+    }
   }
 }
 const partsList = source.parts || [];
+for (const [id, it] of Object.entries(items)) {
+  if (!it.revealAfter) continue;
+  need(!partsList.length, `item ${id}: revealAfter works only in a single-file case; use a later part instead`);
+  need(prompts[it.revealAfter] && ["textarea", "text", "choice"].includes(prompts[it.revealAfter].type), `item ${id}: revealAfter must name a text or choice prompt`);
+}
 for (const p of partsList) {
   for (const id of p.worksheet || []) need(sectionById[id], `part ${p.id}: unknown worksheet section "${id}"`);
   for (const id of p.items || []) need(items[id], `part ${p.id}: unknown item "${id}"`);
@@ -252,7 +264,9 @@ const releases = partsList.length ? partsList.map((p) => p.items || []) : [Objec
 const itemOrder = [];
 const releasedIn = {};
 releases.forEach((ids, partIndex) => {
-  const sorted = [...ids].sort((a, b) => KINDS.indexOf(items[a].kind) - KINDS.indexOf(items[b].kind));
+  // Items revealed during the case come last, so their numbers follow the rest.
+  const rank = (id) => (items[id].revealAfter ? KINDS.length : 0) + KINDS.indexOf(items[id].kind);
+  const sorted = [...ids].sort((a, b) => rank(a) - rank(b));
   for (const id of sorted) {
     releasedIn[id] = partIndex;
     itemOrder.push(id);
@@ -299,8 +313,10 @@ function assemble(part, partIndex) {
         if (b.options) usedOptionSetNames.add(b.options);
       }
       if (b.type === "items") for (const id of b.ids) if (!fileItems.includes(id)) fail(`section ${s.id} points to item "${id}", which is not released until a later part`);
+      if (b.type === "reveal") usedPrompts.add(b.after);
     }
   }
+  for (const id of fileItems) if (items[id].revealAfter) usedPrompts.add(items[id].revealAfter);
   for (const id of fileItems) if (prompts[`notes.${id}`]) usedPrompts.add(`notes.${id}`);
   for (const sec of report.sections) (sec.ids || []).forEach((id) => usedPrompts.add(id));
   for (const id of Object.keys(Object.fromEntries(report.sections.flatMap((sec) => sec.lists || []).map((x) => [x, 1])))) {
