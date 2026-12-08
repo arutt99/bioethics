@@ -92,7 +92,7 @@ A case file is an ES module (`export default { ... }`) or JSON.
 
 ### Items
 
-Every item has `kind`, `title`, and optionally `look` (how its page is drawn: `chart`, `interview`, `reference`, `document`, or `letter`; the default follows the kind), `bandLabel` (the label in the band across the top of its page), `summary` (one line on the tile), `source`, `introduction[]`, `sections[]`, `limits[]` (shown as "What this can't tell you"), `noteLabel`, and `noteField: false` to remove its notes box.
+Every item has `kind`, `title`, and optionally `look` (how its page is drawn: `chart`, `interview`, `reference`, `document`, or `letter`; the default follows the kind), `bandLabel` (the label in the band across the top of its page), `summary` (one line on the tile), `source`, `introduction[]`, `sections[]`, `limits[]` (shown as "What this can't tell you"), `noteLabel`, `noteField: false` to remove its notes box, and `revealAfter` (see Staged reveals).
 
 Each entry in `sections` can have `heading`, `paragraphs[]`, `items[]` (a bulleted list), `rows` (`[label, value]` pairs, shown as a table), `quote[]`, and `quoteSource`.
 
@@ -138,6 +138,7 @@ dementia: {
 | `optionFields` | More fields for each named option from an `options` block, in a later section. `{ list, heading, intro[], fields[{ key, label }], required }` |
 | `dissent` | The committee vote. Write just `{ type: "dissent" }`, usually in question 5. Students choose Unanimous or Not unanimous. Not unanimous opens a required **Minority view**: the dissenting position, its strongest reason, and what would change the majority's mind. Optional `heading`, `intro`, `required` |
 | `consultNote` | The note the committee leaves in the chart for the clinician who asked, usually in question 5. `{ to, from, re, wordLimit, heading, intro, fields, required }`. `to` is the requesting clinician (for example "Dr. A. Rivera, attending"); `from` defaults to "Clinical Ethics Committee" plus the team name; `re` defaults to the case title. The default fields follow the four-part recommendation: ethical question, relevant facts, recommendation, why this recommendation, what it still owes, and next steps and follow-up (including what would change the recommendation). A word count guides length (default 250 words) but never blocks |
+| `reveal` | A staged reveal inside a section. `{ after, heading, locked, blocks[] }`. Its `blocks` (only `text`, `callout`, `list`, `quote`, `record`, or `items`) stay hidden until the prompt named by `after` has an answer; until then a note says what opens it (`locked` replaces that note) |
 | `perspectives` | Either `{ heading, intro[], prompt }` for a `choice` prompt (shows the chosen option and the rest), or `{ heading, intro[], after, options }` to show an option set only once the prompt named by `after` is answered |
 
 A `listChoice` prompt (`{ type: "listChoice", list: "<options block id>" }`) offers the student's own named options as radio buttons. A case can have one `dissent` and one `consultNote`. Both always reach the report without being listed: the consult note opens the report of its part and the final report, and the committee vote closes them. List their ids in a report section yourself (`committee.vote`, `committee.dissent`, `note.question`, and so on) to place them elsewhere.
@@ -146,7 +147,17 @@ An `options` block, its `optionFields`, and any `listChoice` from it must be in 
 
 Use stable prompt ids. Answers are saved by id, so renaming a label is safe but reusing an id for a different question attaches old answers to it.
 
-### New information
+#### Staged reveals
+
+A single-file case can hold a fact back until committees have committed to a view. Give the item `revealAfter: "<prompt id>"`: it stays out of the case file (and out of the count in the navigation column) until that prompt has an answer, then appears at the top of the case file under **New in the case file** with a New tag, and screen readers hear that it has arrived. Revealed items are numbered after all the others. To show it in the worksheet at the same moment, add a `reveal` block after the prompt with an `items` block inside. Answers written after the reveal go in ordinary prompts below it; say in their help text that they follow the new item.
+
+The material is hidden on the page, not kept secret: anyone who reads the page source can find it. For a two-part case, use `parts` instead.
+
+### Scaffolding cases
+
+Scaffolding cases (the reasoning chapters) are short single-file cases of three or four steps, each practicing one move. Set `labels: { worksheet: "Steps", section: "Step" }`, keep the case file to two to five items that everyone reads, and put the worked example above its prompt as a `callout` with `label: "Worked example"`. They use no `options` block, vote, or consult note; the last step asks for a short piece of writing instead.
+
+## New information
 
 A later part adds items to the case file. It doesn't have to change anyone's mind: most of the time it's simply more to weigh, such as a new person to hear from, a document, or a changed constraint. Write the prompt so that keeping a view is as acceptable as changing it, for example: "Does the new information change your recommendation, or how you would carry it out? It's fine if it doesn't. Explain why."
 

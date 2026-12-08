@@ -38,6 +38,18 @@
     return KINDS[0];
   }
 
+  // An item with revealAfter stays out of the case file until that prompt has an answer.
+  function released(id) {
+    var after = ITEMS[id].revealAfter;
+    return !after || !!String(value(after)).trim();
+  }
+  function shownItems() {
+    return ITEM_ORDER.filter(released);
+  }
+  function isFresh(id) {
+    return !!(ITEMS[id].isNew || ITEMS[id].revealAfter);
+  }
+
   // Every case-file item gets a notes field unless the case turns it off.
   ITEM_ORDER.forEach(function (id) {
     var it = ITEMS[id];
@@ -479,12 +491,12 @@
     var view = currentView();
     nav.appendChild(el("h2", { text: "Consultation" }));
 
-    var openedCount = ITEM_ORDER.filter(function (id) {
+    var openedCount = shownItems().filter(function (id) {
       return state.opened[id];
     }).length;
     var cf = CASE.caseFile || {};
     function fileButton(number) {
-      return navButton("file", number, cf.navLabel || "Case file", openedCount + " of " + ITEM_ORDER.length + " items opened", view === "file" || view.indexOf("item:") === 0);
+      return navButton("file", number, cf.navLabel || "Case file", openedCount + " of " + shownItems().length + " items opened", view === "file" || view.indexOf("item:") === 0);
     }
     var top = el("ul", null, [el("li", null, [navButton("start", "•", "Overview", null, view === "start")])]);
     if (!FILE_STEP) top.appendChild(el("li", null, [fileButton("•")]));
@@ -563,7 +575,7 @@
             el("span", { className: "tile-title" }, [el("span", { className: "visually-hidden", text: "Item " + it.number + ": " }), it.title]),
             it.summary ? el("span", { className: "tile-summary", text: it.summary }) : null,
             el("span", { className: "tile-status" }, [
-              it.isNew ? el("span", { className: "tag new", text: "New" }) : null,
+              isFresh(id) ? el("span", { className: "tag new", text: "New" }) : null,
               el("span", { text: read ? "Opened" : "Not opened yet" }),
             ]),
           ]),
@@ -583,19 +595,21 @@
     paragraphs(cf.intro || ["Open any item, in any order. Nothing here is required reading, but your recommendation should rest on what you find."], "lead").forEach(function (n) {
       main.appendChild(n);
     });
-    var fresh = ITEM_ORDER.filter(function (id) {
+    var shown = shownItems();
+    var fresh = shown.filter(isFresh);
+    var partFresh = shown.some(function (id) {
       return ITEMS[id].isNew;
     });
     if (fresh.length) {
-      main.appendChild(el("h3", { text: "New in " + (PART ? PART.label : "this part") }));
+      main.appendChild(el("h3", { text: partFresh ? "New in " + (PART ? PART.label : "this part") : "New in the case file" }));
       main.appendChild(tileList(fresh));
     }
     KINDS.forEach(function (k) {
-      var ids = ITEM_ORDER.filter(function (id) {
-        return ITEMS[id].kind === k.id && !ITEMS[id].isNew;
+      var ids = shown.filter(function (id) {
+        return ITEMS[id].kind === k.id && !isFresh(id);
       });
       if (!ids.length) return;
-      main.appendChild(el("h3", { text: (fresh.length ? "Earlier: " : "") + k.heading }));
+      main.appendChild(el("h3", { text: (partFresh ? "Earlier: " : "") + k.heading }));
       main.appendChild(tileList(ids));
     });
     main.appendChild(
@@ -642,6 +656,29 @@
 
   function renderItem(id) {
     var it = ITEMS[id];
+    if (!released(id)) {
+      var where = sectionWithPrompt(it.revealAfter);
+      main.appendChild(el("p", { className: "stage-label", text: "Case file" }));
+      main.appendChild(el("h2", { text: "Not in the case file yet" }));
+      main.appendChild(
+        el("div", { className: "callout" }, [
+          el("p", { text: "This item arrives after you answer “" + (PROMPTS[it.revealAfter].shortLabel || PROMPTS[it.revealAfter].label) + "”" + (where ? " in “" + where.title + "”." : ".") }),
+        ])
+      );
+      main.appendChild(
+        el("div", { className: "actions" }, [
+          el("button", {
+            type: "button",
+            className: "btn",
+            text: "Back to the case file",
+            onclick: function () {
+              go("file");
+            },
+          }),
+        ])
+      );
+      return;
+    }
     var k = kind(it.kind);
     var look = LOOKS[it.look] ? it.look : k.look;
     main.appendChild(el("p", { className: "stage-label", text: "Case file · Item " + it.number + " · " + k.label + (it.isNew ? " · New" : "") }));
@@ -687,8 +724,8 @@
     main.appendChild(el("article", { className: "sheet sheet-" + look }, [head, body]));
     if (PROMPTS["notes." + id]) main.appendChild(el("div", { className: "notepad" }, [renderPrompt("notes." + id)]));
 
-    var pos = ITEM_ORDER.indexOf(id);
-    var nextId = ITEM_ORDER[pos + 1];
+    var order = shownItems();
+    var nextId = order[order.indexOf(id) + 1];
     var back = returnButton("btn");
     var buttons = [
       back,
@@ -769,6 +806,8 @@
         return renderTrajectory(block);
       case "perspectives":
         return trackPerspectives(block);
+      case "reveal":
+        return trackReveal(block);
       case "options":
         return renderOptions(block);
       case "optionFields":
@@ -884,6 +923,62 @@
       entry.node = fresh;
     });
   }
+
+  // A reveal block shows its content only once the prompt named by "after" has an answer,
+  // for a staged reveal such as a new fact or what happened.
+  var shownReveals = [];
+
+  function revealOpen(block) {
+    return !!String(value(block.after)).trim();
+  }
+
+  function renderReveal(block) {
+    var nodes = [block.heading ? el("h3", { text: block.heading }) : null];
+    if (!revealOpen(block)) {
+      var p = PROMPTS[block.after];
+      nodes.push(
+        el("div", { className: "callout" }, [
+          el("p", { text: block.locked || "This opens after you answer “" + (p.shortLabel || p.label) + "”." }),
+        ])
+      );
+      return el("section", { className: "reveal" }, nodes);
+    }
+    block.blocks.forEach(function (b) {
+      nodes.push(renderBlock(b));
+    });
+    return el("section", { className: "reveal" }, nodes);
+  }
+
+  function trackReveal(block) {
+    var node = renderReveal(block);
+    shownReveals.push({ block: block, node: node, open: revealOpen(block) });
+    return node;
+  }
+
+  // Called on every change, so it redraws only when a reveal opens or closes.
+  function refreshReveals(promptId) {
+    var changed = false;
+    shownReveals.forEach(function (entry) {
+      if (entry.block.after !== promptId) return;
+      var open = revealOpen(entry.block);
+      if (open === entry.open) return;
+      var fresh = renderReveal(entry.block);
+      entry.node.replaceWith(fresh);
+      entry.node = fresh;
+      entry.open = open;
+      changed = true;
+      if (open) announce("New material is open below: " + (entry.block.heading || "more of the case") + ".");
+    });
+    ITEM_ORDER.forEach(function (id) {
+      if (ITEMS[id].revealAfter !== promptId) return;
+      var key = "reveal:" + id;
+      var open = released(id);
+      if (open && !revealAnnounced[key]) announce("Item " + ITEMS[id].number + ", " + ITEMS[id].title + ", is now in the case file.");
+      revealAnnounced[key] = open;
+    });
+    return changed;
+  }
+  var revealAnnounced = {};
 
   function perspectiveBody(opt) {
     var v = CASE.perspectives[opt.id];
@@ -1131,6 +1226,7 @@
         refreshDependents(id);
         refreshPerspectives(id);
       }
+      refreshReveals(id);
       renderNav();
     }
 
@@ -1577,6 +1673,10 @@
     main.textContent = "";
     main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
     shownPerspectives = [];
+    shownReveals = [];
+    ITEM_ORDER.forEach(function (id) {
+      if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);
+    });
     renderNav();
     if (view === "file") return renderFile();
     if (view === "report") return renderReport();
