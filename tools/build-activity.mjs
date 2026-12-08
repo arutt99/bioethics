@@ -61,7 +61,7 @@ const prompts = source.prompts || {};
 const optionSets = source.optionSets || {};
 // Every report asks for a team name and members; supply plain defaults.
 prompts["team.name"] ||= { type: "text", label: "Team name", shortLabel: "Team" };
-prompts["team.members"] ||= { type: "text", label: "Team members", help: "First and last names, separated by commas." };
+prompts["team.members"] ||= { type: "text", label: "Team members", help: "List only members present for today's discussion: first and last names, separated by commas." };
 
 // ---------- Standard blocks ----------
 // Two blocks every case can use with one line, written the same way in every case:
