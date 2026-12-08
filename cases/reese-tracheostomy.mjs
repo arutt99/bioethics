@@ -27,7 +27,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: [],
   },
 
   items: {
@@ -104,7 +103,6 @@ export default {
           ],
         },
       ],
-      limits: ["How Mr. Reese in particular would do, or what kind of recovery he might make."],
       notes: "Drafted by Claude 2026-12-07. Needs a clinician's check, including typical timing and whether an ICU tracheostomy can usually be removed later.",
     },
 
@@ -123,7 +121,6 @@ export default {
           ],
         },
       ],
-      limits: ["This policy is invented for this case. Real hospitals and states handle patients with no one to speak for them in different ways."],
       notes: "Invented by Claude 2026-12-07; review, and decide whether to name a real hospital or state rule instead.",
     },
 

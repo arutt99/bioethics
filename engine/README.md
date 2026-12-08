@@ -49,11 +49,11 @@ A consult day gives a case 50 to 60 minutes of a 75-minute session. Keep the cas
 The instructor cleaned up ETHOS on 2026-12-08. Every new or edited case follows these rules:
 
 - **No start-screen boilerplate.** The opening screen has the title and the `lead` paragraph, plus a content note under "Before you begin" where the case needs one. Don't add "Your role", "What you will produce", or "Timing" sections.
-- **No reading instructions in the case file.** No "Read all three items before you start. They are short." A focus or scaffolding case sets `caseFile.intro: []`, because leaving it out shows the engine's default line.
+- **No reading instructions in the case file.** No "Read all three items before you start. They are short." and no "Split the items among the committee, read them, and report back." Leave `caseFile.intro` out; the engine no longer shows a default line there.
 - **No timings and no lengths.** No "About 7 minutes" in a section introduction, no "(about 20 minutes)" anywhere, no "about 100 words" in a prompt label, and no `durationMinutes` on the homepage (leave it `null`). The consult note has no word count. If a section introduction held only a timing, use `introduction: []`.
 - **No "what opens when" lines in an introduction.** Not "Question 2 opens once you have written your first answer." (A `reveal` block's own locked note is fine.)
 - **No "Options others have considered."** The `perspectives` block, `perspectives` data, and the case's own `optionSets` for comparison are gone from the engine; the build rejects a `perspectives` block. Keep the case's options in the instructor notes for the debrief.
-- **No "What this can't tell you" on the Mr. Evans items.** Removed from both Evans cases; whether to drop `limits` from the other cases is still open. Don't add new ones until that's settled.
+- **No "What this can't tell you" boxes.** Removed from every case, and the engine no longer draws them; the build rejects an item with `limits`. If a law or policy is invented for the case, say so in the instructor notes.
 - Medical background items no longer carry the fixed "Plain-language background…" line; the engine dropped it.
 - The homepage has no tagline under the title.
 
@@ -92,7 +92,7 @@ A case file is an ES module (`export default { ... }`) or JSON.
 | `versionNote` | Optional banner on the opening screen (for drafts) |
 | `start` | Opening screen: `heading`, `lead`, `startLabel` (default "Open the case file"), `sections[]`. Can be set per part instead |
 | `labels` | Optional `{ worksheet, section }`: the worksheet's name in the navigation column and the name of one section. For the five questions: `{ worksheet: "The five questions", section: "Question" }` |
-| `caseFile` | Optional `{ heading, intro[], step, navLabel }`. `heading` and `intro` appear above the tiles (for example, roundtable instructions). `step` makes the case file a numbered step (six-step cases only); `navLabel` is its name in the navigation column. Can be set per part |
+| `caseFile` | Optional `{ heading, step, navLabel }`. `heading` appears above the tiles. `step` makes the case file a numbered step (six-step cases only); `navLabel` is its name in the navigation column. Can be set per part |
 | `items` | The case file: `{ id: item }`. See below |
 | `worksheet` | Written sections: `[{ id, title, introduction[], blocks[], step }]`. Sections are numbered in order; `step` repeats an earlier number, for a follow-up such as a second Question 5 in a later part. Use it only on the last sections |
 | `prompts` | `{ id: { type: textarea\|text\|choice\|listChoice, label, shortLabel, help, required, requiredIf: { prompt, equals }, options, restateLabel, rows } }`. `team.name` and `team.members` are added if missing. A `requiredIf` prompt appears only when its condition holds. If a student changes the choice after writing, the text stays on screen, labelled as left out of the report |
@@ -102,7 +102,7 @@ A case file is an ES module (`export default { ... }`) or JSON.
 
 ### Items
 
-Every item has `kind`, `title`, and optionally `look` (how its page is drawn: `chart`, `interview`, `reference`, `document`, or `letter`; the default follows the kind), `bandLabel` (the label in the band across the top of its page), `summary` (one line on the tile), `source`, `introduction[]`, `sections[]`, `limits[]` (shown as "What this can't tell you"), `noteLabel`, `noteField: false` to remove its notes box, and `revealAfter` (see Staged reveals).
+Every item has `kind`, `title`, and optionally `look` (how its page is drawn: `chart`, `interview`, `reference`, `document`, or `letter`; the default follows the kind), `bandLabel` (the label in the band across the top of its page), `summary` (one line on the tile), `source`, `introduction[]`, `sections[]`, `noteLabel`, `noteField: false` to remove its notes box, and `revealAfter` (see Staged reveals).
 
 Each entry in `sections` can have `heading`, `paragraphs[]`, `items[]` (a bulleted list), `rows` (`[label, value]` pairs, shown as a table), `quote[]`, and `quoteSource`.
 
@@ -179,10 +179,7 @@ export default {
   version: "0.1-draft",
   title: "My Case",
   labels: { worksheet: "The five questions", section: "Question" },
-  caseFile: {
-    heading: "Case file",
-    intro: ["Split the items among the committee, read them, and report back. Come back here whenever a question sends you looking."],
-  },
+  caseFile: { heading: "Case file" },
   items: { /* about 8 to 10: records, people, medical background, policies */ },
   worksheet: [
     {

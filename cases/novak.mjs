@@ -35,9 +35,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: [
-      "Split the items among the committee, read them, and report back. Everyone should read item 3, Riley's own account. Come back here whenever a question sends you looking.",
-    ],
   },
 
   items: {
@@ -115,7 +112,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether her pain, her mood, or her circumstances drive her wish most.", "Whether anything not yet tried would help."],
       notes: "Restates the source, simplified, with several further diagnoses left out. Review.",
     },
 
@@ -175,7 +171,6 @@ export default {
           ],
         },
       ],
-      limits: ["What \"treatable\" would mean for a patient who declines psychiatric treatment.", "How long reassessment should take."],
       notes: "Source in substance; the name and wording are new.",
     },
 
@@ -354,7 +349,6 @@ export default {
           ],
         },
       ],
-      limits: ["Surrogate rules vary by state; the state law here is invented."],
       notes:
         "Refusal and hospice rules drafted from real law; verify the Medicare wording and how refusal law applies where you teach. The surrogate law and the hospital policy are invented, labeled as invented, and were decided by Claude 2026-12-07; review.",
     },

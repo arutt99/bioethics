@@ -12,7 +12,7 @@ Static GitHub Pages site (published from `main` → `/docs`) that lists ETHOS bi
 - Use relative links only; the site is served under `/bioethics/`.
 - Insert settings text with `textContent`, never `innerHTML`.
 - Keep the Content-Security-Policy `<meta>` tags in `docs/index.html` and `engine/template.html`. Don't loosen them (no external hosts, no `connect-src`) without the instructor's say-so.
-- Student pages carry no timings, word counts, start-screen "Your role / What you will produce / Timing" sections, "read all items first" lines, "Options others have considered" comparisons, or homepage tagline. See "Text that stays off student pages" in `engine/README.md` (decided 2026-12-08).
+- Student pages carry no timings, word counts, start-screen "Your role / What you will produce / Timing" sections, "read all items first" or "split the items" lines, "What this can't tell you" boxes, "Options others have considered" comparisons, or homepage tagline. See "Text that stays off student pages" in `engine/README.md` (decided 2026-12-08).
 - Out of scope for v1: accounts, dashboards, analytics, grading, central submissions, paid services.
 
 ## Commands

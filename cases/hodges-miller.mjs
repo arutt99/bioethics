@@ -31,9 +31,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: [
-      "Split the items among the committee, read them, and report back. Item 2 is the timeline; everyone should read it. Come back here whenever a question sends you looking.",
-    ],
   },
 
   items: {
@@ -103,11 +100,6 @@ export default {
           ],
         },
       ],
-      limits: [
-        "How long she went without enough oxygen, and when.",
-        "Whether she would have survived the asthma attack with a breathing tube instead.",
-        "Which event, or which combination, caused the brain injury.",
-      ],
       notes:
         "Events restate the sources; the six-hour interval follows \"Hard Decision\" (the 2024 version says one hour). Clock times and the respiratory therapy call were decided by Claude 2026-12-05; review.",
     },
@@ -134,7 +126,6 @@ export default {
           ],
         },
       ],
-      limits: ["What Dr. Okafor knew when she spoke to Mr. Miller.", "Whether anyone has read the event report yet."],
       notes: "Invented; the sources don't say what was reported or told (decided by Claude 2026-12-05; review).",
     },
 
@@ -315,7 +306,6 @@ export default {
         },
       ],
       source: "Gallagher, \"Duty to Disclose Someone Else's Error?\" PSNet (AHRQ, 2011); ANA Code of Ethics for Nurses (2025); AHRQ PSNet primer on disclosure of errors. All paraphrased.",
-      limits: ["These are paraphrases, not the authors' own words.", "Professional guidance is not law."],
       notes: "Paraphrased by Claude 2026-12-05: Gallagher from the online PSNet page; ANA 3.3 from the ANA's online Code; the PSNet primer (last reviewed 2024). Check wording if you want quotations.",
     },
 
@@ -350,7 +340,6 @@ export default {
           ],
         },
       ],
-      limits: ["The hospital's policy is invented for this case.", "Apology and medical-examiner laws differ from state to state."],
       notes: "Hospital policy invented (decided by Claude 2026-12-05; review), modeled on the PSNet commentary. Verify the ACGME duty-hour limits and state apology and ME rules.",
     },
   },

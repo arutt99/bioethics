@@ -26,7 +26,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: [],
   },
 
   items: {

@@ -592,7 +592,7 @@
     var cf = CASE.caseFile || {};
     main.appendChild(el("p", { className: "stage-label", text: FILE_STEP ? "Step " + FILE_STEP + " of " + STEP_COUNT : "Case file" }));
     main.appendChild(el("h2", { text: cf.heading || "Case file" }));
-    paragraphs(cf.intro || ["Open any item, in any order. Nothing here is required reading, but your recommendation should rest on what you find."], "lead").forEach(function (n) {
+    paragraphs(cf.intro || [], "lead").forEach(function (n) {
       main.appendChild(n);
     });
     var shown = shownItems();
@@ -714,9 +714,6 @@
           })
         )
       );
-    }
-    if (it.limits) {
-      body.appendChild(el("div", { className: "callout attention" }, [el("p", { className: "callout-label", text: "What this can’t tell you" })].concat(paragraphs(it.limits))));
     }
     main.appendChild(el("article", { className: "sheet sheet-" + look }, [head, body]));
     if (PROMPTS["notes." + id]) main.appendChild(el("div", { className: "notepad" }, [renderPrompt("notes." + id)]));

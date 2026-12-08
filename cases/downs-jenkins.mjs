@@ -30,9 +30,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: [
-      "Split the items among the committee, read them, and report back. Item 4 is the draft referral; everyone should read it. Come back here whenever a question sends you looking.",
-    ],
   },
 
   items: {
@@ -90,11 +87,6 @@ export default {
           ],
         },
       ],
-      limits: [
-        "Why she lives this way.",
-        "Whether she could do these things and chooses not to.",
-        "Whether the conditions are getting worse or have been the same for years.",
-      ],
     },
 
     clinic: {
@@ -114,7 +106,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether she can make decisions about her own care, which no one has assessed.", "What condition her feet are in."],
       notes: "Source, except the medicines and not-done rows (decided by Claude 2026-12-05; review).",
     },
 
@@ -133,7 +124,6 @@ export default {
           ],
         },
       ],
-      limits: ["Who wrote each claim, and what each one rests on."],
       notes: "Invented for committees to test (drafted by Claude 2026-12-05; review).",
     },
 
@@ -334,7 +324,6 @@ export default {
           ],
         },
       ],
-      limits: ["The reporting law and the city's powers are invented for this case.", "Guardianship and APS law differ from state to state."],
       notes:
         "Drafted by Claude 2026-12-05; the reporting law and city powers were decided by Claude and are invented. Verify the 2017 UGCOPAA summary and adoption count, and the 2024 federal APS rule and its dates.",
     },

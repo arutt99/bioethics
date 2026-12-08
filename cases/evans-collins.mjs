@@ -27,7 +27,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: ["Split the items among the committee, read them, and report back. Come back here whenever a question sends you looking."],
   },
 
   items: {
@@ -75,7 +74,6 @@ export default {
           ],
         },
       ],
-      limits: ["What is causing the fluid.", "How urgent the procedure is."],
       notes: "Restates the source.",
     },
 
@@ -241,7 +239,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether a resident must volunteer that it's her first. The policy doesn't say."],
       notes:
         "Invented and labeled as invented; decided by Claude 2026-12-07. It deliberately leaves the first-time question open. To use a real policy, check your institution's, the AMA opinions on informed consent, and the ACGME supervision rules first.",
     },

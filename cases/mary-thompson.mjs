@@ -29,7 +29,6 @@ export default {
   },
   caseFile: {
     folder: true,
-    intro: ["Open the items in any order. At a roundtable, divide them among your team and report back."],
   },
 
   items: {
@@ -97,11 +96,6 @@ export default {
           answer: ["My anxiety and my pain have kept me from getting any restful sleep."],
         },
       ],
-      limits: [
-        "What her family thinks of her decision.",
-        "Whether anyone has assessed her pain, anxiety or mood.",
-        "What palliative or hospice care, if any, she has been offered.",
-      ],
       notes: "Answers restate the source document in Mary's voice. Nothing added.",
     },
 
@@ -138,7 +132,6 @@ export default {
           answer: ["I'm afraid she'll feel even more desperate, and more alone in her suffering."],
         },
       ],
-      limits: ["Mary has said the pills are for sleep. Dr. Thompson's belief that she plans an overdose comes from how well he knows her, not from anything she has told him."],
       notes: "Answers restate the source document in Dr. Thompson's voice. Nothing added.",
     },
 
@@ -235,7 +228,6 @@ export default {
           paragraphs: ["Every state allows a patient who can make medical decisions to refuse or stop treatment, including treatment that keeps them alive."],
         },
       ],
-      limits: ["The case doesn't name Mary's state, so you can't check the exact wording of its law."],
       notes: "First section restates the source document. The other two were drafted by Claude: check them against current law before release.",
     },
 
@@ -262,7 +254,6 @@ export default {
           ],
         },
       ],
-      limits: ["This is one professional body's position. Some physicians and organizations disagree with it, and it is not law."],
       notes: "Added by Claude; not in the source document. Check the quotation and list against the current AMA text before release.",
     },
   },
@@ -363,7 +354,6 @@ export default {
       type: "textarea",
       label: "What don't you know that you would want to know before deciding? Who could tell you?",
       shortLabel: "What we still need to know",
-      help: "The \u201cWhat this can\u2019t tell you\u201d boxes in the case file are a good place to look.",
       required: true,
     },
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Chosen option", required: true },

@@ -26,7 +26,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: ["Split the items among the committee, read them, and report back. Come back here whenever a question sends you looking."],
   },
 
   items: {
@@ -85,7 +84,6 @@ export default {
           ],
         },
       ],
-      limits: ["How long he is likely to live, with or without the tube.", "Whether he ever said what he would want about feeding tubes."],
     },
 
     "nursing-notes": {
@@ -104,7 +102,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether the discomfort comes from the feedings, the tube, or something else.", "Whether a change in the feedings would ease it."],
     },
 
     order: {
@@ -282,7 +279,6 @@ export default {
           ],
         },
       ],
-      limits: ["These are paraphrases, not the Code's own words.", "The Code is a professional guide, not law."],
       notes: "First section restates the source. The 2025 sections were paraphrased by Claude from the ANA's online Code, 2026-12-04. Check the wording if you want a quotation.",
     },
 
@@ -306,7 +302,6 @@ export default {
           ],
         },
       ],
-      limits: ["The state law and the home's policy are invented for this case. Your own state's law may differ."],
       notes: "Both invented and labeled as invented; approved by the instructor 2026-12-05. The policy is modeled on section 5.2 of the 2025 ANA Code.",
     },
   },

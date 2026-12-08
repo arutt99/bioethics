@@ -27,7 +27,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: [],
   },
 
   items: {
@@ -76,7 +75,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether she eats what she takes to her room.", "Whether the weight loss comes from the dining room, from grief, or from something medical."],
       notes: "Drafted by Claude 2026-12-07; the source says only that she is noticeably thinner. The weights were decided by Claude; review.",
     },
 

@@ -121,6 +121,7 @@ for (const kind of ["dissent", "consultNote"]) {
 for (const [id, it] of Object.entries(items)) {
   need(/^[a-z0-9][a-z0-9-]*$/.test(id), `item ${id}: ids use lowercase letters, numbers and hyphens`);
   need(KINDS.includes(it.kind), `item ${id}: kind must be one of ${KINDS.join(", ")}`);
+  need(!it.limits, `item ${id}: "limits" ("What this can't tell you") is no longer shown to students; remove it (decided 2026-12-08)`);
   need(it.title, `item ${id}: missing title`);
   for (const q of it.questions || []) need(q.question && Array.isArray(q.answer), `item ${id}: each question needs "question" and "answer" (a list of paragraphs)`);
 }

@@ -33,7 +33,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: [],
   },
 
   items: {
@@ -84,7 +83,6 @@ export default {
           ],
         },
       ],
-      limits: ["What Dr. Osei would say about today's request.", "Whether a few more days would make his outlook clearer."],
       notes:
         "Decided by Claude 2026-12-07; review. The source says only that the primary team was off for the weekend and objected on Monday that it had been left out. This note puts that fact where committees can see it on Sunday.",
     },
