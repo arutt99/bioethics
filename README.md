@@ -104,7 +104,7 @@ Each entry in `docs/data/activities.json` looks like this:
   "topic": "Ethical Reasoning",
   "week": 1,
   "description": "Work through a consultation and explain your recommendation.",
-  "durationMinutes": 45,
+  "durationMinutes": null,
   "status": "available",
   "order": 1,
   "path": "activities/consultation-01.html"
@@ -117,7 +117,7 @@ Each entry in `docs/data/activities.json` looks like this:
 | `title` | Required. |
 | `topic`, `description` | Text, or `null`. |
 | `week` | Whole number or `null`. Activities are grouped by week when set, otherwise by topic. |
-| `durationMinutes` | Whole number or `null` (hidden when `null`). Don't guess: leave `null` until you know. |
+| `durationMinutes` | Leave `null`. Timings aren't shown to students (decided 2026-12-08), and the homepage no longer displays this field. |
 | `order` | Number; lower appears first. |
 | `path` | `activities/<name>.html`, or `null` if nothing is published yet. |
 | `status` | See below. |

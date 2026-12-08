@@ -25,22 +25,6 @@ export default {
       "Riley Novak is 18. Her intestines don't move food along, so for years she has been fed through an IV line into a vein, and she lives with severe chronic pain. Three weeks ago she agreed to a major bowel operation. Now she has withdrawn that consent, asked for a do-not-resuscitate order, and asked to go home on hospice, stop her IV nutrition, and be kept comfortable while she dies. A psychiatrist says her wish to die comes from a crisis that might pass and that she can't make end-of-life decisions right now. Some of the team want to keep feeding her for a set period, even against her will. Others think that would be forcing treatment on a young woman who has tried everything she can stand. The care team has asked the ethics committee what to do.",
     sections: [
       {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of the hospital's ethics committee. You don't make Riley's medical decisions. Your job is to recommend what the care team should do in the next few days, what it should say to Riley and her family, and what it owes her whatever it decides.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: [
-          "Work through the five questions in any order. Open the case file whenever a question sends you looking. At the end you will download a consultation report with your options, your recommendation, the committee's vote, a consult note for the care team, and a short script for the conversation with Riley.",
-        ],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Split the case file among the committee and report back in about 15 minutes. Leave at least 30 minutes for the five questions."],
-      },
-      {
         heading: "Before you begin",
         paragraphs: [
           "This case involves a young adult who has had thoughts of suicide and wants to stop life-sustaining treatment. If that is hard for you right now, tell your instructor; you don't have to say why. If you are struggling yourself, you can call or text 988, the Suicide and Crisis Lifeline in the U.S.",
@@ -448,7 +432,6 @@ export default {
           ],
         },
         { type: "prompts", ids: ["conversation"] },
-        { type: "perspectives", heading: "Options others have considered", intro: ["Compare your list with these. None of them is the answer."], after: "choice", options: "case-options" },
       ],
     },
   ],
@@ -557,65 +540,14 @@ export default {
     conversation: {
       type: "textarea",
       label:
-        "Write what Dr. Nwosu should say to Riley today about your recommendation, about 100 words. Then check it: would Dr. Nwosu be comfortable telling Riley exactly how she is trying to influence her?",
+        "Write what Dr. Nwosu should say to Riley today about your recommendation. Then check it: would Dr. Nwosu be comfortable telling Riley exactly how she is trying to influence her?",
       shortLabel: "The conversation",
       required: true,
       rows: 7,
     },
   },
 
-  optionSets: {
-    "case-options": [
-      {
-        id: "trial-over-objection",
-        title: "Feed her in the hospital for a set period, over her objection if needed",
-        description:
-          "Follow the hospital's policy: surrogate consent, ethics review, an end date, and daily review of restraint or sedation, with intensive psychiatric treatment.",
-      },
-      {
-        id: "hospice-tpn",
-        title: "Honor the do-not-resuscitate order and discharge her home on hospice, with TPN continuing",
-        description: "Tell her plainly that stopping TPN is still her decision once her capacity is reassessed, and keep up mental health care at home.",
-      },
-      { id: "honor-now", title: "Honor her refusal now", description: "Stop TPN with palliative care, and sedation if needed." },
-      {
-        id: "agreed-trial",
-        title: "Offer a trial she agrees to",
-        description:
-          "A defined period at home or in the hospital, with her chosen pain plan, a fresh capacity assessment by a psychiatrist she accepts, and a written promise about what happens at its end.",
-      },
-      { id: "psych-unit", title: "Admit her to a psychiatric unit", description: "Treat the suicide risk as psychiatry sees it." },
-    ],
-  },
 
-  perspectives: {
-    "trial-over-objection": {
-      addresses: ["The chance that her wish is a crisis that will pass.", "Her mother's fear."],
-      leavesOpen: [
-        "What happens to trust.",
-        "Whether it would be hard paternalism if she has capacity.",
-        "What the team does at the end date if nothing has changed.",
-        "Her parents' disagreement.",
-      ],
-    },
-    "hospice-tpn": {
-      addresses: ["Pain control.", "Getting her out of a setting that may be making her worse.", "Her trust."],
-      leavesOpen: ["What happens if she stops TPN at home.", "Whether using hospice this way is honest."],
-    },
-    "honor-now": {
-      addresses: ["Her repeated, consistent wish.", "Her suffering."],
-      leavesOpen: ["The psychiatrist's finding.", "Her mother.", "Whether her suffering could have been relieved another way."],
-    },
-    "agreed-trial": {
-      addresses: ["Stepping in only to make sure the choice is hers, with her consent."],
-      leavesOpen: ["What to do if she won't agree to any trial."],
-    },
-    "psych-unit": {
-      addresses: ["The suicide risk as psychiatry sees it."],
-      leavesOpen: ["Whether a psychiatric unit can manage TPN and her pain.", "Whether the law allows holding her for a wish to refuse medical treatment."],
-    },
-    notes: "Option set and perspectives drafted by Claude 2026-12-07; review.",
-  },
 
   report: {
     title: "Consultation report",

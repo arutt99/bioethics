@@ -22,27 +22,11 @@ export default {
     heading: "Mr. Evans and Dr. Collins",
     lead:
       "A first-year resident stops the ethics committee with a quick question before she goes in to get a patient's consent. She is about to do a procedure she has watched several times but never done herself. Does she have to tell him?",
-    sections: [
-      {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of a clinical ethics committee. Dr. Collins wants a fast, clear answer. The decision about the procedure is Mr. Evans's; your job is to say what he is owed before he makes it.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: ["Answers to three questions, ending in a one- or two-sentence consent policy and a short note to Dr. Collins."],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Read all three case-file items together (about 5 minutes), then work the questions (about 20 minutes)."],
-      },
-    ],
   },
 
   caseFile: {
     heading: "Case file",
-    intro: ["Read all three items before you start. They are short."],
+    intro: [],
   },
 
   items: {
@@ -93,7 +77,6 @@ export default {
           ],
         },
       ],
-      limits: ["How much a first-timer's risk differs from an experienced operator's when someone supervises."],
       notes: "Definitions restate the source; the risks were drafted by Claude. Not yet checked by a clinician; each claim needs a citation, and numbers only from a source.",
     },
 
@@ -119,7 +102,6 @@ export default {
         },
         { paragraphs: ["States differ on which disclosure standard applies."] },
       ],
-      limits: ["Which standard applies in the state where this hospital is."],
       notes:
         "First two standards and the residents' report restate the source (Parts II and III); the subjective standard comes from Chapter 6. Find and cite the residents' study, and check the standard in the state where you teach.",
     },
@@ -129,26 +111,16 @@ export default {
     {
       id: "q1",
       title: "What is Mr. Evans owed, as the case stands?",
-      introduction: [
-        "About 7 minutes. Answer from the case file as it stands. Question 2 opens once you have written your first answer.",
-      ],
       blocks: [
         { type: "items", heading: "The case file", ids: ["request", "procedure", "standards"] },
         { type: "prompts", ids: ["disagreement", "default", "first-answer"] },
-        {
-          type: "perspectives",
-          heading: "Options others have considered",
-          intro: ["Compare your first answer with these. None of them is the answer."],
-          after: "first-answer",
-          options: "case-options",
-        },
       ],
     },
     {
       id: "q2",
       title: "Does the answer change when one fact changes?",
       introduction: [
-        "About 8 minutes. The case file doesn't say who will supervise Dr. Collins. Here are three possibilities, and two things Mr. Evans might say. For each, keep your first answer or change it.",
+        "The case file doesn't say who will supervise Dr. Collins. Here are three possibilities, and two things Mr. Evans might say. For each, keep your first answer or change it.",
       ],
       blocks: [
         {
@@ -188,7 +160,7 @@ export default {
     {
       id: "q3",
       title: "What should the hospital's rule be?",
-      introduction: ["About 7 minutes."],
+      introduction: [],
       blocks: [{ type: "prompts", ids: ["policy", "note"] }],
     },
   ],
@@ -241,29 +213,14 @@ export default {
     },
     note: {
       type: "textarea",
-      label: "Note to Dr. Collins, about 100 words: what she should say to Mr. Evans this afternoon, and the one fact that would change your advice.",
+      label: "Note to Dr. Collins: what she should say to Mr. Evans this afternoon, and the one fact that would change your advice.",
       shortLabel: "Note to Dr. Collins",
       required: true,
       rows: 6,
     },
   },
 
-  optionSets: {
-    "case-options": [
-      { id: "tell", title: "Tell him plainly", description: "Say it's her first, who will supervise, and that he can ask for someone more experienced." },
-      { id: "role", title: "Name her role without the count", description: "Say a resident in training will do it under supervision, and answer truthfully if asked." },
-      { id: "if-asked", title: "Answer only if asked", description: "Follow the residents' own rule." },
-      { id: "senior", title: "Have someone more experienced do this one", description: "Removes the question for today." },
-    ],
-  },
 
-  perspectives: {
-    tell: { addresses: ["His right to decide who treats him."], leavesOpen: ["What happens to training if many patients decline."] },
-    role: { addresses: ["Honesty about the arrangement."], leavesOpen: ["Whether the count is something a reasonable patient would want to know."] },
-    "if-asked": { addresses: ["The residents' own rule."], leavesOpen: ["The patient who doesn't ask."] },
-    senior: { addresses: ["The immediate risk."], leavesOpen: ["How and with whom Dr. Collins will learn."] },
-    notes: "Drafted by Claude; the 'takes seriously' lines come from the full committee-consult draft. Review.",
-  },
 
   report: {
     title: "Focus case report",

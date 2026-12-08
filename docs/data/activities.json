@@ -1,6 +1,5 @@
 {
   "courseTitle": "ETHOS Bioethics Activities",
-  "courseDescription": "Interactive cases for ethical inquiry and discussion.",
   "activities": [
     {
       "id": "whitfield-dining-room",
@@ -8,7 +7,7 @@
       "topic": "What ethics is and how moral reasons work",
       "week": null,
       "description": "A care-home supervisor must decide today whether to keep holding a grieving, thinning resident to the rule that residents who can walk eat in the dining room. A short scaffolding case: sort the questions, find the reasons, and weigh one fact at a time.",
-      "durationMinutes": 30,
+      "durationMinutes": null,
       "status": "available",
       "order": 1,
       "path": "activities/whitfield-dining-room.html"
@@ -19,7 +18,7 @@
       "topic": "Arguments and disagreements",
       "week": null,
       "description": "On a Sunday afternoon, the parents of a two-week-old on a ventilator ask that it be removed tonight, two days after everyone expected him to die and after his breathing has improved. A short scaffolding case: sort the facts, lay out the arguments, and name the disagreement.",
-      "durationMinutes": 30,
+      "durationMinutes": null,
       "status": "available",
       "order": 2,
       "path": "activities/porter-sunday-request.html"
@@ -30,7 +29,7 @@
       "topic": "Reasoning through hard cases",
       "week": null,
       "description": "A man with no one to speak for him is due for a routine tracheostomy on his twelfth day in intensive care, and the team is hesitant. A short scaffolding case: line up clear cases, test for consistency, and write a full recommendation.",
-      "durationMinutes": 35,
+      "durationMinutes": null,
       "status": "available",
       "order": 3,
       "path": "activities/reese-tracheostomy.html"
@@ -62,8 +61,8 @@
       "title": "Mr. Evans and Dr. Collins (Focus Case)",
       "topic": "Informed consent",
       "week": null,
-      "description": "A first-year resident is about to get consent for a procedure she has never done. Does she have to say it's her first? A 25-minute focus case: answer once, then see how the answer holds up as one fact changes, and write a consent policy.",
-      "durationMinutes": 25,
+      "description": "A first-year resident is about to get consent for a procedure she has never done. Does she have to say it's her first? A focus case: answer once, then see how the answer holds up as one fact changes, and write a consent policy.",
+      "durationMinutes": null,
       "status": "available",
       "order": 6,
       "path": "activities/evans-collins-focus.html"
