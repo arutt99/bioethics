@@ -58,6 +58,39 @@
       "path": "activities/hodges-miller.html"
     },
     {
+      "id": "evans-collins-focus",
+      "title": "Mr. Evans and Dr. Collins (Focus Case)",
+      "topic": "Informed consent",
+      "week": null,
+      "description": "A first-year resident is about to get consent for a procedure she has never done. Does she have to say it's her first? A 25-minute focus case: answer once, then see how the answer holds up as one fact changes, and write a consent policy.",
+      "durationMinutes": 25,
+      "status": "available",
+      "order": 6,
+      "path": "activities/evans-collins-focus.html"
+    },
+    {
+      "id": "evans-collins",
+      "title": "Mr. Evans and Dr. Collins",
+      "topic": "Informed consent",
+      "week": null,
+      "description": "A first-year resident asks the ethics committee a quick question before she goes in to get a patient's consent for a procedure she has watched but never done: does she have to tell him it will be her first?",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 6,
+      "path": "activities/evans-collins.html"
+    },
+    {
+      "id": "novak",
+      "title": "Riley Novak and the Care Team",
+      "topic": "Paternalism and shared decisions",
+      "week": null,
+      "description": "An 18-year-old who has lived for years on IV nutrition with severe chronic pain asks to stop it and go home on hospice. A psychiatrist says she can't make that decision right now, and some of her team want to keep feeding her, even against her will.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 7,
+      "path": "activities/novak.html"
+    },
+    {
       "id": "levy-carson",
       "title": "Martha Levy and Mr. Carson",
       "topic": "Conscience and professional duty",

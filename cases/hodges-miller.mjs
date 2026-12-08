@@ -1,23 +1,26 @@
 // Ellen Hodges and Mrs. Miller: a night nurse who saw a resident's errors before a patient's
 // death is asked to keep the details from the husband, who is coming for his wife's belongings.
 //
-// Committee consult for Chapter 4, When Clinical Judgment Goes Wrong. Built from
-// "ETHOS Case Draft – Ch04 – Ellen Hodges and Mrs. Miller (0.1)" in the instructor's Drive,
+// Committee consult for Chapter 5, When Clinical Judgment Goes Wrong. Built from
+// "ETHOS Case Draft – Ch05 – Ellen Hodges and Mrs. Miller (0.1)" in the instructor's Drive,
 // which restates "Hard Decision" and "Miss Hodges and the Night-Shift Crisis", with disclosure
 // standards from Gallagher, "Duty to Disclose Someone Else's Error?" (AHRQ PSNet, 2011).
 // Teaching notes, the debrief, and the items to verify stay in that Google Doc.
 // Facts beyond the sources were decided by Claude on 2026-12-05 and await the instructor's review.
 // The medical background needs a clinician's check.
+// Version 0.2 on ETHOS (2026-12-07) follows the draft's later changes: the question wording
+// used in Chapter 3, a person-or-system prompt in question 2, an "Is the rule right?" prompt in
+// question 4, and a consult-note field on whether the rule holds up.
 //
 // Build: node tools/build-activity.mjs cases/hodges-miller.mjs docs/activities
 
 export default {
   schemaVersion: 2,
   id: "hodges-miller",
-  version: "0.1-draft",
+  version: "0.2-draft",
   title: "Ellen Hodges and Mrs. Miller",
   versionNote:
-    "Draft 0.1. Some facts and the medical background are still being checked.",
+    "Draft 0.2. Some facts and the medical background are still being checked.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {
@@ -373,7 +376,7 @@ export default {
   worksheet: [
     {
       id: "q1",
-      title: "What exactly is being decided, and who gets to decide?",
+      title: "What's being decided, and who decides?",
       introduction: ["Name the real options, which are often more than the two people are arguing about."],
       blocks: [
         { type: "items", heading: "Start with these", ids: ["request", "timeline", "reports-so-far"] },
@@ -394,11 +397,11 @@ export default {
       introduction: [
         "A disagreement about a fact is settled by finding out. A disagreement about a word is settled by asking what each person means by it. Some disagreements are about neither.",
       ],
-      blocks: [{ type: "prompts", ids: ["disagreements", "told"] }],
+      blocks: [{ type: "prompts", ids: ["disagreements", "told", "person-system"] }],
     },
     {
       id: "q3",
-      title: "What reasons are being given, and what rule connects each to its conclusion?",
+      title: "What reasons are being given, and what rule connects them to the conclusion?",
       blocks: [
         {
           type: "optionFields",
@@ -415,18 +418,38 @@ export default {
     {
       id: "q4",
       title: "What's the strongest case for the other side, and where could each argument break?",
-      blocks: [{ type: "prompts", ids: ["strongest", "cause", "expert", "timing"] }],
+      blocks: [{ type: "prompts", ids: ["strongest", "cause", "expert", "timing", "rule-right"] }],
     },
     {
       id: "q5",
-      title: "What should be done, what does that still owe the people it goes against, and what would change my mind?",
+      title: "What should be done, what is still owed, and what would change my mind?",
       introduction: [
-        "Choose from your own options, then write the consult note. Its last three parts are the rest of question 5: why the recommendation wins, what it still owes, and what would change it.",
+        "Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, whether the rule it turns on holds up, what it still owes, and what would change it.",
       ],
       blocks: [
         { type: "prompts", ids: ["choice"] },
         { type: "dissent" },
-        { type: "consultNote", to: "Ellen Hodges, RN, and the patient safety officer" },
+        {
+          type: "consultNote",
+          to: "Ellen Hodges, RN, and the patient safety officer",
+          fields: [
+            { key: "question", label: "Ethical question", help: "One sentence." },
+            { key: "facts", label: "Relevant facts", help: "Only the facts the recommendation depends on." },
+            { key: "recommendation", label: "Recommendation", help: "What the committee recommends, in plain words." },
+            {
+              key: "reasons",
+              label: "Why this recommendation",
+              help: "The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them.",
+            },
+            {
+              key: "rule",
+              label: "Whether the rule holds up",
+              help: "The rule the recommendation turns on, such as the hospital's disclosure policy, and whether it is right as written.",
+            },
+            { key: "owed", label: "What it still owes", help: "What the recommendation still owes the people it goes against." },
+            { key: "followup", label: "Next steps and follow-up", help: "Who does what next, when the committee will check back, and what would change the recommendation." },
+          ],
+        },
         { type: "prompts", ids: ["tonight"] },
         { type: "perspectives", heading: "Options others have considered", intro: ["Compare your list with these. None of them is the answer."], after: "choice", options: "case-options" },
       ],
@@ -466,6 +489,16 @@ export default {
       label: "Is what Mr. Miller heard this morning (item 3) true? Is it complete? Does the difference matter?",
       shortLabel: "What the family has been told",
       required: true,
+    },
+    "person-system": {
+      type: "textarea",
+      label:
+        "List what went wrong last night. Which failures belong to one person's judgment, and which to the system around her, such as staffing, equipment, and who covers airway emergencies at night? Does the answer change what Ms. Hodges owes the family, or only what the hospital owes?",
+      shortLabel: "Person or system",
+      help: "Think of the Swiss cheese model.",
+      required: true,
+      rows: 6,
+      notes: "Added 2026-12-07 after the case audit.",
     },
     warrant: {
       type: "textarea",
@@ -507,6 +540,15 @@ export default {
       label: "If the family should be told, should it be tonight, or after they've had time to grieve? How does timing change the duty, if at all?",
       shortLabel: "Timing",
       required: true,
+    },
+    "rule-right": {
+      type: "textarea",
+      label:
+        "Is the rule right? The hospital's policy (item 10) gives disclosure to the attending within 72 hours and tells staff not to speculate before then. Give the strongest argument for it (an accurate, consistent account and support for the family) and the strongest against it (delay, a family left with an incomplete account, a witness kept quiet). Would you change it, and how?",
+      shortLabel: "Is the rule right?",
+      required: true,
+      rows: 6,
+      notes: "Added 2026-12-07 after the case audit; depth to check against the Writing Guide.",
     },
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Recommendation", required: true },
     tonight: {
@@ -563,9 +605,9 @@ export default {
     filename: "hodges-miller-report.html",
     sections: [
       { title: "1. What is being decided", ids: ["decision", "deciders", "initial-view"], lists: ["opts"] },
-      { title: "2. The disagreements", ids: ["disagreements", "told"] },
+      { title: "2. The disagreements", ids: ["disagreements", "told", "person-system"] },
       { title: "3. Reasons and warrants", ids: ["warrant", "superior"] },
-      { title: "4. The other side", ids: ["strongest", "cause", "expert", "timing"] },
+      { title: "4. The other side", ids: ["strongest", "cause", "expert", "timing", "rule-right"] },
       { title: "5. Recommendation", ids: ["choice", "tonight"] },
     ],
   },
