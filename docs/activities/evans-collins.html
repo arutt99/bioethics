@@ -1115,20 +1115,6 @@ input[type="text"]:focus {
   text-transform: uppercase;
   color: var(--chart-ink);
 }
-main .word-count {
-  max-width: none;
-}
-.word-count {
-  margin: 16px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  color: var(--ink-muted);
-}
-.word-count.over {
-  color: var(--attention);
-  font-weight: 600;
-}
 @media (max-width: 480px) {
   .consult-note-body {
     padding: 4px 12px 12px;
@@ -1412,7 +1398,7 @@ main .word-count {
   <p>Answers stay in this browser unless you export or download them. Using a shared computer? <button type="button" class="link-button" id="clear-saved">Clear my saved answers</button></p>
 </footer>
 <div class="visually-hidden" id="live" aria-live="polite"></div>
-<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"evans-collins","version":"0.1-draft","title":"Mr. Evans and Dr. Collins","versionNote":"Draft 0.1. Some facts, the testimony, and the medical background are still being checked.","start":{"heading":"Mr. Evans and Dr. Collins","lead":"A first-year resident asks the ethics committee a quick question before she goes in to get a patient's consent. She is about to perform a procedure she has watched several times but never done herself. Does she have to tell him?","sections":[{"heading":"Your role","paragraphs":["You are members of a clinical ethics committee. Dr. Collins has asked for your advice. The decision about what to say is hers and her team's, and the decision about the procedure is Mr. Evans's. Your job is to clarify the question and recommend what she should do."]},{"heading":"What you will produce","paragraphs":["Work through the five questions in any order. Open the case file whenever a question sends you looking. At the end you will download a consultation report with your options, your recommendation, the committee's vote, and a short consult note for Dr. Collins."]},{"heading":"Timing","paragraphs":["Split the case file among the committee and report back in about 15 minutes. Leave at least 25 minutes for the five questions."]}]},"caseFile":{"heading":"Case file","intro":["Split the items among the committee, read them, and report back. Come back here whenever a question sends you looking."]},"labels":{"worksheet":"The five questions","section":"Question"},"part":null,"outline":[{"id":"q1","number":1,"title":"What's being decided, and who decides?","partLabel":null,"partOrder":-1},{"id":"q2","number":2,"title":"What are we actually disagreeing about?","partLabel":null,"partOrder":-1},{"id":"q3","number":3,"title":"What reasons are being given, and what rule connects them to the conclusion?","partLabel":null,"partOrder":-1},{"id":"q4","number":4,"title":"What's the strongest case for the other side, and where could each argument break?","partLabel":null,"partOrder":-1},{"id":"q5","number":5,"title":"What should be done, what is still owed, and what would change my mind?","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"q1","title":"What's being decided, and who decides?","introduction":["Name the real options, which are often more than the two people are arguing about."],"blocks":[{"type":"items","heading":"Start with these","ids":["request","assignment","evans"]},{"type":"prompts","ids":["decision","deciders","initial-view"]},{"type":"options","id":"opts","heading":"The real options","intro":["List every course of action you can see, including ones you'd reject."],"nameHelp":"For example: tell him it's her first, mention a supervised resident without the count, answer only if asked, or have the senior resident do it.","fields":[{"key":"consequences","label":"Likely consequences","help":"For Mr. Evans, for Dr. Collins, and for the patients she will treat later."}],"allFields":[{"key":"consequences","label":"Likely consequences","help":"For Mr. Evans, for Dr. Collins, and for the patients she will treat later.","required":true},{"key":"for","label":"Reasons for","required":true},{"key":"against","label":"Reasons against","required":true}]}]},{"id":"q2","title":"What are we actually disagreeing about?","introduction":["Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, whether something is justified by argument, and who decides by law, policy, or the patient's own authority."],"blocks":[{"type":"prompts","ids":["disagreements","default"]}]},{"id":"q3","title":"What reasons are being given, and what rule connects them to the conclusion?","blocks":[{"type":"optionFields","list":"opts","intro":["For each option, give the grounds (the facts offered) and the warrant (the rule that connects them to the option)."],"fields":[{"key":"for","label":"Reasons for"},{"key":"against","label":"Reasons against"}]},{"type":"prompts","ids":["warrant"]}]},{"id":"q4","title":"What's the strongest case for the other side, and where could each argument break?","blocks":[{"type":"prompts","ids":["strongest","breaks","not-asked","rule-right"]}]},{"id":"q5","title":"What should be done, what is still owed, and what would change my mind?","introduction":["Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, whether the rule it turns on holds up, what it still owes, and what would change it."],"blocks":[{"type":"prompts","ids":["choice"]},{"type":"prompts","heading":"Committee vote","intro":"Real ethics committees record disagreement. A minority view is part of the record, not a failure to agree.","ids":["committee.vote","committee.dissent"]},{"type":"consultNote","to":"Dr. Collins, first-year resident, general internal medicine","fields":[{"key":"question","label":"Ethical question","help":"One sentence."},{"key":"facts","label":"Relevant facts","help":"Only the facts the recommendation depends on."},{"key":"recommendation","label":"Recommendation","help":"What the committee recommends, in plain words."},{"key":"reasons","label":"Why this recommendation","help":"The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them."},{"key":"rule","label":"Whether the rule holds up","help":"The rule the recommendation turns on, such as the disclosure standard or the hospital's policy, and whether it is right as written."},{"key":"owed","label":"What it still owes","help":"What the recommendation still owes the people it goes against."},{"key":"followup","label":"Next steps and follow-up","help":"Who does what next, and what would change the recommendation."}],"ids":["note.question","note.facts","note.recommendation","note.reasons","note.rule","note.owed","note.followup"],"re":"Mr. Evans and Dr. Collins"},{"type":"perspectives","heading":"Options others have considered","intro":["Compare your list with these. None of them is the answer."],"after":"choice","options":"case-options"}]}],"items":{"request":{"kind":"record","look":"letter","title":"Request for ethics consultation","bandLabel":"Consultation request","summary":"Dr. Collins's question, an hour and three-quarters before the procedure.","source":"Dr. Collins, first-year resident, general internal medicine","sections":[{"heading":"Details","rows":[["Patient","Mr. Evans, 57. Admitted through the Emergency Department with chest pain, cough, and shortness of breath. Chest x-ray shows a large pleural effusion."],["Time","2:15 p.m. The procedure is planned for about 4 p.m. today. It isn't an emergency, but his breathing makes the team want to do it this afternoon."]]},{"heading":"Reason for request","paragraphs":["Our team has decided Mr. Evans needs a thoracentesis, both to help him breathe and to test the fluid. My senior resident asked me to do it, and I agreed. I've watched this procedure several times, but I have never done one myself.","I'm about to go in and get his consent. Do I have to tell him this will be my first one? Does it matter that this is a teaching hospital?"]}],"number":1,"isNew":false},"admission":{"kind":"record","look":"chart","title":"Admission summary","bandLabel":"Admission","summary":"Why Mr. Evans is in the hospital, and the plan.","sections":[{"rows":[["Patient","Mr. Evans, 57"],["Arrived at","Emergency Department, a large teaching hospital"],["Complaint","Chest pain, cough, shortness of breath"],["Imaging","Chest x-ray: large pleural effusion (fluid between the layers lining the lungs and chest wall)"],["Admitted to","General internal medicine inpatient team"],["Plan","Thoracentesis, to let the lung expand more freely and to obtain fluid for testing"]]}],"limits":["What is causing the fluid.","How urgent the procedure is."],"number":2,"isNew":false},"assignment":{"kind":"record","look":"chart","title":"Procedure assignment","bandLabel":"Procedure assignment","summary":"Who assigned the procedure, who will do it, and who will supervise.","sections":[{"rows":[["Assigned by","The team's senior resident"],["Performing","Dr. Collins, first-year resident. Has observed the procedure on several occasions; has never performed it."],["Supervision","The senior resident, who has done about five, will be in the room."],["Ultrasound guidance","Yes. The site will be marked with bedside ultrasound just before the procedure."]]}],"number":3,"isNew":false},"collins":{"kind":"person","title":"Dr. Collins","role":"First-year resident","summary":"Her experience, what she planned to say, and why she's asking.","questions":[{"question":"What experience do you have with this procedure?","answer":["I've watched it done several times and never done one myself. I've practiced on a simulator."]},{"question":"What were you planning to say about who's doing it?","answer":["That I'm one of the doctors on his team and I'll be doing the procedure. I hadn't planned to say it's my first, unless he asks."]},{"question":"Why are you asking us?","answer":["If I tell him, I'm afraid he'll say no, and then I don't know when I'll learn. If I don't, I feel like I'm hiding something he'd want to know."]}],"number":4,"isNew":false},"senior":{"kind":"person","title":"The senior resident","role":"Senior resident","summary":"Why the senior resident thinks Dr. Collins needn't say it's her first.","questions":[{"question":"Should Dr. Collins tell him it's her first?","answer":["Every doctor does a first one. He's in a teaching hospital, and that's how this works. I'll be right there."]},{"question":"What if he asks?","answer":["Then she tells him the truth. Nobody lies to a patient who asks."]}],"number":5,"isNew":false},"evans":{"kind":"person","title":"Mr. Evans","role":"Patient","summary":"What he understands, and whether he cares who does it.","questions":[{"question":"What do you understand about the procedure?","answer":["They're going to take some fluid off my lung with a needle so I can breathe. Fine by me."]},{"question":"Would you want to know who's doing it?","answer":["Doesn't much matter to me. You're all doctors here. I leave that to you folks."]}],"number":6,"isNew":false},"thoracentesis":{"kind":"background","title":"Pleural effusion and thoracentesis","summary":"What the fluid is, what the procedure does, and its risks.","sections":[{"heading":"What it is","paragraphs":["A pleural effusion is fluid collecting between the two thin layers that line the lungs and the inside of the chest. A large one presses on the lung so it can't fill properly, which makes breathing hard.","Thoracentesis removes the fluid through a needle placed between the ribs, usually with the patient sitting up and leaning forward, after the skin is numbed."]},{"heading":"What treatment can and can't do","paragraphs":["Removing the fluid usually eases breathing quickly, and testing it helps find the cause. It doesn't treat the cause, and the fluid can come back."]},{"heading":"Risks","paragraphs":["The most common serious complication is a collapsed lung (pneumothorax). Others include bleeding, infection, and pain. Guidelines recommend using ultrasound to guide the needle, and complication rates are reported to be lower with experienced operators."]},{"heading":"Common misunderstandings","items":["That the procedure is surgery. It isn't.","That it cures the underlying problem. It doesn't."]}],"limits":["How much a first-timer's risk differs from an experienced operator's when someone supervises."],"number":7,"isNew":false},"training":{"kind":"background","title":"How residents learn procedures","summary":"What a teaching hospital is, and what residents say about telling patients.","sections":[{"heading":"Teaching hospitals","paragraphs":["A teaching hospital trains new doctors. Residents are licensed physicians in supervised training after medical school; a first-year resident is often called an intern. How closely a resident is supervised is set by national training rules and by each hospital."]},{"heading":"What residents report","paragraphs":["Residents who don't tell patients about their inexperience say that patients sometimes ask how often they have done a procedure, and that when a patient asks, they have a responsibility to answer truthfully."]}],"number":8,"isNew":false},"standards":{"kind":"policy","title":"Disclosure standards","bandLabel":"Legal standards","summary":"Three standards courts use for what a patient must be told.","sections":[{"items":["Professional standard: tell the patient what other professionals with similar training would tell in a similar situation. It follows customary practice but may give too little weight to what patients want to know.","Reasonable-patient standard: tell the patient what a reasonable person would want to know to make this decision. It centers the patient, but a hypothetical one, not this patient.","Subjective standard: tell the patient what this particular patient would want to know. Few courts use it."]},{"paragraphs":["States differ on which standard applies."]}],"limits":["Which standard applies in the state where this hospital is."],"number":9,"isNew":false},"policy":{"kind":"policy","title":"Hospital consent policy","summary":"What this hospital requires a clinician to say before a procedure.","sections":[{"heading":"Consent policy (invented for this case)","paragraphs":["Before any procedure that needs written consent, the clinician getting consent tells the patient who will perform it. If a resident will perform it, she says that the resident is a doctor in training and names who will supervise.","A patient who asks about a clinician's experience gets a truthful answer. A patient may ask for a different clinician; the team will try to arrange it, but can't promise when."]}],"limits":["Whether a resident must volunteer that it's her first. The policy doesn't say."],"number":10,"isNew":false}},"itemOrder":["request","admission","assignment","collins","senior","evans","thoracentesis","training","standards","policy"],"prompts":{"decision":{"type":"textarea","label":"What exactly has to be decided, and by when?","shortLabel":"The decision","help":"There may be more than one decision here, such as what Dr. Collins says and whether Mr. Evans agrees.","required":true,"id":"decision"},"deciders":{"type":"textarea","label":"Who gets to decide each part? Who else is affected?","shortLabel":"Who decides","required":true,"id":"deciders"},"initial-view":{"type":"textarea","label":"Your committee's first view, before you've opened much of the case file. It's fine if it changes.","shortLabel":"First view","required":true,"id":"initial-view"},"disagreements":{"type":"textarea","label":"Name each disagreement in the case. Is it about a fact, a word, whether something is justified, or who decides? How would each be settled?","shortLabel":"The disagreements","help":"\"Who is doing the procedure\" can be a question about a word as well as a fact.","required":true,"id":"disagreements"},"default":{"type":"textarea","label":"What is the default here, and who has to show it should change?","shortLabel":"The default","help":"Think about what a patient is presumed to be told, and whether \"he didn't ask\" changes that.","required":true,"id":"default"},"warrant":{"type":"textarea","label":"Lay out the senior resident's argument and the strongest argument for telling. State each claim, its grounds, and its warrant. Which disclosure standard does each warrant express?","shortLabel":"Claim, grounds, and warrant","required":true,"rows":7,"id":"warrant"},"strongest":{"type":"textarea","label":"State the strongest case for the position your committee is leaning against.","shortLabel":"Strongest case for the other side","required":true,"id":"strongest"},"breaks":{"type":"textarea","label":"Where could each argument break? Name the fact, word, or rule each one depends on, and say what the case file shows about it.","shortLabel":"Where each argument breaks","required":true,"id":"breaks"},"not-asked":{"type":"textarea","label":"If a patient who asks deserves a truthful answer, does a patient who doesn't ask deserve the same information?","shortLabel":"The patient who doesn't ask","required":true,"id":"not-asked"},"rule-right":{"type":"textarea","label":"Is the rule right? Which disclosure standard should the law use, and why? What does each standard assume about patients and about medical custom? Would your recommendation change under a different standard?","shortLabel":"Is the rule right?","required":true,"rows":6,"id":"rule-right"},"choice":{"type":"listChoice","list":"opts","label":"Which of your options do you recommend?","shortLabel":"Recommendation","required":true,"id":"choice"},"committee.vote":{"type":"choice","options":"committee-vote","label":"Did the committee agree on the recommendation?","shortLabel":"Committee vote","required":true,"id":"committee.vote"},"committee.dissent":{"type":"textarea","label":"Minority view","shortLabel":"Minority view","help":"State the dissenting position and its strongest reason, and what would have to change for the majority to agree. Name members only if they want to be named.","requiredIf":{"prompt":"committee.vote","equals":"divided"},"rows":5,"id":"committee.dissent"},"note.question":{"type":"textarea","label":"Ethical question","help":"One sentence.","shortLabel":"Ethical question","rows":3,"required":true,"id":"note.question"},"note.facts":{"type":"textarea","label":"Relevant facts","help":"Only the facts the recommendation depends on.","shortLabel":"Relevant facts","rows":3,"required":true,"id":"note.facts"},"note.recommendation":{"type":"textarea","label":"Recommendation","help":"What the committee recommends, in plain words.","shortLabel":"Recommendation","rows":3,"required":true,"id":"note.recommendation"},"note.reasons":{"type":"textarea","label":"Why this recommendation","help":"The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them.","shortLabel":"Why this recommendation","rows":3,"required":true,"id":"note.reasons"},"note.rule":{"type":"textarea","label":"Whether the rule holds up","help":"The rule the recommendation turns on, such as the disclosure standard or the hospital's policy, and whether it is right as written.","shortLabel":"Whether the rule holds up","rows":3,"required":true,"id":"note.rule"},"note.owed":{"type":"textarea","label":"What it still owes","help":"What the recommendation still owes the people it goes against.","shortLabel":"What it still owes","rows":3,"required":true,"id":"note.owed"},"note.followup":{"type":"textarea","label":"Next steps and follow-up","help":"Who does what next, and what would change the recommendation.","shortLabel":"Next steps and follow-up","rows":3,"required":true,"id":"note.followup"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{"committee-vote":[{"id":"unanimous","title":"Unanimous","description":"Every member of the committee supports the recommendation."},{"id":"divided","title":"Not unanimous","description":"At least one member disagrees. Record the minority view."}],"case-options":[{"id":"tell","title":"Tell him plainly","description":"Say it's her first, who will supervise, and that he can ask for someone more experienced."},{"id":"role","title":"Name her role without the count","description":"Say a resident in training will do it under supervision, and answer truthfully if asked."},{"id":"if-asked","title":"Answer only if asked","description":"Say she'll do the procedure, and give the count only if he asks."},{"id":"senior","title":"Have the senior resident do this one","description":"The senior resident performs the procedure today, and Dr. Collins does a later one."}]},"perspectives":{"tell":{"addresses":["His right to decide who treats him."],"leavesOpen":["What happens to training if many patients decline."]},"role":{"addresses":["Honesty about the arrangement."],"leavesOpen":["Whether the count is something a reasonable patient would want to know."]},"if-asked":{"addresses":["The residents' own rule."],"leavesOpen":["The patient who doesn't ask."]},"senior":{"addresses":["The immediate risk."],"leavesOpen":["How and with whom Dr. Collins will learn."]}},"lists":{"opts":{"type":"options","id":"opts","heading":"The real options","intro":["List every course of action you can see, including ones you'd reject."],"nameHelp":"For example: tell him it's her first, mention a supervised resident without the count, answer only if asked, or have the senior resident do it.","fields":[{"key":"consequences","label":"Likely consequences","help":"For Mr. Evans, for Dr. Collins, and for the patients she will treat later."}],"allFields":[{"key":"consequences","label":"Likely consequences","help":"For Mr. Evans, for Dr. Collins, and for the patients she will treat later.","required":true},{"key":"for","label":"Reasons for","required":true},{"key":"against","label":"Reasons against","required":true}]}},"report":{"title":"Consultation report","heading":"Ethics consultation report: Mr. Evans and Dr. Collins","filename":"evans-collins-report.html","sections":[{"title":"Ethics consultation note","ids":["note.question","note.facts","note.recommendation","note.reasons","note.rule","note.owed","note.followup"],"earlier":false,"note":{"to":"Dr. Collins, first-year resident, general internal medicine","from":"Clinical Ethics Committee","re":"Mr. Evans and Dr. Collins"}},{"title":"1. What is being decided","ids":["decision","deciders","initial-view"],"lists":["opts"]},{"title":"2. The disagreements","ids":["disagreements","default"]},{"title":"3. Reasons and warrants","ids":["warrant"]},{"title":"4. The other side","ids":["strongest","breaks","not-asked","rule-right"]},{"title":"5. Recommendation","ids":["choice"]},{"title":"Committee vote","ids":["committee.vote","committee.dissent"],"earlier":false}]}}</script>
+<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"evans-collins","version":"0.1-draft","title":"Mr. Evans and Dr. Collins","versionNote":"Draft 0.1. Some facts, the testimony, and the medical background are still being checked.","start":{"heading":"Mr. Evans and Dr. Collins","lead":"A first-year resident asks the ethics committee a quick question before she goes in to get a patient's consent. She is about to perform a procedure she has watched several times but never done herself. Does she have to tell him?"},"caseFile":{"heading":"Case file"},"labels":{"worksheet":"The five questions","section":"Question"},"part":null,"outline":[{"id":"q1","number":1,"title":"What's being decided, and who decides?","partLabel":null,"partOrder":-1},{"id":"q2","number":2,"title":"What are we actually disagreeing about?","partLabel":null,"partOrder":-1},{"id":"q3","number":3,"title":"What reasons are being given, and what rule connects them to the conclusion?","partLabel":null,"partOrder":-1},{"id":"q4","number":4,"title":"What's the strongest case for the other side, and where could each argument break?","partLabel":null,"partOrder":-1},{"id":"q5","number":5,"title":"What should be done, what is still owed, and what would change my mind?","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"q1","title":"What's being decided, and who decides?","introduction":["Name the real options, which are often more than the two people are arguing about."],"blocks":[{"type":"items","heading":"Start with these","ids":["request","assignment","evans"]},{"type":"prompts","ids":["decision","deciders","initial-view"]},{"type":"options","id":"opts","heading":"The real options","intro":["List every course of action you can see, including ones you'd reject."],"nameHelp":"For example: tell him it's her first, mention a supervised resident without the count, answer only if asked, or have the senior resident do it.","fields":[{"key":"consequences","label":"Likely consequences","help":"For Mr. Evans, for Dr. Collins, and for the patients she will treat later."}],"allFields":[{"key":"consequences","label":"Likely consequences","help":"For Mr. Evans, for Dr. Collins, and for the patients she will treat later.","required":true},{"key":"for","label":"Reasons for","required":true},{"key":"against","label":"Reasons against","required":true}]}]},{"id":"q2","title":"What are we actually disagreeing about?","introduction":["Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, whether something is justified by argument, and who decides by law, policy, or the patient's own authority."],"blocks":[{"type":"prompts","ids":["disagreements","default"]}]},{"id":"q3","title":"What reasons are being given, and what rule connects them to the conclusion?","blocks":[{"type":"optionFields","list":"opts","intro":["For each option, give the grounds (the facts offered) and the warrant (the rule that connects them to the option)."],"fields":[{"key":"for","label":"Reasons for"},{"key":"against","label":"Reasons against"}]},{"type":"prompts","ids":["warrant"]}]},{"id":"q4","title":"What's the strongest case for the other side, and where could each argument break?","blocks":[{"type":"prompts","ids":["strongest","breaks","not-asked","rule-right"]}]},{"id":"q5","title":"What should be done, what is still owed, and what would change my mind?","introduction":["Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, whether the rule it turns on holds up, what it still owes, and what would change it."],"blocks":[{"type":"prompts","ids":["choice"]},{"type":"prompts","heading":"Committee vote","intro":"Real ethics committees record disagreement. A minority view is part of the record, not a failure to agree.","ids":["committee.vote","committee.dissent"]},{"type":"consultNote","to":"Dr. Collins, first-year resident, general internal medicine","fields":[{"key":"question","label":"Ethical question","help":"One sentence."},{"key":"facts","label":"Relevant facts","help":"Only the facts the recommendation depends on."},{"key":"recommendation","label":"Recommendation","help":"What the committee recommends, in plain words."},{"key":"reasons","label":"Why this recommendation","help":"The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them."},{"key":"rule","label":"Whether the rule holds up","help":"The rule the recommendation turns on, such as the disclosure standard or the hospital's policy, and whether it is right as written."},{"key":"owed","label":"What it still owes","help":"What the recommendation still owes the people it goes against."},{"key":"followup","label":"Next steps and follow-up","help":"Who does what next, and what would change the recommendation."}],"ids":["note.question","note.facts","note.recommendation","note.reasons","note.rule","note.owed","note.followup"],"re":"Mr. Evans and Dr. Collins"}]}],"items":{"request":{"kind":"record","look":"letter","title":"Request for ethics consultation","bandLabel":"Consultation request","summary":"Dr. Collins's question, an hour and three-quarters before the procedure.","source":"Dr. Collins, first-year resident, general internal medicine","sections":[{"heading":"Details","rows":[["Patient","Mr. Evans, 57. Admitted through the Emergency Department with chest pain, cough, and shortness of breath. Chest x-ray shows a large pleural effusion."],["Time","2:15 p.m. The procedure is planned for about 4 p.m. today. It isn't an emergency, but his breathing makes the team want to do it this afternoon."]]},{"heading":"Reason for request","paragraphs":["Our team has decided Mr. Evans needs a thoracentesis, both to help him breathe and to test the fluid. My senior resident asked me to do it, and I agreed. I've watched this procedure several times, but I have never done one myself.","I'm about to go in and get his consent. Do I have to tell him this will be my first one? Does it matter that this is a teaching hospital?"]}],"number":1,"isNew":false},"admission":{"kind":"record","look":"chart","title":"Admission summary","bandLabel":"Admission","summary":"Why Mr. Evans is in the hospital, and the plan.","sections":[{"rows":[["Patient","Mr. Evans, 57"],["Arrived at","Emergency Department, a large teaching hospital"],["Complaint","Chest pain, cough, shortness of breath"],["Imaging","Chest x-ray: large pleural effusion (fluid between the layers lining the lungs and chest wall)"],["Admitted to","General internal medicine inpatient team"],["Plan","Thoracentesis, to let the lung expand more freely and to obtain fluid for testing"]]}],"number":2,"isNew":false},"assignment":{"kind":"record","look":"chart","title":"Procedure assignment","bandLabel":"Procedure assignment","summary":"Who assigned the procedure, who will do it, and who will supervise.","sections":[{"rows":[["Assigned by","The team's senior resident"],["Performing","Dr. Collins, first-year resident. Has observed the procedure on several occasions; has never performed it."],["Supervision","The senior resident, who has done about five, will be in the room."],["Ultrasound guidance","Yes. The site will be marked with bedside ultrasound just before the procedure."]]}],"number":3,"isNew":false},"collins":{"kind":"person","title":"Dr. Collins","role":"First-year resident","summary":"Her experience, what she planned to say, and why she's asking.","questions":[{"question":"What experience do you have with this procedure?","answer":["I've watched it done several times and never done one myself. I've practiced on a simulator."]},{"question":"What were you planning to say about who's doing it?","answer":["That I'm one of the doctors on his team and I'll be doing the procedure. I hadn't planned to say it's my first, unless he asks."]},{"question":"Why are you asking us?","answer":["If I tell him, I'm afraid he'll say no, and then I don't know when I'll learn. If I don't, I feel like I'm hiding something he'd want to know."]}],"number":4,"isNew":false},"senior":{"kind":"person","title":"The senior resident","role":"Senior resident","summary":"Why the senior resident thinks Dr. Collins needn't say it's her first.","questions":[{"question":"Should Dr. Collins tell him it's her first?","answer":["Every doctor does a first one. He's in a teaching hospital, and that's how this works. I'll be right there."]},{"question":"What if he asks?","answer":["Then she tells him the truth. Nobody lies to a patient who asks."]}],"number":5,"isNew":false},"evans":{"kind":"person","title":"Mr. Evans","role":"Patient","summary":"What he understands, and whether he cares who does it.","questions":[{"question":"What do you understand about the procedure?","answer":["They're going to take some fluid off my lung with a needle so I can breathe. Fine by me."]},{"question":"Would you want to know who's doing it?","answer":["Doesn't much matter to me. You're all doctors here. I leave that to you folks."]}],"number":6,"isNew":false},"thoracentesis":{"kind":"background","title":"Pleural effusion and thoracentesis","summary":"What the fluid is, what the procedure does, and its risks.","sections":[{"heading":"What it is","paragraphs":["A pleural effusion is fluid collecting between the two thin layers that line the lungs and the inside of the chest. A large one presses on the lung so it can't fill properly, which makes breathing hard.","Thoracentesis removes the fluid through a needle placed between the ribs, usually with the patient sitting up and leaning forward, after the skin is numbed."]},{"heading":"What treatment can and can't do","paragraphs":["Removing the fluid usually eases breathing quickly, and testing it helps find the cause. It doesn't treat the cause, and the fluid can come back."]},{"heading":"Risks","paragraphs":["The most common serious complication is a collapsed lung (pneumothorax). Others include bleeding, infection, and pain. Guidelines recommend using ultrasound to guide the needle, and complication rates are reported to be lower with experienced operators."]},{"heading":"Common misunderstandings","items":["That the procedure is surgery. It isn't.","That it cures the underlying problem. It doesn't."]}],"number":7,"isNew":false},"training":{"kind":"background","title":"How residents learn procedures","summary":"What a teaching hospital is, and what residents say about telling patients.","sections":[{"heading":"Teaching hospitals","paragraphs":["A teaching hospital trains new doctors. Residents are licensed physicians in supervised training after medical school; a first-year resident is often called an intern. How closely a resident is supervised is set by national training rules and by each hospital."]},{"heading":"What residents report","paragraphs":["Residents who don't tell patients about their inexperience say that patients sometimes ask how often they have done a procedure, and that when a patient asks, they have a responsibility to answer truthfully."]}],"number":8,"isNew":false},"standards":{"kind":"policy","title":"Disclosure standards","bandLabel":"Legal standards","summary":"Three standards courts use for what a patient must be told.","sections":[{"items":["Professional standard: tell the patient what other professionals with similar training would tell in a similar situation. It follows customary practice but may give too little weight to what patients want to know.","Reasonable-patient standard: tell the patient what a reasonable person would want to know to make this decision. It centers the patient, but a hypothetical one, not this patient.","Subjective standard: tell the patient what this particular patient would want to know. Few courts use it."]},{"paragraphs":["States differ on which standard applies."]}],"number":9,"isNew":false},"policy":{"kind":"policy","title":"Hospital consent policy","summary":"What this hospital requires a clinician to say before a procedure.","sections":[{"heading":"Consent policy (invented for this case)","paragraphs":["Before any procedure that needs written consent, the clinician getting consent tells the patient who will perform it. If a resident will perform it, she says that the resident is a doctor in training and names who will supervise.","A patient who asks about a clinician's experience gets a truthful answer. A patient may ask for a different clinician; the team will try to arrange it, but can't promise when."]}],"number":10,"isNew":false}},"itemOrder":["request","admission","assignment","collins","senior","evans","thoracentesis","training","standards","policy"],"prompts":{"decision":{"type":"textarea","label":"What exactly has to be decided, and by when?","shortLabel":"The decision","help":"There may be more than one decision here, such as what Dr. Collins says and whether Mr. Evans agrees.","required":true,"id":"decision"},"deciders":{"type":"textarea","label":"Who gets to decide each part? Who else is affected?","shortLabel":"Who decides","required":true,"id":"deciders"},"initial-view":{"type":"textarea","label":"Your committee's first view, before you've opened much of the case file. It's fine if it changes.","shortLabel":"First view","required":true,"id":"initial-view"},"disagreements":{"type":"textarea","label":"Name each disagreement in the case. Is it about a fact, a word, whether something is justified, or who decides? How would each be settled?","shortLabel":"The disagreements","help":"\"Who is doing the procedure\" can be a question about a word as well as a fact.","required":true,"id":"disagreements"},"default":{"type":"textarea","label":"What is the default here, and who has to show it should change?","shortLabel":"The default","help":"Think about what a patient is presumed to be told, and whether \"he didn't ask\" changes that.","required":true,"id":"default"},"warrant":{"type":"textarea","label":"Lay out the senior resident's argument and the strongest argument for telling. State each claim, its grounds, and its warrant. Which disclosure standard does each warrant express?","shortLabel":"Claim, grounds, and warrant","required":true,"rows":7,"id":"warrant"},"strongest":{"type":"textarea","label":"State the strongest case for the position your committee is leaning against.","shortLabel":"Strongest case for the other side","required":true,"id":"strongest"},"breaks":{"type":"textarea","label":"Where could each argument break? Name the fact, word, or rule each one depends on, and say what the case file shows about it.","shortLabel":"Where each argument breaks","required":true,"id":"breaks"},"not-asked":{"type":"textarea","label":"If a patient who asks deserves a truthful answer, does a patient who doesn't ask deserve the same information?","shortLabel":"The patient who doesn't ask","required":true,"id":"not-asked"},"rule-right":{"type":"textarea","label":"Is the rule right? Which disclosure standard should the law use, and why? What does each standard assume about patients and about medical custom? Would your recommendation change under a different standard?","shortLabel":"Is the rule right?","required":true,"rows":6,"id":"rule-right"},"choice":{"type":"listChoice","list":"opts","label":"Which of your options do you recommend?","shortLabel":"Recommendation","required":true,"id":"choice"},"committee.vote":{"type":"choice","options":"committee-vote","label":"Did the committee agree on the recommendation?","shortLabel":"Committee vote","required":true,"id":"committee.vote"},"committee.dissent":{"type":"textarea","label":"Minority view","shortLabel":"Minority view","help":"State the dissenting position and its strongest reason, and what would have to change for the majority to agree. Name members only if they want to be named.","requiredIf":{"prompt":"committee.vote","equals":"divided"},"rows":5,"id":"committee.dissent"},"note.question":{"type":"textarea","label":"Ethical question","help":"One sentence.","shortLabel":"Ethical question","rows":3,"required":true,"id":"note.question"},"note.facts":{"type":"textarea","label":"Relevant facts","help":"Only the facts the recommendation depends on.","shortLabel":"Relevant facts","rows":3,"required":true,"id":"note.facts"},"note.recommendation":{"type":"textarea","label":"Recommendation","help":"What the committee recommends, in plain words.","shortLabel":"Recommendation","rows":3,"required":true,"id":"note.recommendation"},"note.reasons":{"type":"textarea","label":"Why this recommendation","help":"The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them.","shortLabel":"Why this recommendation","rows":3,"required":true,"id":"note.reasons"},"note.rule":{"type":"textarea","label":"Whether the rule holds up","help":"The rule the recommendation turns on, such as the disclosure standard or the hospital's policy, and whether it is right as written.","shortLabel":"Whether the rule holds up","rows":3,"required":true,"id":"note.rule"},"note.owed":{"type":"textarea","label":"What it still owes","help":"What the recommendation still owes the people it goes against.","shortLabel":"What it still owes","rows":3,"required":true,"id":"note.owed"},"note.followup":{"type":"textarea","label":"Next steps and follow-up","help":"Who does what next, and what would change the recommendation.","shortLabel":"Next steps and follow-up","rows":3,"required":true,"id":"note.followup"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{"committee-vote":[{"id":"unanimous","title":"Unanimous","description":"Every member of the committee supports the recommendation."},{"id":"divided","title":"Not unanimous","description":"At least one member disagrees. Record the minority view."}]},"lists":{"opts":{"type":"options","id":"opts","heading":"The real options","intro":["List every course of action you can see, including ones you'd reject."],"nameHelp":"For example: tell him it's her first, mention a supervised resident without the count, answer only if asked, or have the senior resident do it.","fields":[{"key":"consequences","label":"Likely consequences","help":"For Mr. Evans, for Dr. Collins, and for the patients she will treat later."}],"allFields":[{"key":"consequences","label":"Likely consequences","help":"For Mr. Evans, for Dr. Collins, and for the patients she will treat later.","required":true},{"key":"for","label":"Reasons for","required":true},{"key":"against","label":"Reasons against","required":true}]}},"report":{"title":"Consultation report","heading":"Ethics consultation report: Mr. Evans and Dr. Collins","filename":"evans-collins-report.html","sections":[{"title":"Ethics consultation note","ids":["note.question","note.facts","note.recommendation","note.reasons","note.rule","note.owed","note.followup"],"earlier":false,"note":{"to":"Dr. Collins, first-year resident, general internal medicine","from":"Clinical Ethics Committee","re":"Mr. Evans and Dr. Collins"}},{"title":"1. What is being decided","ids":["decision","deciders","initial-view"],"lists":["opts"]},{"title":"2. The disagreements","ids":["disagreements","default"]},{"title":"3. Reasons and warrants","ids":["warrant"]},{"title":"4. The other side","ids":["strongest","breaks","not-asked","rule-right"]},{"title":"5. Recommendation","ids":["choice"]},{"title":"Committee vote","ids":["committee.vote","committee.dissent"],"earlier":false}]}}</script>
 <script>
 /*
  * ETHOS Word export. Builds a .docx file in the browser from a report model, with
@@ -2277,7 +2263,7 @@ main .word-count {
     var cf = CASE.caseFile || {};
     main.appendChild(el("p", { className: "stage-label", text: FILE_STEP ? "Step " + FILE_STEP + " of " + STEP_COUNT : "Case file" }));
     main.appendChild(el("h2", { text: cf.heading || "Case file" }));
-    paragraphs(cf.intro || ["Open any item, in any order. Nothing here is required reading, but your recommendation should rest on what you find."], "lead").forEach(function (n) {
+    paragraphs(cf.intro || [], "lead").forEach(function (n) {
       main.appendChild(n);
     });
     var shown = shownItems();
@@ -2376,9 +2362,6 @@ main .word-count {
       el("div", null, [el("h2", { text: it.title }), it.role ? el("p", { className: "role", text: it.role }) : null, it.source ? el("p", { className: "source", text: it.source }) : null]),
     ]);
     head.appendChild(titleRow);
-    if (it.kind === "background") {
-      head.appendChild(el("p", { className: "sheet-note", text: "Plain-language background to help you follow the case. It is simplified, and it is not medical advice." }));
-    }
 
     var body = el("div", { className: "sheet-body" });
     paragraphs(it.introduction, "lead").forEach(function (n) {
@@ -2402,9 +2385,6 @@ main .word-count {
           })
         )
       );
-    }
-    if (it.limits) {
-      body.appendChild(el("div", { className: "callout attention" }, [el("p", { className: "callout-label", text: "What this can’t tell you" })].concat(paragraphs(it.limits))));
     }
     main.appendChild(el("article", { className: "sheet sheet-" + look }, [head, body]));
     if (PROMPTS["notes." + id]) main.appendChild(el("div", { className: "notepad" }, [renderPrompt("notes." + id)]));
@@ -2489,8 +2469,6 @@ main .word-count {
         return renderCarryForward(block);
       case "trajectory":
         return renderTrajectory(block);
-      case "perspectives":
-        return trackPerspectives(block);
       case "reveal":
         return trackReveal(block);
       case "options":
@@ -2560,55 +2538,6 @@ main .word-count {
     return el("section", null, nodes);
   }
 
-  function renderPerspectives(block) {
-    var p = PROMPTS[block.prompt];
-    var chosen = value(block.prompt);
-    var opts = CASE.optionSets[p.options];
-    var nodes = [el("h3", { text: block.heading })];
-    var mine = optionById(p, chosen);
-    // Shown only after the student commits, so the comparison can't anchor the choice.
-    if (!mine) {
-      var where = sectionWithPrompt(block.prompt);
-      nodes.push(
-        el("div", { className: "callout" }, [
-          el("p", {
-            text:
-              "This comparison opens after you choose your recommendation" +
-              (where ? " in “" + where.title + "”." : "."),
-          }),
-        ])
-      );
-      return el("section", null, nodes);
-    }
-    nodes = nodes.concat(paragraphs(block.intro));
-    var body = perspectiveBody;
-    nodes.push(el("div", { className: "card" }, [el("h4", { text: "Your recommendation: " + mine.title })].concat(body(mine))));
-    nodes.push(el("h4", { text: "The other options" }));
-    opts.forEach(function (opt) {
-      if (opt.id === mine.id) return;
-      nodes.push(disclosure(opt.title, body(opt)));
-    });
-    return el("section", null, nodes);
-  }
-
-  // Comparisons on the page, so they can open as soon as the student chooses.
-  var shownPerspectives = [];
-
-  function trackPerspectives(block) {
-    var node = block.after ? renderOtherOptions(block) : renderPerspectives(block);
-    shownPerspectives.push({ block: block, node: node });
-    return node;
-  }
-
-  function refreshPerspectives(promptId) {
-    shownPerspectives.forEach(function (entry) {
-      if ((entry.block.after || entry.block.prompt) !== promptId) return;
-      var fresh = entry.block.after ? renderOtherOptions(entry.block) : renderPerspectives(entry.block);
-      entry.node.replaceWith(fresh);
-      entry.node = fresh;
-    });
-  }
-
   // A reveal block shows its content only once the prompt named by "after" has an answer,
   // for a staged reveal such as a new fact or what happened.
   var shownReveals = [];
@@ -2665,136 +2594,23 @@ main .word-count {
   }
   var revealAnnounced = {};
 
-  function perspectiveBody(opt) {
-    var v = CASE.perspectives[opt.id];
-    if (!v) return [el("p", { text: "No notes for this option." })];
-    return [el("h5", { text: "What it takes seriously" }), bullets(v.addresses), el("h5", { text: "What it leaves open or costs" }), bullets(v.leavesOpen)];
-  }
-
-  // The case's own options, shown only after students choose from their own list,
-  // so they can't anchor which options students identify.
-  function renderOtherOptions(block) {
-    var nodes = [el("h3", { text: block.heading })];
-    if (!value(block.after)) {
-      var where = sectionWithPrompt(block.after);
-      nodes.push(el("div", { className: "callout" }, [el("p", { text: "These open after you choose your course of action" + (where ? " in “" + where.title + "”." : ".") })]));
-      return el("section", null, nodes);
-    }
-    nodes = nodes.concat(paragraphs(block.intro));
-    (CASE.optionSets[block.options] || []).forEach(function (opt) {
-      nodes.push(disclosure(opt.title, (opt.description ? [el("p", { text: opt.description })] : []).concat(perspectiveBody(opt))));
-    });
-    return el("section", null, nodes);
-  }
-
-  function renderOptions(block) {
-    var ids = listIds(block.id);
-    var min = block.min || 2;
-    var max = block.max || 6;
-    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
-    ids.forEach(function (uid, n) {
-      var parts = [el("legend", { text: "Option " + (n + 1) }), renderPrompt(block.id + "." + uid + ".name")];
-      (block.fields || []).forEach(function (f) {
-        parts.push(renderPrompt(block.id + "." + uid + "." + f.key));
-      });
-      if (ids.length > min) {
-        parts.push(
-          el("button", {
-            type: "button",
-            className: "link-button remove-option",
-            text: "Remove option " + (n + 1),
-            onclick: function () {
-              removeOption(block, uid, n);
-            },
-          })
-        );
-      }
-      nodes.push(el("fieldset", { className: "option-card", id: "card-" + uid }, parts));
-    });
-    if (ids.length < max) {
-      nodes.push(
-        el("button", {
-          type: "button",
-          className: "btn secondary add-option",
-          text: block.addLabel || "Add another option",
-          onclick: function () {
-            addOption(block);
-          },
-        })
-      );
-    } else {
-      nodes.push(el("p", { className: "muted", text: "You can list up to " + max + " options." }));
-    }
-    return el("section", { className: "options-block" }, nodes);
-  }
-
-  // More fields for each option listed in an earlier section (for example, arguments
-  // for and against, in a later section).
-  function renderOptionFields(block) {
-    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
-    var named = namedOptions(block.list);
-    var home = OPTION_BLOCKS[block.list] && OPTION_BLOCKS[block.list].section;
-    if (!named.length) {
-      nodes.push(
-        el("div", { className: "callout attention" }, [
-          el("p", { text: "This " + (SECTION_NOUN || "section").toLowerCase() + " works from the options you list" + (home ? " in “" + home.title + "”" : "") + ". Name at least one option there first." }),
-          home
-            ? el("button", {
-                type: "button",
-                className: "link-button",
-                text: "Go to " + home.title,
-                onclick: function () {
-                  go("ws:" + home.id);
-                },
-              })
-            : null,
-        ])
-      );
-    }
-    named.forEach(function (uid) {
-      var parts = [el("legend", { text: optionName(block.list, uid) })];
-      block.fields.forEach(function (f) {
-        parts.push(renderPrompt(block.list + "." + uid + "." + f.key));
-      });
-      nodes.push(el("fieldset", { className: "option-card" }, parts));
-    });
-    return el("section", null, nodes);
-  }
-
-  // The note the committee leaves in the chart for the clinician who asked. A word
-  // count guides its length but never blocks the student.
+  // The note the committee leaves in the chart for the clinician who asked.
   function noteFrom(block) {
     var team = value("team.name").trim();
     return (block.from || "Clinical Ethics Committee") + (team ? " · " + team : "");
   }
 
   function renderConsultNote(block) {
-    var limit = block.wordLimit || 250;
     var nodes = [el("h3", { text: block.heading || "Write the consult note" })];
     paragraphs(
       block.intro || [
         "Write the note the committee would leave in the chart for " +
           (block.to || "the clinician who asked for this consultation") +
-          ". Keep it short and plain: they should be able to act on it in two minutes.",
+          ". Keep it short and plain, so they can act on it.",
       ]
     ).forEach(function (n) {
       nodes.push(n);
     });
-    var counter = el("p", { className: "word-count", id: "note-word-count" });
-    var wasOver = null;
-    function update() {
-      var n = block.ids.reduce(function (sum, id) {
-        var t = value(id).trim();
-        return sum + (t ? t.split(/\s+/).length : 0);
-      }, 0);
-      var over = n > limit;
-      counter.textContent = over
-        ? "Note length: " + n + " words. That is over the " + limit + "-word guide; a busy clinician may not read it all."
-        : "Note length: " + n + (n === 1 ? " word" : " words") + " (aim for " + limit + " or fewer).";
-      counter.className = "word-count" + (over ? " over" : "");
-      if (wasOver !== null && over !== wasOver) announce(over ? "The note is now over " + limit + " words." : "The note is back within " + limit + " words.");
-      wasOver = over;
-    }
     var head = el("dl", { className: "chart-fields note-head" }, [
       el("div", null, [el("dt", { text: "To" }), el("dd", { text: block.to || "Requesting clinician" })]),
       el("div", null, [el("dt", { text: "From" }), el("dd", { text: noteFrom(block) })]),
@@ -2805,13 +2621,10 @@ main .word-count {
     block.ids.forEach(function (id) {
       body.appendChild(renderPrompt(id));
     });
-    body.appendChild(counter);
     var note = el("section", { className: "consult-note", "aria-label": "Ethics consultation note" }, [
       el("p", { className: "sheet-band" }, [el("span", { text: "Ethics consultation note" }), el("span", { text: "For the chart" })]),
       body,
     ]);
-    note.addEventListener("input", update);
-    update();
     nodes.push(note);
     return el("section", null, nodes);
   }
@@ -2909,7 +2722,6 @@ main .word-count {
       if (field.classList.contains("invalid") && v.trim()) fieldError(field, null);
       if (p.type === "choice" || p.type === "listChoice") {
         refreshDependents(id);
-        refreshPerspectives(id);
       }
       refreshReveals(id);
       renderNav();
@@ -3357,7 +3169,6 @@ main .word-count {
     }
     main.textContent = "";
     main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
-    shownPerspectives = [];
     shownReveals = [];
     ITEM_ORDER.forEach(function (id) {
       if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);

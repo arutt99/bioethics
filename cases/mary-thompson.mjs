@@ -19,19 +19,6 @@ export default {
       "A family physician asks the ethics committee for advice. His long-time patient, who has advanced leukemia, has asked him to help her end her life. Now she has asked him for a strong dose of sleeping pills. Assisted suicide is illegal in their state.",
     sections: [
       {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of a clinical ethics committee. Dr. Thompson has asked for your advice. The decision stays his: your job is to clarify the ethical question and recommend what he should do.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: [
-          "Work through the six steps in any order. At the end you will download a consultation report with your options, your recommendation and its defense, the committee's vote, and a consult note for Dr. Thompson.",
-          "Everything the committee has on the case is in the case file: the consultation request, interviews, medical background, and the law. Open it from any step with the Case file folder at the top of the screen.",
-        ],
-      },
-      {
         heading: "Before you begin",
         paragraphs: [
           "This case discusses a patient's wish to end her life, including a planned overdose. If the topic is hard for you right now, talk to your instructor about another way to take part.",
@@ -42,7 +29,6 @@ export default {
   },
   caseFile: {
     folder: true,
-    intro: ["Open the items in any order. At a roundtable, divide them among your team and report back."],
   },
 
   items: {
@@ -110,11 +96,6 @@ export default {
           answer: ["My anxiety and my pain have kept me from getting any restful sleep."],
         },
       ],
-      limits: [
-        "What her family thinks of her decision.",
-        "Whether anyone has assessed her pain, anxiety or mood.",
-        "What palliative or hospice care, if any, she has been offered.",
-      ],
       notes: "Answers restate the source document in Mary's voice. Nothing added.",
     },
 
@@ -151,7 +132,6 @@ export default {
           answer: ["I'm afraid she'll feel even more desperate, and more alone in her suffering."],
         },
       ],
-      limits: ["Mary has said the pills are for sleep. Dr. Thompson's belief that she plans an overdose comes from how well he knows her, not from anything she has told him."],
       notes: "Answers restate the source document in Dr. Thompson's voice. Nothing added.",
     },
 
@@ -248,7 +228,6 @@ export default {
           paragraphs: ["Every state allows a patient who can make medical decisions to refuse or stop treatment, including treatment that keeps them alive."],
         },
       ],
-      limits: ["The case doesn't name Mary's state, so you can't check the exact wording of its law."],
       notes: "First section restates the source document. The other two were drafted by Claude: check them against current law before release.",
     },
 
@@ -275,7 +254,6 @@ export default {
           ],
         },
       ],
-      limits: ["This is one professional body's position. Some physicians and organizations disagree with it, and it is not law."],
       notes: "Added by Claude; not in the source document. Check the quotation and list against the current AMA text before release.",
     },
   },
@@ -336,7 +314,6 @@ export default {
       blocks: [
         { type: "prompts", ids: ["choice", "defense", "objection", "change-mind"] },
         { type: "dissent" },
-        { type: "perspectives", heading: "Options others have considered", intro: ["Compare your list with these. None of them is the answer."], after: "choice", options: "case-options" },
       ],
     },
     {
@@ -377,7 +354,6 @@ export default {
       type: "textarea",
       label: "What don't you know that you would want to know before deciding? Who could tell you?",
       shortLabel: "What we still need to know",
-      help: "The \u201cWhat this can\u2019t tell you\u201d boxes in the case file are a good place to look.",
       required: true,
     },
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Chosen option", required: true },
@@ -422,66 +398,7 @@ export default {
     },
   },
 
-  optionSets: {
-    "case-options": [
-      { id: "prescribe", title: "Prescribe the sleeping pills as requested", description: "Give Mary the strong dose she asked for, knowing what she intends." },
-      { id: "refuse", title: "Refuse the prescription", description: "Decline the request and explain why." },
-      {
-        id: "refuse-stay",
-        title: "Refuse, and stay closely involved",
-        description: "Decline, tell Mary he won't abandon her, and step up her care: pain and anxiety control, a palliative care or hospice referral, and regular visits.",
-      },
-      {
-        id: "limited",
-        title: "Treat the sleep problem without supplying a lethal amount",
-        description: "Take her stated reasons at face value and treat her sleep, pain and anxiety with small, closely monitored prescriptions.",
-      },
-      { id: "explore", title: "Talk openly about what she intends", description: "Ask Mary directly about her plan, assess her mood and safety, and find out what is driving the request." },
-      {
-        id: "legal-options",
-        title: "Explain the end-of-life options open to her",
-        description: "Go through what she can lawfully choose: stopping treatment, hospice, and comfort care, including palliative sedation if suffering can't be relieved otherwise.",
-      },
-      { id: "other-state", title: "Help her find out about aid in dying elsewhere", description: "Tell her where medical aid in dying is legal and what it would require of her." },
-    ],
-  },
 
-  perspectives: {
-    prescribe: {
-      addresses: ["Respects Mary's wish to control the timing and manner of her death.", "Keeps faith with a long relationship of trust."],
-      leavesOpen: [
-        "Breaks the law, and risks his license and criminal charges.",
-        "Makes him a participant in her death, which the professional code rejects.",
-        "No one has checked whether untreated pain, anxiety or depression is driving the request.",
-        "An unsupervised overdose may not go as she hopes.",
-      ],
-    },
-    refuse: {
-      addresses: ["Stays within the law and the professional code.", "Doesn't pretend the prescription is for something it isn't."],
-      leavesOpen: ["May leave Mary more desperate and alone, as Dr. Thompson fears.", "She may look for the means elsewhere, with less care and less safety.", "Does nothing by itself about her suffering."],
-    },
-    "refuse-stay": {
-      addresses: ["Stays within the law while responding to her suffering.", "Matches the code's call not to abandon patients and to provide comfort care."],
-      leavesOpen: ["Doesn't give Mary the control over her death that she asked for.", "Assumes her suffering can be relieved enough. She may not agree."],
-    },
-    limited: {
-      addresses: ["Treats the symptoms she reports.", "Keeps a lethal supply out of reach."],
-      leavesOpen: ["Treats her stated reason as the real one, when he believes it isn't.", "She could save up small supplies over time."],
-    },
-    explore: {
-      addresses: ["Replaces his inference with what Mary actually says.", "Checks for fear, pain or depression that could be treated."],
-      leavesOpen: ["Mary may find questions about her mental health disrespectful.", "On its own, it doesn't decide what he will do."],
-    },
-    "legal-options": {
-      addresses: ["Gives her real choices, and some control, within the law."],
-      leavesOpen: ["These options may not give her the timing or control she wants."],
-    },
-    "other-state": {
-      addresses: ["Respects her wish without his breaking the law."],
-      leavesOpen: ["Most of these laws require residency, and moving while very ill is a heavy burden.", "Whether pointing her there is itself a way of taking part."],
-    },
-    notes: "Option set and perspectives drafted by Claude for the debrief. Review before release.",
-  },
 
   report: {
     title: "Consultation report",

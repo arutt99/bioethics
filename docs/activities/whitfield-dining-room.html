@@ -1115,20 +1115,6 @@ input[type="text"]:focus {
   text-transform: uppercase;
   color: var(--chart-ink);
 }
-main .word-count {
-  max-width: none;
-}
-.word-count {
-  margin: 16px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  color: var(--ink-muted);
-}
-.word-count.over {
-  color: var(--attention);
-  font-weight: 600;
-}
 @media (max-width: 480px) {
   .consult-note-body {
     padding: 4px 12px 12px;
@@ -1412,7 +1398,7 @@ main .word-count {
   <p>Answers stay in this browser unless you export or download them. Using a shared computer? <button type="button" class="link-button" id="clear-saved">Clear my saved answers</button></p>
 </footer>
 <div class="visually-hidden" id="live" aria-live="polite"></div>
-<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"whitfield-dining-room","version":"0.1-draft","title":"Miss Whitfield and the Dining Room","versionNote":"Draft 0.1. Some facts and the four cards in Step 3 are still being reviewed.","start":{"heading":"Miss Whitfield and the Dining Room","lead":"A 78-year-old woman in a small residential care home has been wrapping her lunch in a napkin and carrying it to her room, against the home's rules. She says she can't eat while watching the other residents eat. She is also losing weight. The nursing supervisor has to decide, today, whether to keep enforcing the rule that residents who can walk eat in the dining room.","startLabel":"Open the case file","sections":[{"heading":"Your role","paragraphs":["You are members of the home's ethics committee, which the supervisor has asked for advice. You won't settle the case in one go. You'll take it apart one move at a time: what kinds of question it raises, what reasons are in play, and which facts give those reasons their weight."]},{"heading":"What you will produce","paragraphs":["Answers to four short steps, ending in two or three sentences the supervisor could actually say to the resident."]},{"heading":"Timing","paragraphs":["Read all three case-file items together (about 5 minutes), then work the steps (about 25 minutes)."]}]},"caseFile":{"heading":"Case file","intro":["Read all three items before you start. They are short."]},"labels":{"worksheet":"Steps","section":"Step"},"part":null,"outline":[{"id":"step1","number":1,"title":"Sort the questions","partLabel":null,"partOrder":-1},{"id":"step2","number":2,"title":"Find the reasons","partLabel":null,"partOrder":-1},{"id":"step3","number":3,"title":"One fact at a time","partLabel":null,"partOrder":-1},{"id":"step4","number":4,"title":"Say it to her","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"step1","title":"Sort the questions","introduction":["About 6 minutes. Hard cases tangle different kinds of question together. Pull them apart before you try to answer anything. Each kind is answered a different way: a factual question with evidence, a legal question by checking the law, a question of preference with no reasons needed, and a moral question with reasons others can examine."],"blocks":[{"type":"callout","label":"Worked example","paragraphs":["“Is Miss Whitfield losing weight because she skips meals in the dining room?”","Factual. You answer it with evidence: weigh her, track what she eats in the dining room and in her room, and check for medical causes."]},{"type":"prompts","heading":"Sort these","intro":"For each question, write the kind of question it is and how you would answer it. One line each.","ids":["sort-1","sort-2","sort-3","sort-4","sort-5"]},{"type":"prompts","ids":["who-decides"]},{"type":"callout","label":"Check","paragraphs":["You're done when every question has a kind and a way to answer it, and you've found at least one decision that isn't Ms. Petrakis's to make."]}]},{"id":"step2","title":"Find the reasons","introduction":["About 7 minutes. A moral reason joins a fact in the case to something worth caring about. Reasons hide in a few familiar places. Ask whether anyone could be harmed or helped, whether someone's choices are being respected, whether anyone is treated unfairly, whether someone has a duty, and whether trust could be strengthened or damaged."],"blocks":[{"type":"callout","label":"Worked example","paragraphs":["Harm or help. Fact: she has lost 9 pounds in about ten weeks and eats little at the table. Reason: keeping the rule as it stands may be harming her health, which counts against enforcing it."]},{"type":"prompts","heading":"Your turn","intro":"Find one reason under each of the other four prompts. For each, name the fact it comes from and say which way it points: toward keeping the rule for her, or toward an exception.","ids":["reason-choice","reason-fairness","reason-duty","reason-trust"]},{"type":"prompts","heading":"Intuition or reason?","ids":["intuition-aide","intuition-whitfield"]},{"type":"callout","label":"Check","paragraphs":["You're done when you have at least one reason pointing each way. If all your reasons point one way, look again at the home's side."]}]},{"id":"step3","title":"One fact at a time","introduction":["About 8 minutes. The principle behind a reason stays the same, but the circumstances set how much it weighs. Below are four facts that Ms. Petrakis might learn this afternoon. Take them one at a time, each on its own, against the case as it stands."],"blocks":[{"type":"prompts","heading":"Four facts she might learn","intro":"For each card, finish the sentence: “This makes the reason to ___ stronger (or weaker) because ___.” Then say in one line what, if anything, Ms. Petrakis should do differently once she knows it.","ids":["card-1","card-2","card-3","card-4"]},{"type":"prompts","ids":["matters-most"]},{"type":"callout","label":"Check","paragraphs":["You're done when each card names a reason and the fact that changed its weight, not just a value. “Autonomy” alone doesn't count."]}]},{"id":"step4","title":"Say it to her","introduction":["About 5 minutes. No model this time. Take the case as it stands, without the cards."],"blocks":[{"type":"prompts","ids":["petrakis-words","losing-reason"]}]}],"items":{"request":{"kind":"record","look":"letter","title":"Request from the nursing supervisor","bandLabel":"Request for advice","summary":"Ms. Petrakis's account of the problem, and the question she wants answered.","source":"Joan Petrakis, RN, nursing supervisor, Linden Court","sections":[{"heading":"Details","rows":[["Home","Linden Court, a residential care home for about 30 older adults, most of whom need little nursing help"],["Resident","Miss Eleanor Whitfield, 78, a resident for about ten weeks"]]},{"heading":"Her request","paragraphs":["Miss Whitfield is a quiet, gracious woman. She had a mild stroke about twelve years ago that left some weakness on her left side, but until recently she seemed alert and well. Over the last few weeks she has pulled back from everyone, picks at her food in the dining room, and is visibly thinner. Twice the aides have caught her wrapping her lunch in a napkin and taking it to her room. They told her off, and one of them said she should count her blessings that she can walk to the dining room at all.","We run Linden Court on a partnership model: residents, staff, and neighborhood volunteers do things together, and lunch is the main social event of the day. I believe in it. I've seen lonely people come back to life at those tables. We also had real trouble with food kept in rooms (mice, and a resident who got sick from something spoiled), so food is allowed in rooms only for residents too ill to come to the dining room, and only with staff supervision.","I sat down with her yesterday. Should I keep holding her to the dining-room rule, or make an exception for her? I'd like your advice by this afternoon."]}],"number":1,"isNew":false},"weight":{"kind":"record","look":"chart","title":"Nursing note on weight","bandLabel":"Nursing note","summary":"Her weight since she arrived, how much she eats at the table, and what hasn't been checked.","sections":[{"rows":[["Weight on admission","128 lb"],["Weight this week","119 lb"],["Meals in the dining room","Eats about a quarter of each lunch and dinner."],["Complaints","No dental, swallowing, or stomach complaints recorded."],["Not done","No screen for depression since admission. Dietitian review requested, not yet done."]]}],"limits":["Whether she eats what she takes to her room.","Whether the weight loss comes from the dining room, from grief, or from something medical."],"number":2,"isNew":false},"whitfield":{"kind":"person","title":"Eleanor Whitfield","role":"Resident","summary":"Why she won't eat in the dining room, and how she came to live here.","questions":[{"question":"How do you find the dining room?","answer":["I know it isn't anyone's fault. Half of them had strokes, same as I did. But when I sit there and watch food slide down someone's chin, my stomach just closes. I can't eat. I'd rather eat by myself. Why is that such a crime?"]},{"question":"How did you come to live here?","answer":["I was a decorator for forty years, back home. Two years ago I came up here to live with my sister, the only family I had left. Then she died, very suddenly. The ladies from her church found this place for me. They meant well."]},{"question":"What do you do with your days?","answer":["I read. I crochet. I have two programs I watch. I was never one for crowds."]},{"question":"When you take food to your room, do you eat it?","answer":["Most of it. Not always. Some days I'm not very hungry anywhere."]}],"number":3,"isNew":false}},"itemOrder":["request","weight","whitfield"],"prompts":{"sort-1":{"type":"text","label":"1. Does the state's rule for residential care homes let a home require residents to eat in the dining room?","shortLabel":"Question 1 (state rule)","required":true,"id":"sort-1"},"sort-2":{"type":"text","label":"2. Would Miss Whitfield rather eat at a small table by the window with one or two quiet residents?","shortLabel":"Question 2 (small table)","required":true,"id":"sort-2"},"sort-3":{"type":"text","label":"3. Should Ms. Petrakis keep enforcing the dining-room rule for Miss Whitfield?","shortLabel":"Question 3 (enforce the rule)","required":true,"id":"sort-3"},"sort-4":{"type":"text","label":"4. Did the food kept in rooms really cause the home's pest problem?","shortLabel":"Question 4 (pests)","required":true,"id":"sort-4"},"sort-5":{"type":"text","label":"5. Was it wrong for the aide to tell her to count her blessings?","shortLabel":"Question 5 (the aide)","required":true,"id":"sort-5"},"who-decides":{"type":"textarea","label":"Who decides? Name three decisions in this case and who makes each one.","shortLabel":"Who decides","help":"Think about where and how Miss Whitfield eats, what the home's rules say, and what Ms. Petrakis recommends.","required":true,"id":"who-decides"},"reason-choice":{"type":"textarea","label":"Choice: whose choices are being respected, or not?","shortLabel":"Reason: choice","required":true,"rows":3,"id":"reason-choice"},"reason-fairness":{"type":"textarea","label":"Fairness: is anyone treated unfairly?","shortLabel":"Reason: fairness","required":true,"rows":3,"id":"reason-fairness"},"reason-duty":{"type":"textarea","label":"Duty: does someone have a duty here?","shortLabel":"Reason: duty","required":true,"rows":3,"id":"reason-duty"},"reason-trust":{"type":"textarea","label":"Trust: could trust be strengthened or damaged?","shortLabel":"Reason: trust","required":true,"rows":3,"id":"reason-trust"},"intuition-aide":{"type":"textarea","label":"The aide's “count your blessings”: what reason, if any, lies behind the feeling, and does that reason hold up once you look at the facts?","shortLabel":"The aide's reaction","required":true,"rows":3,"id":"intuition-aide"},"intuition-whitfield":{"type":"textarea","label":"Miss Whitfield's “my stomach just closes”: what reason, if any, lies behind the feeling, and does that reason hold up once you look at the facts?","shortLabel":"Miss Whitfield's reaction","required":true,"rows":3,"id":"intuition-whitfield"},"card-1":{"type":"textarea","label":"Card 1. The dietitian finds that Miss Whitfield eats almost everything she carries to her room, and nearly nothing at the table.","shortLabel":"Card 1 (the dietitian)","required":true,"rows":3,"id":"card-1"},"card-2":{"type":"textarea","label":"Card 2. A doctor's visit finds that she has been grieving hard since her sister died and screens positive for depression; she has little appetite anywhere.","shortLabel":"Card 2 (grief and depression)","required":true,"rows":3,"id":"card-2"},"card-3":{"type":"textarea","label":"Card 3. Food she took to her room last week was found spoiled under her bed, and another resident's room next door has mice again.","shortLabel":"Card 3 (spoiled food)","required":true,"rows":3,"id":"card-3"},"card-4":{"type":"textarea","label":"Card 4. The home has a small sitting room off the dining room where a resident can eat with a staff member or one other resident, in sight of the main room.","shortLabel":"Card 4 (the sitting room)","required":true,"rows":3,"id":"card-4"},"matters-most":{"type":"textarea","label":"Which of the four cards changes your answer the most, and why that one?","shortLabel":"The fact that matters most","required":true,"rows":3,"id":"matters-most"},"petrakis-words":{"type":"textarea","label":"Write what Ms. Petrakis should say to Miss Whitfield this afternoon, in two or three sentences.","shortLabel":"Ms. Petrakis's words","help":"Make clear what she is offering, which choices are Miss Whitfield's, and what Ms. Petrakis needs to find out.","required":true,"rows":4,"id":"petrakis-words"},"losing-reason":{"type":"textarea","label":"Whatever you recommend, one reason lost ground. What does it still ask of Ms. Petrakis or the home? One or two sentences.","shortLabel":"What the losing reason still asks","required":true,"rows":3,"id":"losing-reason"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{},"perspectives":{},"lists":{},"report":{"title":"Scaffolding case report","heading":"Scaffolding case report: Miss Whitfield and the Dining Room","filename":"whitfield-scaffold-report.html","sections":[{"title":"What Ms. Petrakis should say","ids":["petrakis-words"]},{"title":"Step 1. The questions sorted","ids":["sort-1","sort-2","sort-3","sort-4","sort-5","who-decides"]},{"title":"Step 2. The reasons","ids":["reason-choice","reason-fairness","reason-duty","reason-trust","intuition-aide","intuition-whitfield"]},{"title":"Step 3. One fact at a time","ids":["card-1","card-2","card-3","card-4","matters-most"]},{"title":"Step 4. What the losing reason still asks","ids":["losing-reason"]}]}}</script>
+<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"whitfield-dining-room","version":"0.1-draft","title":"Miss Whitfield and the Dining Room","versionNote":"Draft 0.1. Some facts and the four cards in Step 3 are still being reviewed.","start":{"heading":"Miss Whitfield and the Dining Room","lead":"A 78-year-old woman in a small residential care home has been wrapping her lunch in a napkin and carrying it to her room, against the home's rules. She says she can't eat while watching the other residents eat. She is also losing weight. The nursing supervisor has to decide, today, whether to keep enforcing the rule that residents who can walk eat in the dining room.","startLabel":"Open the case file"},"caseFile":{"heading":"Case file"},"labels":{"worksheet":"Steps","section":"Step"},"part":null,"outline":[{"id":"step1","number":1,"title":"Sort the questions","partLabel":null,"partOrder":-1},{"id":"step2","number":2,"title":"Find the reasons","partLabel":null,"partOrder":-1},{"id":"step3","number":3,"title":"One fact at a time","partLabel":null,"partOrder":-1},{"id":"step4","number":4,"title":"Say it to her","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"step1","title":"Sort the questions","introduction":["Hard cases tangle different kinds of question together. Pull them apart before you try to answer anything. Each kind is answered a different way: a factual question with evidence, a legal question by checking the law, a question of preference with no reasons needed, and a moral question with reasons others can examine."],"blocks":[{"type":"callout","label":"Worked example","paragraphs":["“Is Miss Whitfield losing weight because she skips meals in the dining room?”","Factual. You answer it with evidence: weigh her, track what she eats in the dining room and in her room, and check for medical causes."]},{"type":"prompts","heading":"Sort these","intro":"For each question, write the kind of question it is and how you would answer it. One line each.","ids":["sort-1","sort-2","sort-3","sort-4","sort-5"]},{"type":"prompts","ids":["who-decides"]},{"type":"callout","label":"Check","paragraphs":["You're done when every question has a kind and a way to answer it, and you've found at least one decision that isn't Ms. Petrakis's to make."]}]},{"id":"step2","title":"Find the reasons","introduction":["A moral reason joins a fact in the case to something worth caring about. Reasons hide in a few familiar places. Ask whether anyone could be harmed or helped, whether someone's choices are being respected, whether anyone is treated unfairly, whether someone has a duty, and whether trust could be strengthened or damaged."],"blocks":[{"type":"callout","label":"Worked example","paragraphs":["Harm or help. Fact: she has lost 9 pounds in about ten weeks and eats little at the table. Reason: keeping the rule as it stands may be harming her health, which counts against enforcing it."]},{"type":"prompts","heading":"Your turn","intro":"Find one reason under each of the other four prompts. For each, name the fact it comes from and say which way it points: toward keeping the rule for her, or toward an exception.","ids":["reason-choice","reason-fairness","reason-duty","reason-trust"]},{"type":"prompts","heading":"Intuition or reason?","ids":["intuition-aide","intuition-whitfield"]},{"type":"callout","label":"Check","paragraphs":["You're done when you have at least one reason pointing each way. If all your reasons point one way, look again at the home's side."]}]},{"id":"step3","title":"One fact at a time","introduction":["The principle behind a reason stays the same, but the circumstances set how much it weighs. Below are four facts that Ms. Petrakis might learn this afternoon. Take them one at a time, each on its own, against the case as it stands."],"blocks":[{"type":"prompts","heading":"Four facts she might learn","intro":"For each card, finish the sentence: “This makes the reason to ___ stronger (or weaker) because ___.” Then say in one line what, if anything, Ms. Petrakis should do differently once she knows it.","ids":["card-1","card-2","card-3","card-4"]},{"type":"prompts","ids":["matters-most"]},{"type":"callout","label":"Check","paragraphs":["You're done when each card names a reason and the fact that changed its weight, not just a value. “Autonomy” alone doesn't count."]}]},{"id":"step4","title":"Say it to her","introduction":["No model this time. Take the case as it stands, without the cards."],"blocks":[{"type":"prompts","ids":["petrakis-words","losing-reason"]}]}],"items":{"request":{"kind":"record","look":"letter","title":"Request from the nursing supervisor","bandLabel":"Request for advice","summary":"Ms. Petrakis's account of the problem, and the question she wants answered.","source":"Joan Petrakis, RN, nursing supervisor, Linden Court","sections":[{"heading":"Details","rows":[["Home","Linden Court, a residential care home for about 30 older adults, most of whom need little nursing help"],["Resident","Miss Eleanor Whitfield, 78, a resident for about ten weeks"]]},{"heading":"Her request","paragraphs":["Miss Whitfield is a quiet, gracious woman. She had a mild stroke about twelve years ago that left some weakness on her left side, but until recently she seemed alert and well. Over the last few weeks she has pulled back from everyone, picks at her food in the dining room, and is visibly thinner. Twice the aides have caught her wrapping her lunch in a napkin and taking it to her room. They told her off, and one of them said she should count her blessings that she can walk to the dining room at all.","We run Linden Court on a partnership model: residents, staff, and neighborhood volunteers do things together, and lunch is the main social event of the day. I believe in it. I've seen lonely people come back to life at those tables. We also had real trouble with food kept in rooms (mice, and a resident who got sick from something spoiled), so food is allowed in rooms only for residents too ill to come to the dining room, and only with staff supervision.","I sat down with her yesterday. Should I keep holding her to the dining-room rule, or make an exception for her? I'd like your advice by this afternoon."]}],"number":1,"isNew":false},"weight":{"kind":"record","look":"chart","title":"Nursing note on weight","bandLabel":"Nursing note","summary":"Her weight since she arrived, how much she eats at the table, and what hasn't been checked.","sections":[{"rows":[["Weight on admission","128 lb"],["Weight this week","119 lb"],["Meals in the dining room","Eats about a quarter of each lunch and dinner."],["Complaints","No dental, swallowing, or stomach complaints recorded."],["Not done","No screen for depression since admission. Dietitian review requested, not yet done."]]}],"number":2,"isNew":false},"whitfield":{"kind":"person","title":"Eleanor Whitfield","role":"Resident","summary":"Why she won't eat in the dining room, and how she came to live here.","questions":[{"question":"How do you find the dining room?","answer":["I know it isn't anyone's fault. Half of them had strokes, same as I did. But when I sit there and watch food slide down someone's chin, my stomach just closes. I can't eat. I'd rather eat by myself. Why is that such a crime?"]},{"question":"How did you come to live here?","answer":["I was a decorator for forty years, back home. Two years ago I came up here to live with my sister, the only family I had left. Then she died, very suddenly. The ladies from her church found this place for me. They meant well."]},{"question":"What do you do with your days?","answer":["I read. I crochet. I have two programs I watch. I was never one for crowds."]},{"question":"When you take food to your room, do you eat it?","answer":["Most of it. Not always. Some days I'm not very hungry anywhere."]}],"number":3,"isNew":false}},"itemOrder":["request","weight","whitfield"],"prompts":{"sort-1":{"type":"text","label":"1. Does the state's rule for residential care homes let a home require residents to eat in the dining room?","shortLabel":"Question 1 (state rule)","required":true,"id":"sort-1"},"sort-2":{"type":"text","label":"2. Would Miss Whitfield rather eat at a small table by the window with one or two quiet residents?","shortLabel":"Question 2 (small table)","required":true,"id":"sort-2"},"sort-3":{"type":"text","label":"3. Should Ms. Petrakis keep enforcing the dining-room rule for Miss Whitfield?","shortLabel":"Question 3 (enforce the rule)","required":true,"id":"sort-3"},"sort-4":{"type":"text","label":"4. Did the food kept in rooms really cause the home's pest problem?","shortLabel":"Question 4 (pests)","required":true,"id":"sort-4"},"sort-5":{"type":"text","label":"5. Was it wrong for the aide to tell her to count her blessings?","shortLabel":"Question 5 (the aide)","required":true,"id":"sort-5"},"who-decides":{"type":"textarea","label":"Who decides? Name three decisions in this case and who makes each one.","shortLabel":"Who decides","help":"Think about where and how Miss Whitfield eats, what the home's rules say, and what Ms. Petrakis recommends.","required":true,"id":"who-decides"},"reason-choice":{"type":"textarea","label":"Choice: whose choices are being respected, or not?","shortLabel":"Reason: choice","required":true,"rows":3,"id":"reason-choice"},"reason-fairness":{"type":"textarea","label":"Fairness: is anyone treated unfairly?","shortLabel":"Reason: fairness","required":true,"rows":3,"id":"reason-fairness"},"reason-duty":{"type":"textarea","label":"Duty: does someone have a duty here?","shortLabel":"Reason: duty","required":true,"rows":3,"id":"reason-duty"},"reason-trust":{"type":"textarea","label":"Trust: could trust be strengthened or damaged?","shortLabel":"Reason: trust","required":true,"rows":3,"id":"reason-trust"},"intuition-aide":{"type":"textarea","label":"The aide's “count your blessings”: what reason, if any, lies behind the feeling, and does that reason hold up once you look at the facts?","shortLabel":"The aide's reaction","required":true,"rows":3,"id":"intuition-aide"},"intuition-whitfield":{"type":"textarea","label":"Miss Whitfield's “my stomach just closes”: what reason, if any, lies behind the feeling, and does that reason hold up once you look at the facts?","shortLabel":"Miss Whitfield's reaction","required":true,"rows":3,"id":"intuition-whitfield"},"card-1":{"type":"textarea","label":"Card 1. The dietitian finds that Miss Whitfield eats almost everything she carries to her room, and nearly nothing at the table.","shortLabel":"Card 1 (the dietitian)","required":true,"rows":3,"id":"card-1"},"card-2":{"type":"textarea","label":"Card 2. A doctor's visit finds that she has been grieving hard since her sister died and screens positive for depression; she has little appetite anywhere.","shortLabel":"Card 2 (grief and depression)","required":true,"rows":3,"id":"card-2"},"card-3":{"type":"textarea","label":"Card 3. Food she took to her room last week was found spoiled under her bed, and another resident's room next door has mice again.","shortLabel":"Card 3 (spoiled food)","required":true,"rows":3,"id":"card-3"},"card-4":{"type":"textarea","label":"Card 4. The home has a small sitting room off the dining room where a resident can eat with a staff member or one other resident, in sight of the main room.","shortLabel":"Card 4 (the sitting room)","required":true,"rows":3,"id":"card-4"},"matters-most":{"type":"textarea","label":"Which of the four cards changes your answer the most, and why that one?","shortLabel":"The fact that matters most","required":true,"rows":3,"id":"matters-most"},"petrakis-words":{"type":"textarea","label":"Write what Ms. Petrakis should say to Miss Whitfield this afternoon, in two or three sentences.","shortLabel":"Ms. Petrakis's words","help":"Make clear what she is offering, which choices are Miss Whitfield's, and what Ms. Petrakis needs to find out.","required":true,"rows":4,"id":"petrakis-words"},"losing-reason":{"type":"textarea","label":"Whatever you recommend, one reason lost ground. What does it still ask of Ms. Petrakis or the home? One or two sentences.","shortLabel":"What the losing reason still asks","required":true,"rows":3,"id":"losing-reason"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{},"lists":{},"report":{"title":"Scaffolding case report","heading":"Scaffolding case report: Miss Whitfield and the Dining Room","filename":"whitfield-scaffold-report.html","sections":[{"title":"What Ms. Petrakis should say","ids":["petrakis-words"]},{"title":"Step 1. The questions sorted","ids":["sort-1","sort-2","sort-3","sort-4","sort-5","who-decides"]},{"title":"Step 2. The reasons","ids":["reason-choice","reason-fairness","reason-duty","reason-trust","intuition-aide","intuition-whitfield"]},{"title":"Step 3. One fact at a time","ids":["card-1","card-2","card-3","card-4","matters-most"]},{"title":"Step 4. What the losing reason still asks","ids":["losing-reason"]}]}}</script>
 <script>
 /*
  * ETHOS Word export. Builds a .docx file in the browser from a report model, with
@@ -2277,7 +2263,7 @@ main .word-count {
     var cf = CASE.caseFile || {};
     main.appendChild(el("p", { className: "stage-label", text: FILE_STEP ? "Step " + FILE_STEP + " of " + STEP_COUNT : "Case file" }));
     main.appendChild(el("h2", { text: cf.heading || "Case file" }));
-    paragraphs(cf.intro || ["Open any item, in any order. Nothing here is required reading, but your recommendation should rest on what you find."], "lead").forEach(function (n) {
+    paragraphs(cf.intro || [], "lead").forEach(function (n) {
       main.appendChild(n);
     });
     var shown = shownItems();
@@ -2376,9 +2362,6 @@ main .word-count {
       el("div", null, [el("h2", { text: it.title }), it.role ? el("p", { className: "role", text: it.role }) : null, it.source ? el("p", { className: "source", text: it.source }) : null]),
     ]);
     head.appendChild(titleRow);
-    if (it.kind === "background") {
-      head.appendChild(el("p", { className: "sheet-note", text: "Plain-language background to help you follow the case. It is simplified, and it is not medical advice." }));
-    }
 
     var body = el("div", { className: "sheet-body" });
     paragraphs(it.introduction, "lead").forEach(function (n) {
@@ -2402,9 +2385,6 @@ main .word-count {
           })
         )
       );
-    }
-    if (it.limits) {
-      body.appendChild(el("div", { className: "callout attention" }, [el("p", { className: "callout-label", text: "What this can’t tell you" })].concat(paragraphs(it.limits))));
     }
     main.appendChild(el("article", { className: "sheet sheet-" + look }, [head, body]));
     if (PROMPTS["notes." + id]) main.appendChild(el("div", { className: "notepad" }, [renderPrompt("notes." + id)]));
@@ -2489,8 +2469,6 @@ main .word-count {
         return renderCarryForward(block);
       case "trajectory":
         return renderTrajectory(block);
-      case "perspectives":
-        return trackPerspectives(block);
       case "reveal":
         return trackReveal(block);
       case "options":
@@ -2560,55 +2538,6 @@ main .word-count {
     return el("section", null, nodes);
   }
 
-  function renderPerspectives(block) {
-    var p = PROMPTS[block.prompt];
-    var chosen = value(block.prompt);
-    var opts = CASE.optionSets[p.options];
-    var nodes = [el("h3", { text: block.heading })];
-    var mine = optionById(p, chosen);
-    // Shown only after the student commits, so the comparison can't anchor the choice.
-    if (!mine) {
-      var where = sectionWithPrompt(block.prompt);
-      nodes.push(
-        el("div", { className: "callout" }, [
-          el("p", {
-            text:
-              "This comparison opens after you choose your recommendation" +
-              (where ? " in “" + where.title + "”." : "."),
-          }),
-        ])
-      );
-      return el("section", null, nodes);
-    }
-    nodes = nodes.concat(paragraphs(block.intro));
-    var body = perspectiveBody;
-    nodes.push(el("div", { className: "card" }, [el("h4", { text: "Your recommendation: " + mine.title })].concat(body(mine))));
-    nodes.push(el("h4", { text: "The other options" }));
-    opts.forEach(function (opt) {
-      if (opt.id === mine.id) return;
-      nodes.push(disclosure(opt.title, body(opt)));
-    });
-    return el("section", null, nodes);
-  }
-
-  // Comparisons on the page, so they can open as soon as the student chooses.
-  var shownPerspectives = [];
-
-  function trackPerspectives(block) {
-    var node = block.after ? renderOtherOptions(block) : renderPerspectives(block);
-    shownPerspectives.push({ block: block, node: node });
-    return node;
-  }
-
-  function refreshPerspectives(promptId) {
-    shownPerspectives.forEach(function (entry) {
-      if ((entry.block.after || entry.block.prompt) !== promptId) return;
-      var fresh = entry.block.after ? renderOtherOptions(entry.block) : renderPerspectives(entry.block);
-      entry.node.replaceWith(fresh);
-      entry.node = fresh;
-    });
-  }
-
   // A reveal block shows its content only once the prompt named by "after" has an answer,
   // for a staged reveal such as a new fact or what happened.
   var shownReveals = [];
@@ -2665,136 +2594,23 @@ main .word-count {
   }
   var revealAnnounced = {};
 
-  function perspectiveBody(opt) {
-    var v = CASE.perspectives[opt.id];
-    if (!v) return [el("p", { text: "No notes for this option." })];
-    return [el("h5", { text: "What it takes seriously" }), bullets(v.addresses), el("h5", { text: "What it leaves open or costs" }), bullets(v.leavesOpen)];
-  }
-
-  // The case's own options, shown only after students choose from their own list,
-  // so they can't anchor which options students identify.
-  function renderOtherOptions(block) {
-    var nodes = [el("h3", { text: block.heading })];
-    if (!value(block.after)) {
-      var where = sectionWithPrompt(block.after);
-      nodes.push(el("div", { className: "callout" }, [el("p", { text: "These open after you choose your course of action" + (where ? " in “" + where.title + "”." : ".") })]));
-      return el("section", null, nodes);
-    }
-    nodes = nodes.concat(paragraphs(block.intro));
-    (CASE.optionSets[block.options] || []).forEach(function (opt) {
-      nodes.push(disclosure(opt.title, (opt.description ? [el("p", { text: opt.description })] : []).concat(perspectiveBody(opt))));
-    });
-    return el("section", null, nodes);
-  }
-
-  function renderOptions(block) {
-    var ids = listIds(block.id);
-    var min = block.min || 2;
-    var max = block.max || 6;
-    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
-    ids.forEach(function (uid, n) {
-      var parts = [el("legend", { text: "Option " + (n + 1) }), renderPrompt(block.id + "." + uid + ".name")];
-      (block.fields || []).forEach(function (f) {
-        parts.push(renderPrompt(block.id + "." + uid + "." + f.key));
-      });
-      if (ids.length > min) {
-        parts.push(
-          el("button", {
-            type: "button",
-            className: "link-button remove-option",
-            text: "Remove option " + (n + 1),
-            onclick: function () {
-              removeOption(block, uid, n);
-            },
-          })
-        );
-      }
-      nodes.push(el("fieldset", { className: "option-card", id: "card-" + uid }, parts));
-    });
-    if (ids.length < max) {
-      nodes.push(
-        el("button", {
-          type: "button",
-          className: "btn secondary add-option",
-          text: block.addLabel || "Add another option",
-          onclick: function () {
-            addOption(block);
-          },
-        })
-      );
-    } else {
-      nodes.push(el("p", { className: "muted", text: "You can list up to " + max + " options." }));
-    }
-    return el("section", { className: "options-block" }, nodes);
-  }
-
-  // More fields for each option listed in an earlier section (for example, arguments
-  // for and against, in a later section).
-  function renderOptionFields(block) {
-    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
-    var named = namedOptions(block.list);
-    var home = OPTION_BLOCKS[block.list] && OPTION_BLOCKS[block.list].section;
-    if (!named.length) {
-      nodes.push(
-        el("div", { className: "callout attention" }, [
-          el("p", { text: "This " + (SECTION_NOUN || "section").toLowerCase() + " works from the options you list" + (home ? " in “" + home.title + "”" : "") + ". Name at least one option there first." }),
-          home
-            ? el("button", {
-                type: "button",
-                className: "link-button",
-                text: "Go to " + home.title,
-                onclick: function () {
-                  go("ws:" + home.id);
-                },
-              })
-            : null,
-        ])
-      );
-    }
-    named.forEach(function (uid) {
-      var parts = [el("legend", { text: optionName(block.list, uid) })];
-      block.fields.forEach(function (f) {
-        parts.push(renderPrompt(block.list + "." + uid + "." + f.key));
-      });
-      nodes.push(el("fieldset", { className: "option-card" }, parts));
-    });
-    return el("section", null, nodes);
-  }
-
-  // The note the committee leaves in the chart for the clinician who asked. A word
-  // count guides its length but never blocks the student.
+  // The note the committee leaves in the chart for the clinician who asked.
   function noteFrom(block) {
     var team = value("team.name").trim();
     return (block.from || "Clinical Ethics Committee") + (team ? " · " + team : "");
   }
 
   function renderConsultNote(block) {
-    var limit = block.wordLimit || 250;
     var nodes = [el("h3", { text: block.heading || "Write the consult note" })];
     paragraphs(
       block.intro || [
         "Write the note the committee would leave in the chart for " +
           (block.to || "the clinician who asked for this consultation") +
-          ". Keep it short and plain: they should be able to act on it in two minutes.",
+          ". Keep it short and plain, so they can act on it.",
       ]
     ).forEach(function (n) {
       nodes.push(n);
     });
-    var counter = el("p", { className: "word-count", id: "note-word-count" });
-    var wasOver = null;
-    function update() {
-      var n = block.ids.reduce(function (sum, id) {
-        var t = value(id).trim();
-        return sum + (t ? t.split(/\s+/).length : 0);
-      }, 0);
-      var over = n > limit;
-      counter.textContent = over
-        ? "Note length: " + n + " words. That is over the " + limit + "-word guide; a busy clinician may not read it all."
-        : "Note length: " + n + (n === 1 ? " word" : " words") + " (aim for " + limit + " or fewer).";
-      counter.className = "word-count" + (over ? " over" : "");
-      if (wasOver !== null && over !== wasOver) announce(over ? "The note is now over " + limit + " words." : "The note is back within " + limit + " words.");
-      wasOver = over;
-    }
     var head = el("dl", { className: "chart-fields note-head" }, [
       el("div", null, [el("dt", { text: "To" }), el("dd", { text: block.to || "Requesting clinician" })]),
       el("div", null, [el("dt", { text: "From" }), el("dd", { text: noteFrom(block) })]),
@@ -2805,13 +2621,10 @@ main .word-count {
     block.ids.forEach(function (id) {
       body.appendChild(renderPrompt(id));
     });
-    body.appendChild(counter);
     var note = el("section", { className: "consult-note", "aria-label": "Ethics consultation note" }, [
       el("p", { className: "sheet-band" }, [el("span", { text: "Ethics consultation note" }), el("span", { text: "For the chart" })]),
       body,
     ]);
-    note.addEventListener("input", update);
-    update();
     nodes.push(note);
     return el("section", null, nodes);
   }
@@ -2909,7 +2722,6 @@ main .word-count {
       if (field.classList.contains("invalid") && v.trim()) fieldError(field, null);
       if (p.type === "choice" || p.type === "listChoice") {
         refreshDependents(id);
-        refreshPerspectives(id);
       }
       refreshReveals(id);
       renderNav();
@@ -3357,7 +3169,6 @@ main .word-count {
     }
     main.textContent = "";
     main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
-    shownPerspectives = [];
     shownReveals = [];
     ITEM_ORDER.forEach(function (id) {
       if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);

@@ -26,31 +26,10 @@ export default {
     heading: "Marion Downs and Miss Jenkins",
     lead:
       "A community health nurse has a referral form on her desk that her supervisor wants signed by Friday. It asks the county to consider appointing a guardian and conservator for Sadie Jenkins, 72, who lives alone in a one-room apartment that her neighbors say smells, crawls with cockroaches, and hasn't been cleaned in years. Miss Jenkins is in good health, pays her rent, and says she is comfortable and wants to be left alone. If the referral goes forward, she could lose the right to decide where she lives, how she spends her money, and who comes through her door. The nurse has asked the ethics committee whether she should sign.",
-    sections: [
-      {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of the community health center's ethics committee. Marion Downs, the nurse, has asked for your advice. Whether a guardian is appointed is finally up to a court, and how Miss Jenkins lives is, for now, up to her. Your job is to say whether Ms. Downs should sign the referral, sign a different one, or do something else, and what the referral or chart should say about Miss Jenkins.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: [
-          "Work through the five questions in any order. Open the case file whenever a question sends you looking. At the end you will download a consultation report with your options, your recommendation, the committee's vote, a short consult note for Ms. Downs and her supervisor, and your own rewrite of the referral note.",
-        ],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Split the case file among the committee and report back in about 15 minutes. Leave at least 25 minutes for the five questions."],
-      },
-    ],
   },
 
   caseFile: {
     heading: "Case file",
-    intro: [
-      "Split the items among the committee, read them, and report back. Item 4 is the draft referral; everyone should read it. Come back here whenever a question sends you looking.",
-    ],
   },
 
   items: {
@@ -108,11 +87,6 @@ export default {
           ],
         },
       ],
-      limits: [
-        "Why she lives this way.",
-        "Whether she could do these things and chooses not to.",
-        "Whether the conditions are getting worse or have been the same for years.",
-      ],
     },
 
     clinic: {
@@ -132,7 +106,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether she can make decisions about her own care, which no one has assessed.", "What condition her feet are in."],
       notes: "Source, except the medicines and not-done rows (decided by Claude 2026-12-05; review).",
     },
 
@@ -151,7 +124,6 @@ export default {
           ],
         },
       ],
-      limits: ["Who wrote each claim, and what each one rests on."],
       notes: "Invented for committees to test (drafted by Claude 2026-12-05; review).",
     },
 
@@ -352,7 +324,6 @@ export default {
           ],
         },
       ],
-      limits: ["The reporting law and the city's powers are invented for this case.", "Guardianship and APS law differ from state to state."],
       notes:
         "Drafted by Claude 2026-12-05; the reporting law and city powers were decided by Claude and are invented. Verify the 2017 UGCOPAA summary and adoption count, and the 2024 federal APS rule and its dates.",
     },
@@ -436,7 +407,6 @@ export default {
           ],
         },
         { type: "prompts", ids: ["rewrite"] },
-        { type: "perspectives", heading: "Options others have considered", intro: ["Compare your list with these. None of them is the answer."], after: "choice", options: "case-options" },
       ],
     },
   ],
@@ -530,50 +500,14 @@ export default {
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Recommendation", required: true },
     rewrite: {
       type: "textarea",
-      label: "Rewrite the draft referral (item 4) as the note you would want the next nurse to read about Miss Jenkins, whether or not it goes to the county. Use words that describe rather than decide. About 100 words.",
+      label: "Rewrite the draft referral (item 4) as the note you would want the next nurse to read about Miss Jenkins, whether or not it goes to the county. Use words that describe rather than decide.",
       shortLabel: "The rewritten note",
       required: true,
       rows: 6,
     },
   },
 
-  optionSets: {
-    "case-options": [
-      { id: "sign", title: "Sign the referral as drafted", description: "The county evaluates her for guardianship and conservatorship." },
-      { id: "close", title: "Close the case and leave the door open", description: "Her blood pressure is controlled and she has refused help." },
-      {
-        id: "offer",
-        title: "Offer what she might accept, and check what no one has checked",
-        description: "Arrange pest treatment on her terms, offer a podiatry visit, and do a cognitive screen and a capacity assessment if she agrees.",
-      },
-      { id: "aps", title: "Report to APS instead of the public guardian", description: "APS assesses her and offers services, which she may refuse if she can decide for herself." },
-      { id: "building", title: "Handle the building separately", description: "Ask the landlord to use the health department's pest process." },
-    ],
-  },
 
-  perspectives: {
-    sign: {
-      addresses: ["The supervisor's fear of a fall no one finds.", "The neighbors.", "The risk of eviction."],
-      leavesOpen: ["Whether Miss Jenkins meets the labels it uses.", "Whether a court would find her unable to decide."],
-    },
-    close: {
-      addresses: ["Her right to live as she chooses."],
-      leavesOpen: ["Her feet.", "The neighbors.", "The lease."],
-    },
-    offer: {
-      addresses: ["The specific risks, with the least intrusion."],
-      leavesOpen: ["What to do if she refuses all of it.", "The time it takes from other patients."],
-    },
-    aps: {
-      addresses: ["The reporting law, if she meets its definition.", "An assessment no one has done."],
-      leavesOpen: ["Whether the report is itself an intrusion she didn't ask for.", "What the report's words will set off."],
-    },
-    building: {
-      addresses: ["The neighbors' real complaint, without deciding anything about Miss Jenkins's capacity."],
-      leavesOpen: ["Her lease.", "Whether she will let the exterminator in."],
-    },
-    notes: "Option set and perspectives drafted by Claude 2026-12-05; review.",
-  },
 
   report: {
     title: "Consultation report",

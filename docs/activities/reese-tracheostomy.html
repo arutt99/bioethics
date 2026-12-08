@@ -1115,20 +1115,6 @@ input[type="text"]:focus {
   text-transform: uppercase;
   color: var(--chart-ink);
 }
-main .word-count {
-  max-width: none;
-}
-.word-count {
-  margin: 16px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  color: var(--ink-muted);
-}
-.word-count.over {
-  color: var(--attention);
-  font-weight: 600;
-}
 @media (max-width: 480px) {
   .consult-note-body {
     padding: 4px 12px 12px;
@@ -1412,7 +1398,7 @@ main .word-count {
   <p>Answers stay in this browser unless you export or download them. Using a shared computer? <button type="button" class="link-button" id="clear-saved">Clear my saved answers</button></p>
 </footer>
 <div class="visually-hidden" id="live" aria-live="polite"></div>
-<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"reese-tracheostomy","version":"0.1-draft","title":"Mr. Reese and the Tracheostomy","versionNote":"Draft 0.1. The tracheostomy background needs a clinician's check, and the hospital policy is invented for this case.","start":{"heading":"Mr. Reese and the Tracheostomy","lead":"A man struck by a car twelve days ago is still on a ventilator in intensive care. For a patient on a ventilator this long, the usual next step is a tracheostomy, a breathing tube placed through the neck, which is safer and more comfortable over weeks than a tube through the mouth. He can't consent, and no one has been found who can consent for him. The team is hesitant, and some of the reasons being given have more to do with who he is than with what the procedure would do for him. The team has asked the ethics committee whether it should go ahead.","sections":[{"heading":"Your role","paragraphs":["You are members of the hospital's ethics committee. The decision to operate rests with the team under the hospital's policy, and later with a court-appointed guardian. Your job is to test the reasons being given and recommend what the team should do now."]},{"heading":"What you will produce","paragraphs":["Answers to four steps, including a recommendation in full."]},{"heading":"Timing","paragraphs":["Read all four case-file items together (about 7 minutes), then work the steps (about 28 minutes). One more item arrives during Step 4."]}]},"caseFile":{"heading":"Case file","intro":["Read all four items before you start. A fifth arrives during Step 4."]},"labels":{"worksheet":"Steps","section":"Step"},"part":null,"outline":[{"id":"step1","number":1,"title":"Set it up","partLabel":null,"partOrder":-1},{"id":"step2","number":2,"title":"Line up the clear cases","partLabel":null,"partOrder":-1},{"id":"step3","number":3,"title":"Change one fact, and redescribe","partLabel":null,"partOrder":-1},{"id":"step4","number":4,"title":"Lean, learn, and recommend","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"step1","title":"Set it up","introduction":["About 5 minutes. You've done these moves before, so there is no model. Keep each answer short."],"blocks":[{"type":"prompts","ids":["decision","options","two-arguments"]}]},{"id":"step2","title":"Line up the clear cases","introduction":["About 8 minutes. The main way to test whether a rule fits is to compare the hard case with clear ones. Line them up, from clear cases toward the hard one, and see which circumstance changes the answer."],"blocks":[{"type":"callout","label":"Worked example: the two ends of the line","paragraphs":["Case A (clearly do it). A man in the same condition, on day 12, whose wife is his surrogate and agrees to a tracheostomy after the team explains it. Nearly everyone would go ahead. What makes it clear: standard care that is likely to help, with consent from someone entitled to give it.","Case B (clearly don't). A man in the same condition who told his doctors before he was put on the ventilator, clearly and while able to decide, that he never wanted a tracheostomy. Nearly everyone would hold off. What makes it clear: the patient's own refusal of this very procedure."]},{"type":"prompts","heading":"Place two more cases and Mr. Reese","intro":"For each, say where it sits on the line between A and B, and what makes it sit there.","ids":["case-c","case-d","case-reese"]},{"type":"prompts","heading":"The three-step check","ids":["three-step"]},{"type":"callout","label":"Check","paragraphs":["You're done when you can name the one feature that separates Mr. Reese from Case A."]}]},{"id":"step3","title":"Change one fact, and redescribe","introduction":["About 7 minutes. If removing a fact wouldn't change your judgment, that fact isn't doing much work. Here, the danger runs the other way: facts that shouldn't be doing any work may be doing a lot."],"blocks":[{"type":"list","heading":"Consistency test","intro":"The facts:","ordered":true,"items":["He has no health insurance.","He has had no fixed address for several years.","His urine test showed cocaine and marijuana.","He has schizophrenia.","He made a suicide attempt years ago.","A bystander saw him lying in the road before he was hit.","No family has been found.","He isn't moving his limbs as expected and is slow to wean."]},{"type":"prompts","ids":["consistency"]},{"type":"prompts","heading":"Two descriptions","ids":["redescribe"]},{"type":"callout","label":"Check","paragraphs":["You're done when you have named which facts the team's unease actually rests on, and which of those bear on his wishes or his benefit."]}]},{"id":"step4","title":"Lean, learn, and recommend","introduction":["About 8 minutes. Answer Part 1 before you go on. A new item joins the case file when you do."],"blocks":[{"type":"prompts","heading":"Part 1, before the new fact","ids":["lean-before"]},{"type":"reveal","after":"lean-before","heading":"New in the case file","locked":"Item 5 joins the case file once you answer Part 1.","blocks":[{"type":"items","ids":["rehab"]}]},{"type":"prompts","heading":"Part 2, after the new fact","ids":["lean-after"]},{"type":"callout","label":"A complete recommendation","paragraphs":["Says what should be done, by whom, and when; gives your strongest reasons, tied to facts; names which of the seven moves you make against the strongest argument on the other side; says what the decision still owes that side; and says what would change your mind."]},{"type":"prompts","ids":["recommendation"]}]}],"items":{"request":{"kind":"record","look":"letter","title":"Request for ethics consultation","bandLabel":"Consultation request","summary":"Dr. Kowalski's account of Mr. Reese's injuries, his history, and the team's unease.","source":"Dr. Anita Kowalski, ICU attending","sections":[{"heading":"Details","rows":[["Patient","Mr. Calvin Reese, about 50"],["Hospital day","12"]]},{"heading":"Reason for request","paragraphs":["Mr. Reese came in as an unidentified pedestrian hit by a car. A bystander said he was lying in the road behind a speed bump when the car went over him. He was talking but confused when he arrived, and his urine test was positive for cocaine and marijuana. Ethics helped us go ahead with emergency surgery and stabilization without consent.","Police identified him by fingerprints on day 8. His records show schizophrenia and one suicide attempt, years ago. Some of the staff now wonder whether he lay down in the road on purpose; nobody knows.","He has no head injury on imaging. He wakes and drifts, gets agitated, and has needed sedation and soft restraints to keep his breathing tube in. He isn't moving his arms and legs as much as we'd expect, and he is slow to come off the ventilator.","By our usual practice he'd have a tracheostomy around now. Several of us are uneasy about doing an elective procedure on a man who can't agree to it, with his history and no idea what kind of life he'd go back to."]},{"heading":"Question for the committee","paragraphs":["Should we go ahead?"]}],"number":1,"isNew":false},"social-work":{"kind":"record","look":"chart","title":"Social work note: the search for a decision-maker","bandLabel":"Social work note","summary":"Who has been looked for, what is known about his life, and when a guardian might be named.","sections":[{"rows":[["Identification","None on arrival. Name confirmed day 8 through police."],["Family","Records suggest two adult children and possibly a sister. No working phone numbers or addresses. Shelter and clinic contacts tried; none knows the family."],["History","No fixed address for several years. No health insurance. Seen at a county mental health clinic in the past."],["Wishes","No advance directive, no health care agent, and nothing in his records about what treatment he would or wouldn't want."],["Guardian","Legal has filed for an emergency guardian. Expected hearing: two to three weeks."]]}],"number":2,"isNew":false},"tracheostomy":{"kind":"background","title":"Tracheostomy","summary":"What the procedure is, what it does for a patient on a ventilator, and its risks.","sections":[{"heading":"What it is","paragraphs":["A tracheostomy is a small surgical opening in the front of the neck through which a breathing tube is placed."]},{"heading":"What it does","paragraphs":["For patients who need a ventilator for more than a week or two, it is usually more comfortable than a tube through the mouth, needs less sedation, makes it easier to wean from the ventilator, and allows some patients to speak and eat again.","It carries the risks of any surgery (bleeding, infection) and some of its own."]},{"heading":"Over time","paragraphs":["Most tracheostomies placed for a stay in intensive care can later be removed once the patient breathes well on his own, and the opening usually closes. Practices differ on timing; many ICUs consider it after about 10 to 14 days on the ventilator."]}],"limits":["How Mr. Reese in particular would do, or what kind of recovery he might make."],"number":3,"isNew":false},"policy":{"kind":"policy","title":"Hospital policy: decisions for patients with no surrogate","bandLabel":"Hospital policy (invented for this case)","summary":"What the team may do while a guardian is being sought.","sections":[{"items":["In an emergency, the team may give treatment needed to prevent death or serious harm without consent.","For treatment that isn't an emergency, while a guardian is being sought, the team may go ahead with a procedure that is standard care for the patient's condition and in his best interests if the attending and a second physician not on the team agree in writing and the ethics committee reviews the decision.","Decisions to withhold or withdraw life-sustaining treatment for an unrepresented patient wait for the guardian, except where the treatment can no longer help.","Decisions are made by the best interests standard unless there is evidence of what the patient himself would want."]}],"limits":["This policy is invented for this case. Real hospitals and states handle patients with no one to speak for them in different ways."],"number":4,"isNew":false},"rehab":{"kind":"record","look":"chart","title":"Rehabilitation medicine consult","bandLabel":"Consult note","summary":"New imaging, and what it means for his weakness and his recovery.","revealAfter":"lean-before","sections":[{"paragraphs":["New imaging shows severe, long-standing narrowing of the spinal canal in his neck. Together with his injuries and the weeks in intensive care, this explains the weakness in his arms and legs.","Some or much of the function he has lost may come back with time, if he gets continued physical therapy and daily range-of-motion exercises."]}],"number":5,"isNew":false}},"itemOrder":["request","social-work","tracheostomy","policy","rehab"],"prompts":{"decision":{"type":"textarea","label":"The decision and who decides: state the decision fairly, in words that don't hide a verdict. Who decides now, under the hospital's policy, and who will decide later?","shortLabel":"The decision and who decides","required":true,"rows":3,"id":"decision"},"options":{"type":"textarea","label":"The options: name at least three real options.","shortLabel":"The options","help":"“Wait for the guardian” is one.","required":true,"rows":3,"id":"options"},"two-arguments":{"type":"textarea","label":"The two arguments: lay out the case for going ahead and the case for holding off, each as claim, grounds, and warrant, in one line apiece.","shortLabel":"The two arguments","required":true,"rows":4,"id":"two-arguments"},"case-c":{"type":"textarea","label":"Case C. An unidentified man arrives unconscious and can't breathe; the team puts in a breathing tube without consent.","shortLabel":"Case C","required":true,"rows":2,"id":"case-c"},"case-d":{"type":"textarea","label":"Case D. An unrepresented patient on day 12 whose brain injury leaves no realistic chance of waking.","shortLabel":"Case D","required":true,"rows":2,"id":"case-d"},"case-reese":{"type":"textarea","label":"Mr. Reese.","shortLabel":"Mr. Reese on the line","required":true,"rows":2,"id":"case-reese"},"three-step":{"type":"textarea","label":"Pick the clear case Mr. Reese is closest to. (1) Name it and its answer. (2) Say what feature made it clear. (3) Say whether that feature is present in Mr. Reese's case, absent, or replaced by something else that does the same work.","shortLabel":"The three-step check","required":true,"rows":5,"id":"three-step"},"consistency":{"type":"textarea","label":"For each fact above, say whether it bears on (a) what Mr. Reese would want, (b) whether a tracheostomy would help him, or (c) neither. Then ask: would the team hesitate if this fact were missing and everything else stayed the same?","shortLabel":"Consistency test","required":true,"rows":9,"id":"consistency"},"redescribe":{"type":"textarea","label":"One way to describe the case is “doing elective surgery on a man who can't consent.” Write a second, equally accurate description that calls up different clear cases. Which description fits the facts better, and what does yours bring out that the first leaves out?","shortLabel":"Two descriptions","required":true,"rows":4,"id":"redescribe"},"lean-before":{"type":"textarea","label":"Nobody can find out tonight whether Mr. Reese lay down in the road on purpose, or what he would want now. If that question stays open, which way should the team lean, and who carries the burden of proof? Answer in two sentences: what would be lost by leaning the wrong way in each direction, and what the evidence you have suggests.","shortLabel":"Lean before the new fact","required":true,"rows":4,"id":"lean-before"},"lean-after":{"type":"textarea","label":"Does item 5 change your lean or your burden of proof? Why or why not?","shortLabel":"Lean after the new fact","help":"Item 5 appears in the case file, and just above, once you've answered Part 1.","required":true,"rows":3,"id":"lean-after"},"recommendation":{"type":"textarea","label":"Recommendation (about 150 words).","shortLabel":"Recommendation","required":true,"rows":9,"id":"recommendation"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{},"perspectives":{},"lists":{},"report":{"title":"Scaffolding case report","heading":"Scaffolding case report: Mr. Reese and the Tracheostomy","filename":"reese-scaffold-report.html","sections":[{"title":"Recommendation","ids":["recommendation"]},{"title":"Step 1. Setting it up","ids":["decision","options","two-arguments"]},{"title":"Step 2. The line of cases","ids":["case-c","case-d","case-reese","three-step"]},{"title":"Step 3. Consistency and redescription","ids":["consistency","redescribe"]},{"title":"Step 4. The lean, before and after the new fact","ids":["lean-before","lean-after"]}]}}</script>
+<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"reese-tracheostomy","version":"0.1-draft","title":"Mr. Reese and the Tracheostomy","versionNote":"Draft 0.1. The tracheostomy background needs a clinician's check, and the hospital policy is invented for this case.","start":{"heading":"Mr. Reese and the Tracheostomy","lead":"A man struck by a car twelve days ago is still on a ventilator in intensive care. For a patient on a ventilator this long, the usual next step is a tracheostomy, a breathing tube placed through the neck, which is safer and more comfortable over weeks than a tube through the mouth. He can't consent, and no one has been found who can consent for him. The team is hesitant, and some of the reasons being given have more to do with who he is than with what the procedure would do for him. The team has asked the ethics committee whether it should go ahead."},"caseFile":{"heading":"Case file"},"labels":{"worksheet":"Steps","section":"Step"},"part":null,"outline":[{"id":"step1","number":1,"title":"Set it up","partLabel":null,"partOrder":-1},{"id":"step2","number":2,"title":"Line up the clear cases","partLabel":null,"partOrder":-1},{"id":"step3","number":3,"title":"Change one fact, and redescribe","partLabel":null,"partOrder":-1},{"id":"step4","number":4,"title":"Lean, learn, and recommend","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"step1","title":"Set it up","introduction":["You've done these moves before, so there is no model. Keep each answer short."],"blocks":[{"type":"prompts","ids":["decision","options","two-arguments"]}]},{"id":"step2","title":"Line up the clear cases","introduction":["The main way to test whether a rule fits is to compare the hard case with clear ones. Line them up, from clear cases toward the hard one, and see which circumstance changes the answer."],"blocks":[{"type":"callout","label":"Worked example: the two ends of the line","paragraphs":["Case A (clearly do it). A man in the same condition, on day 12, whose wife is his surrogate and agrees to a tracheostomy after the team explains it. Nearly everyone would go ahead. What makes it clear: standard care that is likely to help, with consent from someone entitled to give it.","Case B (clearly don't). A man in the same condition who told his doctors before he was put on the ventilator, clearly and while able to decide, that he never wanted a tracheostomy. Nearly everyone would hold off. What makes it clear: the patient's own refusal of this very procedure."]},{"type":"prompts","heading":"Place two more cases and Mr. Reese","intro":"For each, say where it sits on the line between A and B, and what makes it sit there.","ids":["case-c","case-d","case-reese"]},{"type":"prompts","heading":"The three-step check","ids":["three-step"]},{"type":"callout","label":"Check","paragraphs":["You're done when you can name the one feature that separates Mr. Reese from Case A."]}]},{"id":"step3","title":"Change one fact, and redescribe","introduction":["If removing a fact wouldn't change your judgment, that fact isn't doing much work. Here, the danger runs the other way: facts that shouldn't be doing any work may be doing a lot."],"blocks":[{"type":"list","heading":"Consistency test","intro":"The facts:","ordered":true,"items":["He has no health insurance.","He has had no fixed address for several years.","His urine test showed cocaine and marijuana.","He has schizophrenia.","He made a suicide attempt years ago.","A bystander saw him lying in the road before he was hit.","No family has been found.","He isn't moving his limbs as expected and is slow to wean."]},{"type":"prompts","ids":["consistency"]},{"type":"prompts","heading":"Two descriptions","ids":["redescribe"]},{"type":"callout","label":"Check","paragraphs":["You're done when you have named which facts the team's unease actually rests on, and which of those bear on his wishes or his benefit."]}]},{"id":"step4","title":"Lean, learn, and recommend","introduction":["Answer Part 1 before you go on. A new item joins the case file when you do."],"blocks":[{"type":"prompts","heading":"Part 1, before the new fact","ids":["lean-before"]},{"type":"reveal","after":"lean-before","heading":"New in the case file","locked":"Item 5 joins the case file once you answer Part 1.","blocks":[{"type":"items","ids":["rehab"]}]},{"type":"prompts","heading":"Part 2, after the new fact","ids":["lean-after"]},{"type":"callout","label":"A complete recommendation","paragraphs":["Says what should be done, by whom, and when; gives your strongest reasons, tied to facts; names which of the seven moves you make against the strongest argument on the other side; says what the decision still owes that side; and says what would change your mind."]},{"type":"prompts","ids":["recommendation"]}]}],"items":{"request":{"kind":"record","look":"letter","title":"Request for ethics consultation","bandLabel":"Consultation request","summary":"Dr. Kowalski's account of Mr. Reese's injuries, his history, and the team's unease.","source":"Dr. Anita Kowalski, ICU attending","sections":[{"heading":"Details","rows":[["Patient","Mr. Calvin Reese, about 50"],["Hospital day","12"]]},{"heading":"Reason for request","paragraphs":["Mr. Reese came in as an unidentified pedestrian hit by a car. A bystander said he was lying in the road behind a speed bump when the car went over him. He was talking but confused when he arrived, and his urine test was positive for cocaine and marijuana. Ethics helped us go ahead with emergency surgery and stabilization without consent.","Police identified him by fingerprints on day 8. His records show schizophrenia and one suicide attempt, years ago. Some of the staff now wonder whether he lay down in the road on purpose; nobody knows.","He has no head injury on imaging. He wakes and drifts, gets agitated, and has needed sedation and soft restraints to keep his breathing tube in. He isn't moving his arms and legs as much as we'd expect, and he is slow to come off the ventilator.","By our usual practice he'd have a tracheostomy around now. Several of us are uneasy about doing an elective procedure on a man who can't agree to it, with his history and no idea what kind of life he'd go back to."]},{"heading":"Question for the committee","paragraphs":["Should we go ahead?"]}],"number":1,"isNew":false},"social-work":{"kind":"record","look":"chart","title":"Social work note: the search for a decision-maker","bandLabel":"Social work note","summary":"Who has been looked for, what is known about his life, and when a guardian might be named.","sections":[{"rows":[["Identification","None on arrival. Name confirmed day 8 through police."],["Family","Records suggest two adult children and possibly a sister. No working phone numbers or addresses. Shelter and clinic contacts tried; none knows the family."],["History","No fixed address for several years. No health insurance. Seen at a county mental health clinic in the past."],["Wishes","No advance directive, no health care agent, and nothing in his records about what treatment he would or wouldn't want."],["Guardian","Legal has filed for an emergency guardian. Expected hearing: two to three weeks."]]}],"number":2,"isNew":false},"tracheostomy":{"kind":"background","title":"Tracheostomy","summary":"What the procedure is, what it does for a patient on a ventilator, and its risks.","sections":[{"heading":"What it is","paragraphs":["A tracheostomy is a small surgical opening in the front of the neck through which a breathing tube is placed."]},{"heading":"What it does","paragraphs":["For patients who need a ventilator for more than a week or two, it is usually more comfortable than a tube through the mouth, needs less sedation, makes it easier to wean from the ventilator, and allows some patients to speak and eat again.","It carries the risks of any surgery (bleeding, infection) and some of its own."]},{"heading":"Over time","paragraphs":["Most tracheostomies placed for a stay in intensive care can later be removed once the patient breathes well on his own, and the opening usually closes. Practices differ on timing; many ICUs consider it after about 10 to 14 days on the ventilator."]}],"number":3,"isNew":false},"policy":{"kind":"policy","title":"Hospital policy: decisions for patients with no surrogate","bandLabel":"Hospital policy (invented for this case)","summary":"What the team may do while a guardian is being sought.","sections":[{"items":["In an emergency, the team may give treatment needed to prevent death or serious harm without consent.","For treatment that isn't an emergency, while a guardian is being sought, the team may go ahead with a procedure that is standard care for the patient's condition and in his best interests if the attending and a second physician not on the team agree in writing and the ethics committee reviews the decision.","Decisions to withhold or withdraw life-sustaining treatment for an unrepresented patient wait for the guardian, except where the treatment can no longer help.","Decisions are made by the best interests standard unless there is evidence of what the patient himself would want."]}],"number":4,"isNew":false},"rehab":{"kind":"record","look":"chart","title":"Rehabilitation medicine consult","bandLabel":"Consult note","summary":"New imaging, and what it means for his weakness and his recovery.","revealAfter":"lean-before","sections":[{"paragraphs":["New imaging shows severe, long-standing narrowing of the spinal canal in his neck. Together with his injuries and the weeks in intensive care, this explains the weakness in his arms and legs.","Some or much of the function he has lost may come back with time, if he gets continued physical therapy and daily range-of-motion exercises."]}],"number":5,"isNew":false}},"itemOrder":["request","social-work","tracheostomy","policy","rehab"],"prompts":{"decision":{"type":"textarea","label":"The decision and who decides: state the decision fairly, in words that don't hide a verdict. Who decides now, under the hospital's policy, and who will decide later?","shortLabel":"The decision and who decides","required":true,"rows":3,"id":"decision"},"options":{"type":"textarea","label":"The options: name at least three real options.","shortLabel":"The options","help":"“Wait for the guardian” is one.","required":true,"rows":3,"id":"options"},"two-arguments":{"type":"textarea","label":"The two arguments: lay out the case for going ahead and the case for holding off, each as claim, grounds, and warrant, in one line apiece.","shortLabel":"The two arguments","required":true,"rows":4,"id":"two-arguments"},"case-c":{"type":"textarea","label":"Case C. An unidentified man arrives unconscious and can't breathe; the team puts in a breathing tube without consent.","shortLabel":"Case C","required":true,"rows":2,"id":"case-c"},"case-d":{"type":"textarea","label":"Case D. An unrepresented patient on day 12 whose brain injury leaves no realistic chance of waking.","shortLabel":"Case D","required":true,"rows":2,"id":"case-d"},"case-reese":{"type":"textarea","label":"Mr. Reese.","shortLabel":"Mr. Reese on the line","required":true,"rows":2,"id":"case-reese"},"three-step":{"type":"textarea","label":"Pick the clear case Mr. Reese is closest to. (1) Name it and its answer. (2) Say what feature made it clear. (3) Say whether that feature is present in Mr. Reese's case, absent, or replaced by something else that does the same work.","shortLabel":"The three-step check","required":true,"rows":5,"id":"three-step"},"consistency":{"type":"textarea","label":"For each fact above, say whether it bears on (a) what Mr. Reese would want, (b) whether a tracheostomy would help him, or (c) neither. Then ask: would the team hesitate if this fact were missing and everything else stayed the same?","shortLabel":"Consistency test","required":true,"rows":9,"id":"consistency"},"redescribe":{"type":"textarea","label":"One way to describe the case is “doing elective surgery on a man who can't consent.” Write a second, equally accurate description that calls up different clear cases. Which description fits the facts better, and what does yours bring out that the first leaves out?","shortLabel":"Two descriptions","required":true,"rows":4,"id":"redescribe"},"lean-before":{"type":"textarea","label":"Nobody can find out tonight whether Mr. Reese lay down in the road on purpose, or what he would want now. If that question stays open, which way should the team lean, and who carries the burden of proof? Answer in two sentences: what would be lost by leaning the wrong way in each direction, and what the evidence you have suggests.","shortLabel":"Lean before the new fact","required":true,"rows":4,"id":"lean-before"},"lean-after":{"type":"textarea","label":"Does item 5 change your lean or your burden of proof? Why or why not?","shortLabel":"Lean after the new fact","help":"Item 5 appears in the case file, and just above, once you've answered Part 1.","required":true,"rows":3,"id":"lean-after"},"recommendation":{"type":"textarea","label":"Recommendation.","shortLabel":"Recommendation","required":true,"rows":9,"id":"recommendation"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{},"lists":{},"report":{"title":"Scaffolding case report","heading":"Scaffolding case report: Mr. Reese and the Tracheostomy","filename":"reese-scaffold-report.html","sections":[{"title":"Recommendation","ids":["recommendation"]},{"title":"Step 1. Setting it up","ids":["decision","options","two-arguments"]},{"title":"Step 2. The line of cases","ids":["case-c","case-d","case-reese","three-step"]},{"title":"Step 3. Consistency and redescription","ids":["consistency","redescribe"]},{"title":"Step 4. The lean, before and after the new fact","ids":["lean-before","lean-after"]}]}}</script>
 <script>
 /*
  * ETHOS Word export. Builds a .docx file in the browser from a report model, with
@@ -2277,7 +2263,7 @@ main .word-count {
     var cf = CASE.caseFile || {};
     main.appendChild(el("p", { className: "stage-label", text: FILE_STEP ? "Step " + FILE_STEP + " of " + STEP_COUNT : "Case file" }));
     main.appendChild(el("h2", { text: cf.heading || "Case file" }));
-    paragraphs(cf.intro || ["Open any item, in any order. Nothing here is required reading, but your recommendation should rest on what you find."], "lead").forEach(function (n) {
+    paragraphs(cf.intro || [], "lead").forEach(function (n) {
       main.appendChild(n);
     });
     var shown = shownItems();
@@ -2376,9 +2362,6 @@ main .word-count {
       el("div", null, [el("h2", { text: it.title }), it.role ? el("p", { className: "role", text: it.role }) : null, it.source ? el("p", { className: "source", text: it.source }) : null]),
     ]);
     head.appendChild(titleRow);
-    if (it.kind === "background") {
-      head.appendChild(el("p", { className: "sheet-note", text: "Plain-language background to help you follow the case. It is simplified, and it is not medical advice." }));
-    }
 
     var body = el("div", { className: "sheet-body" });
     paragraphs(it.introduction, "lead").forEach(function (n) {
@@ -2402,9 +2385,6 @@ main .word-count {
           })
         )
       );
-    }
-    if (it.limits) {
-      body.appendChild(el("div", { className: "callout attention" }, [el("p", { className: "callout-label", text: "What this can’t tell you" })].concat(paragraphs(it.limits))));
     }
     main.appendChild(el("article", { className: "sheet sheet-" + look }, [head, body]));
     if (PROMPTS["notes." + id]) main.appendChild(el("div", { className: "notepad" }, [renderPrompt("notes." + id)]));
@@ -2489,8 +2469,6 @@ main .word-count {
         return renderCarryForward(block);
       case "trajectory":
         return renderTrajectory(block);
-      case "perspectives":
-        return trackPerspectives(block);
       case "reveal":
         return trackReveal(block);
       case "options":
@@ -2560,55 +2538,6 @@ main .word-count {
     return el("section", null, nodes);
   }
 
-  function renderPerspectives(block) {
-    var p = PROMPTS[block.prompt];
-    var chosen = value(block.prompt);
-    var opts = CASE.optionSets[p.options];
-    var nodes = [el("h3", { text: block.heading })];
-    var mine = optionById(p, chosen);
-    // Shown only after the student commits, so the comparison can't anchor the choice.
-    if (!mine) {
-      var where = sectionWithPrompt(block.prompt);
-      nodes.push(
-        el("div", { className: "callout" }, [
-          el("p", {
-            text:
-              "This comparison opens after you choose your recommendation" +
-              (where ? " in “" + where.title + "”." : "."),
-          }),
-        ])
-      );
-      return el("section", null, nodes);
-    }
-    nodes = nodes.concat(paragraphs(block.intro));
-    var body = perspectiveBody;
-    nodes.push(el("div", { className: "card" }, [el("h4", { text: "Your recommendation: " + mine.title })].concat(body(mine))));
-    nodes.push(el("h4", { text: "The other options" }));
-    opts.forEach(function (opt) {
-      if (opt.id === mine.id) return;
-      nodes.push(disclosure(opt.title, body(opt)));
-    });
-    return el("section", null, nodes);
-  }
-
-  // Comparisons on the page, so they can open as soon as the student chooses.
-  var shownPerspectives = [];
-
-  function trackPerspectives(block) {
-    var node = block.after ? renderOtherOptions(block) : renderPerspectives(block);
-    shownPerspectives.push({ block: block, node: node });
-    return node;
-  }
-
-  function refreshPerspectives(promptId) {
-    shownPerspectives.forEach(function (entry) {
-      if ((entry.block.after || entry.block.prompt) !== promptId) return;
-      var fresh = entry.block.after ? renderOtherOptions(entry.block) : renderPerspectives(entry.block);
-      entry.node.replaceWith(fresh);
-      entry.node = fresh;
-    });
-  }
-
   // A reveal block shows its content only once the prompt named by "after" has an answer,
   // for a staged reveal such as a new fact or what happened.
   var shownReveals = [];
@@ -2665,136 +2594,23 @@ main .word-count {
   }
   var revealAnnounced = {};
 
-  function perspectiveBody(opt) {
-    var v = CASE.perspectives[opt.id];
-    if (!v) return [el("p", { text: "No notes for this option." })];
-    return [el("h5", { text: "What it takes seriously" }), bullets(v.addresses), el("h5", { text: "What it leaves open or costs" }), bullets(v.leavesOpen)];
-  }
-
-  // The case's own options, shown only after students choose from their own list,
-  // so they can't anchor which options students identify.
-  function renderOtherOptions(block) {
-    var nodes = [el("h3", { text: block.heading })];
-    if (!value(block.after)) {
-      var where = sectionWithPrompt(block.after);
-      nodes.push(el("div", { className: "callout" }, [el("p", { text: "These open after you choose your course of action" + (where ? " in “" + where.title + "”." : ".") })]));
-      return el("section", null, nodes);
-    }
-    nodes = nodes.concat(paragraphs(block.intro));
-    (CASE.optionSets[block.options] || []).forEach(function (opt) {
-      nodes.push(disclosure(opt.title, (opt.description ? [el("p", { text: opt.description })] : []).concat(perspectiveBody(opt))));
-    });
-    return el("section", null, nodes);
-  }
-
-  function renderOptions(block) {
-    var ids = listIds(block.id);
-    var min = block.min || 2;
-    var max = block.max || 6;
-    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
-    ids.forEach(function (uid, n) {
-      var parts = [el("legend", { text: "Option " + (n + 1) }), renderPrompt(block.id + "." + uid + ".name")];
-      (block.fields || []).forEach(function (f) {
-        parts.push(renderPrompt(block.id + "." + uid + "." + f.key));
-      });
-      if (ids.length > min) {
-        parts.push(
-          el("button", {
-            type: "button",
-            className: "link-button remove-option",
-            text: "Remove option " + (n + 1),
-            onclick: function () {
-              removeOption(block, uid, n);
-            },
-          })
-        );
-      }
-      nodes.push(el("fieldset", { className: "option-card", id: "card-" + uid }, parts));
-    });
-    if (ids.length < max) {
-      nodes.push(
-        el("button", {
-          type: "button",
-          className: "btn secondary add-option",
-          text: block.addLabel || "Add another option",
-          onclick: function () {
-            addOption(block);
-          },
-        })
-      );
-    } else {
-      nodes.push(el("p", { className: "muted", text: "You can list up to " + max + " options." }));
-    }
-    return el("section", { className: "options-block" }, nodes);
-  }
-
-  // More fields for each option listed in an earlier section (for example, arguments
-  // for and against, in a later section).
-  function renderOptionFields(block) {
-    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
-    var named = namedOptions(block.list);
-    var home = OPTION_BLOCKS[block.list] && OPTION_BLOCKS[block.list].section;
-    if (!named.length) {
-      nodes.push(
-        el("div", { className: "callout attention" }, [
-          el("p", { text: "This " + (SECTION_NOUN || "section").toLowerCase() + " works from the options you list" + (home ? " in “" + home.title + "”" : "") + ". Name at least one option there first." }),
-          home
-            ? el("button", {
-                type: "button",
-                className: "link-button",
-                text: "Go to " + home.title,
-                onclick: function () {
-                  go("ws:" + home.id);
-                },
-              })
-            : null,
-        ])
-      );
-    }
-    named.forEach(function (uid) {
-      var parts = [el("legend", { text: optionName(block.list, uid) })];
-      block.fields.forEach(function (f) {
-        parts.push(renderPrompt(block.list + "." + uid + "." + f.key));
-      });
-      nodes.push(el("fieldset", { className: "option-card" }, parts));
-    });
-    return el("section", null, nodes);
-  }
-
-  // The note the committee leaves in the chart for the clinician who asked. A word
-  // count guides its length but never blocks the student.
+  // The note the committee leaves in the chart for the clinician who asked.
   function noteFrom(block) {
     var team = value("team.name").trim();
     return (block.from || "Clinical Ethics Committee") + (team ? " · " + team : "");
   }
 
   function renderConsultNote(block) {
-    var limit = block.wordLimit || 250;
     var nodes = [el("h3", { text: block.heading || "Write the consult note" })];
     paragraphs(
       block.intro || [
         "Write the note the committee would leave in the chart for " +
           (block.to || "the clinician who asked for this consultation") +
-          ". Keep it short and plain: they should be able to act on it in two minutes.",
+          ". Keep it short and plain, so they can act on it.",
       ]
     ).forEach(function (n) {
       nodes.push(n);
     });
-    var counter = el("p", { className: "word-count", id: "note-word-count" });
-    var wasOver = null;
-    function update() {
-      var n = block.ids.reduce(function (sum, id) {
-        var t = value(id).trim();
-        return sum + (t ? t.split(/\s+/).length : 0);
-      }, 0);
-      var over = n > limit;
-      counter.textContent = over
-        ? "Note length: " + n + " words. That is over the " + limit + "-word guide; a busy clinician may not read it all."
-        : "Note length: " + n + (n === 1 ? " word" : " words") + " (aim for " + limit + " or fewer).";
-      counter.className = "word-count" + (over ? " over" : "");
-      if (wasOver !== null && over !== wasOver) announce(over ? "The note is now over " + limit + " words." : "The note is back within " + limit + " words.");
-      wasOver = over;
-    }
     var head = el("dl", { className: "chart-fields note-head" }, [
       el("div", null, [el("dt", { text: "To" }), el("dd", { text: block.to || "Requesting clinician" })]),
       el("div", null, [el("dt", { text: "From" }), el("dd", { text: noteFrom(block) })]),
@@ -2805,13 +2621,10 @@ main .word-count {
     block.ids.forEach(function (id) {
       body.appendChild(renderPrompt(id));
     });
-    body.appendChild(counter);
     var note = el("section", { className: "consult-note", "aria-label": "Ethics consultation note" }, [
       el("p", { className: "sheet-band" }, [el("span", { text: "Ethics consultation note" }), el("span", { text: "For the chart" })]),
       body,
     ]);
-    note.addEventListener("input", update);
-    update();
     nodes.push(note);
     return el("section", null, nodes);
   }
@@ -2909,7 +2722,6 @@ main .word-count {
       if (field.classList.contains("invalid") && v.trim()) fieldError(field, null);
       if (p.type === "choice" || p.type === "listChoice") {
         refreshDependents(id);
-        refreshPerspectives(id);
       }
       refreshReveals(id);
       renderNav();
@@ -3357,7 +3169,6 @@ main .word-count {
     }
     main.textContent = "";
     main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
-    shownPerspectives = [];
     shownReveals = [];
     ITEM_ORDER.forEach(function (id) {
       if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);

@@ -22,29 +22,10 @@ export default {
     heading: "Martha Levy and Mr. Carson",
     lead:
       "A staff nurse in a small nursing home has been told to stop an 84-year-old resident's tube feedings this afternoon. His niece, who is his legal guardian, asked for it, and his physician agreed. The nurse believes stopping may hasten his death, and her religious commitments tell her not to take part. Her colleagues and, it seems, her profession's code of ethics say she should. She has asked the ethics committee for help before the physician arrives this evening.",
-    sections: [
-      {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of the nursing home's ethics committee. Martha Levy has asked for your advice. The decision about Mr. Carson's treatment belongs to his guardian and his physician, and the decision about what Mrs. Levy will do is finally hers. Your job is to clarify the question and recommend what should happen tonight, and what the home should do so that a nurse isn't put in this position again.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: [
-          "Work through the five questions in any order. Open the case file whenever a question sends you looking. At the end you will download a consultation report with your options, your recommendation, the committee's vote, and a short consult note for Mrs. Levy and the director of nursing.",
-        ],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Split the case file among the committee and report back in about 15 minutes. Leave at least 25 minutes for the five questions."],
-      },
-    ],
   },
 
   caseFile: {
     heading: "Case file",
-    intro: ["Split the items among the committee, read them, and report back. Come back here whenever a question sends you looking."],
   },
 
   items: {
@@ -103,7 +84,6 @@ export default {
           ],
         },
       ],
-      limits: ["How long he is likely to live, with or without the tube.", "Whether he ever said what he would want about feeding tubes."],
     },
 
     "nursing-notes": {
@@ -122,7 +102,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether the discomfort comes from the feedings, the tube, or something else.", "Whether a change in the feedings would ease it."],
     },
 
     order: {
@@ -300,7 +279,6 @@ export default {
           ],
         },
       ],
-      limits: ["These are paraphrases, not the Code's own words.", "The Code is a professional guide, not law."],
       notes: "First section restates the source. The 2025 sections were paraphrased by Claude from the ANA's online Code, 2026-12-04. Check the wording if you want a quotation.",
     },
 
@@ -324,7 +302,6 @@ export default {
           ],
         },
       ],
-      limits: ["The state law and the home's policy are invented for this case. Your own state's law may differ."],
       notes: "Both invented and labeled as invented; approved by the instructor 2026-12-05. The policy is modeled on section 5.2 of the 2025 ANA Code.",
     },
   },
@@ -386,7 +363,6 @@ export default {
         { type: "prompts", ids: ["choice"] },
         { type: "dissent" },
         { type: "consultNote", to: "Martha Levy, staff nurse, and the director of nursing" },
-        { type: "perspectives", heading: "Options others have considered", intro: ["Compare your list with these. None of them is the answer."], after: "choice", options: "case-options" },
       ],
     },
   ],
@@ -452,42 +428,7 @@ export default {
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Recommendation", required: true },
   },
 
-  optionSets: {
-    "case-options": [
-      {
-        id: "excuse",
-        title: "Excuse her; another nurse stops the feedings",
-        description: "Mrs. Levy keeps caring for Mr. Carson in every other way.",
-      },
-      { id: "follow", title: "She follows the order", description: "The Code and her colleagues back the decision." },
-      {
-        id: "pause",
-        title: "Pause for a care conference first",
-        description: "Before the tube comes out, ask what is causing his discomfort, whether changing the feedings would help, and what he would have wanted.",
-      },
-      { id: "reassign", title: "Reassign her off his care", description: "Another nurse takes over Mr. Carson's care entirely." },
-    ],
-  },
 
-  perspectives: {
-    excuse: {
-      addresses: ["Her integrity.", "The guardian's decision."],
-      leavesOpen: ["Whether staying on his care makes her complicit in her own eyes.", "Who covers on a thin shift."],
-    },
-    follow: {
-      addresses: ["The guardian's authority.", "The team's plan."],
-      leavesOpen: ["What it costs her.", "Whether a code can override a nurse's religion."],
-    },
-    pause: {
-      addresses: ["The factual questions."],
-      leavesOpen: ["Whether delay overrides a guardian's lawful refusal."],
-    },
-    reassign: {
-      addresses: ["Her conscience, fully."],
-      leavesOpen: ["Continuity of care for Mr. Carson.", "The burden on colleagues."],
-    },
-    notes: "Option set and perspectives drafted by Claude; approved by the instructor 2026-12-05.",
-  },
 
   report: {
     title: "Consultation report",

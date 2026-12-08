@@ -592,7 +592,7 @@
     var cf = CASE.caseFile || {};
     main.appendChild(el("p", { className: "stage-label", text: FILE_STEP ? "Step " + FILE_STEP + " of " + STEP_COUNT : "Case file" }));
     main.appendChild(el("h2", { text: cf.heading || "Case file" }));
-    paragraphs(cf.intro || ["Open any item, in any order. Nothing here is required reading, but your recommendation should rest on what you find."], "lead").forEach(function (n) {
+    paragraphs(cf.intro || [], "lead").forEach(function (n) {
       main.appendChild(n);
     });
     var shown = shownItems();
@@ -691,9 +691,6 @@
       el("div", null, [el("h2", { text: it.title }), it.role ? el("p", { className: "role", text: it.role }) : null, it.source ? el("p", { className: "source", text: it.source }) : null]),
     ]);
     head.appendChild(titleRow);
-    if (it.kind === "background") {
-      head.appendChild(el("p", { className: "sheet-note", text: "Plain-language background to help you follow the case. It is simplified, and it is not medical advice." }));
-    }
 
     var body = el("div", { className: "sheet-body" });
     paragraphs(it.introduction, "lead").forEach(function (n) {
@@ -717,9 +714,6 @@
           })
         )
       );
-    }
-    if (it.limits) {
-      body.appendChild(el("div", { className: "callout attention" }, [el("p", { className: "callout-label", text: "What this can’t tell you" })].concat(paragraphs(it.limits))));
     }
     main.appendChild(el("article", { className: "sheet sheet-" + look }, [head, body]));
     if (PROMPTS["notes." + id]) main.appendChild(el("div", { className: "notepad" }, [renderPrompt("notes." + id)]));
@@ -804,8 +798,6 @@
         return renderCarryForward(block);
       case "trajectory":
         return renderTrajectory(block);
-      case "perspectives":
-        return trackPerspectives(block);
       case "reveal":
         return trackReveal(block);
       case "options":
@@ -875,55 +867,6 @@
     return el("section", null, nodes);
   }
 
-  function renderPerspectives(block) {
-    var p = PROMPTS[block.prompt];
-    var chosen = value(block.prompt);
-    var opts = CASE.optionSets[p.options];
-    var nodes = [el("h3", { text: block.heading })];
-    var mine = optionById(p, chosen);
-    // Shown only after the student commits, so the comparison can't anchor the choice.
-    if (!mine) {
-      var where = sectionWithPrompt(block.prompt);
-      nodes.push(
-        el("div", { className: "callout" }, [
-          el("p", {
-            text:
-              "This comparison opens after you choose your recommendation" +
-              (where ? " in “" + where.title + "”." : "."),
-          }),
-        ])
-      );
-      return el("section", null, nodes);
-    }
-    nodes = nodes.concat(paragraphs(block.intro));
-    var body = perspectiveBody;
-    nodes.push(el("div", { className: "card" }, [el("h4", { text: "Your recommendation: " + mine.title })].concat(body(mine))));
-    nodes.push(el("h4", { text: "The other options" }));
-    opts.forEach(function (opt) {
-      if (opt.id === mine.id) return;
-      nodes.push(disclosure(opt.title, body(opt)));
-    });
-    return el("section", null, nodes);
-  }
-
-  // Comparisons on the page, so they can open as soon as the student chooses.
-  var shownPerspectives = [];
-
-  function trackPerspectives(block) {
-    var node = block.after ? renderOtherOptions(block) : renderPerspectives(block);
-    shownPerspectives.push({ block: block, node: node });
-    return node;
-  }
-
-  function refreshPerspectives(promptId) {
-    shownPerspectives.forEach(function (entry) {
-      if ((entry.block.after || entry.block.prompt) !== promptId) return;
-      var fresh = entry.block.after ? renderOtherOptions(entry.block) : renderPerspectives(entry.block);
-      entry.node.replaceWith(fresh);
-      entry.node = fresh;
-    });
-  }
-
   // A reveal block shows its content only once the prompt named by "after" has an answer,
   // for a staged reveal such as a new fact or what happened.
   var shownReveals = [];
@@ -980,136 +923,23 @@
   }
   var revealAnnounced = {};
 
-  function perspectiveBody(opt) {
-    var v = CASE.perspectives[opt.id];
-    if (!v) return [el("p", { text: "No notes for this option." })];
-    return [el("h5", { text: "What it takes seriously" }), bullets(v.addresses), el("h5", { text: "What it leaves open or costs" }), bullets(v.leavesOpen)];
-  }
-
-  // The case's own options, shown only after students choose from their own list,
-  // so they can't anchor which options students identify.
-  function renderOtherOptions(block) {
-    var nodes = [el("h3", { text: block.heading })];
-    if (!value(block.after)) {
-      var where = sectionWithPrompt(block.after);
-      nodes.push(el("div", { className: "callout" }, [el("p", { text: "These open after you choose your course of action" + (where ? " in “" + where.title + "”." : ".") })]));
-      return el("section", null, nodes);
-    }
-    nodes = nodes.concat(paragraphs(block.intro));
-    (CASE.optionSets[block.options] || []).forEach(function (opt) {
-      nodes.push(disclosure(opt.title, (opt.description ? [el("p", { text: opt.description })] : []).concat(perspectiveBody(opt))));
-    });
-    return el("section", null, nodes);
-  }
-
-  function renderOptions(block) {
-    var ids = listIds(block.id);
-    var min = block.min || 2;
-    var max = block.max || 6;
-    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
-    ids.forEach(function (uid, n) {
-      var parts = [el("legend", { text: "Option " + (n + 1) }), renderPrompt(block.id + "." + uid + ".name")];
-      (block.fields || []).forEach(function (f) {
-        parts.push(renderPrompt(block.id + "." + uid + "." + f.key));
-      });
-      if (ids.length > min) {
-        parts.push(
-          el("button", {
-            type: "button",
-            className: "link-button remove-option",
-            text: "Remove option " + (n + 1),
-            onclick: function () {
-              removeOption(block, uid, n);
-            },
-          })
-        );
-      }
-      nodes.push(el("fieldset", { className: "option-card", id: "card-" + uid }, parts));
-    });
-    if (ids.length < max) {
-      nodes.push(
-        el("button", {
-          type: "button",
-          className: "btn secondary add-option",
-          text: block.addLabel || "Add another option",
-          onclick: function () {
-            addOption(block);
-          },
-        })
-      );
-    } else {
-      nodes.push(el("p", { className: "muted", text: "You can list up to " + max + " options." }));
-    }
-    return el("section", { className: "options-block" }, nodes);
-  }
-
-  // More fields for each option listed in an earlier section (for example, arguments
-  // for and against, in a later section).
-  function renderOptionFields(block) {
-    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
-    var named = namedOptions(block.list);
-    var home = OPTION_BLOCKS[block.list] && OPTION_BLOCKS[block.list].section;
-    if (!named.length) {
-      nodes.push(
-        el("div", { className: "callout attention" }, [
-          el("p", { text: "This " + (SECTION_NOUN || "section").toLowerCase() + " works from the options you list" + (home ? " in “" + home.title + "”" : "") + ". Name at least one option there first." }),
-          home
-            ? el("button", {
-                type: "button",
-                className: "link-button",
-                text: "Go to " + home.title,
-                onclick: function () {
-                  go("ws:" + home.id);
-                },
-              })
-            : null,
-        ])
-      );
-    }
-    named.forEach(function (uid) {
-      var parts = [el("legend", { text: optionName(block.list, uid) })];
-      block.fields.forEach(function (f) {
-        parts.push(renderPrompt(block.list + "." + uid + "." + f.key));
-      });
-      nodes.push(el("fieldset", { className: "option-card" }, parts));
-    });
-    return el("section", null, nodes);
-  }
-
-  // The note the committee leaves in the chart for the clinician who asked. A word
-  // count guides its length but never blocks the student.
+  // The note the committee leaves in the chart for the clinician who asked.
   function noteFrom(block) {
     var team = value("team.name").trim();
     return (block.from || "Clinical Ethics Committee") + (team ? " · " + team : "");
   }
 
   function renderConsultNote(block) {
-    var limit = block.wordLimit || 250;
     var nodes = [el("h3", { text: block.heading || "Write the consult note" })];
     paragraphs(
       block.intro || [
         "Write the note the committee would leave in the chart for " +
           (block.to || "the clinician who asked for this consultation") +
-          ". Keep it short and plain: they should be able to act on it in two minutes.",
+          ". Keep it short and plain, so they can act on it.",
       ]
     ).forEach(function (n) {
       nodes.push(n);
     });
-    var counter = el("p", { className: "word-count", id: "note-word-count" });
-    var wasOver = null;
-    function update() {
-      var n = block.ids.reduce(function (sum, id) {
-        var t = value(id).trim();
-        return sum + (t ? t.split(/\s+/).length : 0);
-      }, 0);
-      var over = n > limit;
-      counter.textContent = over
-        ? "Note length: " + n + " words. That is over the " + limit + "-word guide; a busy clinician may not read it all."
-        : "Note length: " + n + (n === 1 ? " word" : " words") + " (aim for " + limit + " or fewer).";
-      counter.className = "word-count" + (over ? " over" : "");
-      if (wasOver !== null && over !== wasOver) announce(over ? "The note is now over " + limit + " words." : "The note is back within " + limit + " words.");
-      wasOver = over;
-    }
     var head = el("dl", { className: "chart-fields note-head" }, [
       el("div", null, [el("dt", { text: "To" }), el("dd", { text: block.to || "Requesting clinician" })]),
       el("div", null, [el("dt", { text: "From" }), el("dd", { text: noteFrom(block) })]),
@@ -1120,13 +950,10 @@
     block.ids.forEach(function (id) {
       body.appendChild(renderPrompt(id));
     });
-    body.appendChild(counter);
     var note = el("section", { className: "consult-note", "aria-label": "Ethics consultation note" }, [
       el("p", { className: "sheet-band" }, [el("span", { text: "Ethics consultation note" }), el("span", { text: "For the chart" })]),
       body,
     ]);
-    note.addEventListener("input", update);
-    update();
     nodes.push(note);
     return el("section", null, nodes);
   }
@@ -1224,7 +1051,6 @@
       if (field.classList.contains("invalid") && v.trim()) fieldError(field, null);
       if (p.type === "choice" || p.type === "listChoice") {
         refreshDependents(id);
-        refreshPerspectives(id);
       }
       refreshReveals(id);
       renderNav();
@@ -1672,7 +1498,6 @@
     }
     main.textContent = "";
     main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
-    shownPerspectives = [];
     shownReveals = [];
     ITEM_ORDER.forEach(function (id) {
       if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);

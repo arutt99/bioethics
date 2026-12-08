@@ -23,29 +23,10 @@ export default {
     heading: "Mr. Evans and Dr. Collins",
     lead:
       "A first-year resident asks the ethics committee a quick question before she goes in to get a patient's consent. She is about to perform a procedure she has watched several times but never done herself. Does she have to tell him?",
-    sections: [
-      {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of a clinical ethics committee. Dr. Collins has asked for your advice. The decision about what to say is hers and her team's, and the decision about the procedure is Mr. Evans's. Your job is to clarify the question and recommend what she should do.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: [
-          "Work through the five questions in any order. Open the case file whenever a question sends you looking. At the end you will download a consultation report with your options, your recommendation, the committee's vote, and a short consult note for Dr. Collins.",
-        ],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Split the case file among the committee and report back in about 15 minutes. Leave at least 25 minutes for the five questions."],
-      },
-    ],
   },
 
   caseFile: {
     heading: "Case file",
-    intro: ["Split the items among the committee, read them, and report back. Come back here whenever a question sends you looking."],
   },
 
   items: {
@@ -93,7 +74,6 @@ export default {
           ],
         },
       ],
-      limits: ["What is causing the fluid.", "How urgent the procedure is."],
       notes: "Restates the source.",
     },
 
@@ -204,7 +184,6 @@ export default {
           items: ["That the procedure is surgery. It isn't.", "That it cures the underlying problem. It doesn't."],
         },
       ],
-      limits: ["How much a first-timer's risk differs from an experienced operator's when someone supervises."],
       notes: "Definitions restate the source; the rest was drafted by Claude. Not yet checked by a clinician; each claim needs a citation, and numbers only from a source.",
     },
 
@@ -244,7 +223,6 @@ export default {
         },
         { paragraphs: ["States differ on which standard applies."] },
       ],
-      limits: ["Which standard applies in the state where this hospital is."],
       notes: "The first two standards restate the source (Part II); the subjective standard comes from Chapter 6. Check the standard in the state where you teach.",
     },
 
@@ -261,7 +239,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether a resident must volunteer that it's her first. The policy doesn't say."],
       notes:
         "Invented and labeled as invented; decided by Claude 2026-12-07. It deliberately leaves the first-time question open. To use a real policy, check your institution's, the AMA opinions on informed consent, and the ACGME supervision rules first.",
     },
@@ -344,7 +321,6 @@ export default {
             { key: "followup", label: "Next steps and follow-up", help: "Who does what next, and what would change the recommendation." },
           ],
         },
-        { type: "perspectives", heading: "Options others have considered", intro: ["Compare your list with these. None of them is the answer."], after: "choice", options: "case-options" },
       ],
     },
   ],
@@ -416,34 +392,7 @@ export default {
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Recommendation", required: true },
   },
 
-  optionSets: {
-    "case-options": [
-      { id: "tell", title: "Tell him plainly", description: "Say it's her first, who will supervise, and that he can ask for someone more experienced." },
-      { id: "role", title: "Name her role without the count", description: "Say a resident in training will do it under supervision, and answer truthfully if asked." },
-      { id: "if-asked", title: "Answer only if asked", description: "Say she'll do the procedure, and give the count only if he asks." },
-      { id: "senior", title: "Have the senior resident do this one", description: "The senior resident performs the procedure today, and Dr. Collins does a later one." },
-    ],
-  },
 
-  perspectives: {
-    tell: {
-      addresses: ["His right to decide who treats him."],
-      leavesOpen: ["What happens to training if many patients decline."],
-    },
-    role: {
-      addresses: ["Honesty about the arrangement."],
-      leavesOpen: ["Whether the count is something a reasonable patient would want to know."],
-    },
-    "if-asked": {
-      addresses: ["The residents' own rule."],
-      leavesOpen: ["The patient who doesn't ask."],
-    },
-    senior: {
-      addresses: ["The immediate risk."],
-      leavesOpen: ["How and with whom Dr. Collins will learn."],
-    },
-    notes: "Option set and perspectives drafted by Claude; review.",
-  },
 
   report: {
     title: "Consultation report",

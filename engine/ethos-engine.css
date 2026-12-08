@@ -1105,20 +1105,6 @@ input[type="text"]:focus {
   text-transform: uppercase;
   color: var(--chart-ink);
 }
-main .word-count {
-  max-width: none;
-}
-.word-count {
-  margin: 16px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  color: var(--ink-muted);
-}
-.word-count.over {
-  color: var(--attention);
-  font-weight: 600;
-}
 @media (max-width: 480px) {
   .consult-note-body {
     padding: 4px 12px 12px;

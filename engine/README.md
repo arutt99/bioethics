@@ -42,7 +42,20 @@ Earlier cases used a six-step method with the case file as step 2 (`caseFile.ste
 
 ### Fitting a case into 50 to 60 minutes
 
-A consult day gives a case 50 to 60 minutes of a 75-minute session. Keep the case file to about 8 to 10 items, so a committee of four or five can split them two each and report back in about 15 minutes. Mark as required only the answers the debrief depends on.
+A consult day gives a case 50 to 60 minutes of a 75-minute session. Keep the case file to about 8 to 10 items, so a committee of four or five can split them two each and report back in about 15 minutes. Mark as required only the answers the debrief depends on. These timings are for planning only: they never appear on a student page (see below).
+
+### Text that stays off student pages (decided 2026-12-08)
+
+The instructor cleaned up ETHOS on 2026-12-08. Every new or edited case follows these rules:
+
+- **No start-screen boilerplate.** The opening screen has the title and the `lead` paragraph, plus a content note under "Before you begin" where the case needs one. Don't add "Your role", "What you will produce", or "Timing" sections.
+- **No reading instructions in the case file.** No "Read all three items before you start. They are short." and no "Split the items among the committee, read them, and report back." Leave `caseFile.intro` out; the engine no longer shows a default line there.
+- **No timings and no lengths.** No "About 7 minutes" in a section introduction, no "(about 20 minutes)" anywhere, no "about 100 words" in a prompt label, and no `durationMinutes` on the homepage (leave it `null`). The consult note has no word count. If a section introduction held only a timing, use `introduction: []`.
+- **No "what opens when" lines in an introduction.** Not "Question 2 opens once you have written your first answer." (A `reveal` block's own locked note is fine.)
+- **No "Options others have considered."** The `perspectives` block, `perspectives` data, and the case's own `optionSets` for comparison are gone from the engine; the build rejects a `perspectives` block. Keep the case's options in the instructor notes for the debrief.
+- **No "What this can't tell you" boxes.** Removed from every case, and the engine no longer draws them; the build rejects an item with `limits`. If a law or policy is invented for the case, say so in the instructor notes.
+- Medical background items no longer carry the fixed "Plain-language background…" line; the engine dropped it.
+- The homepage has no tagline under the title.
 
 ## What students see
 
@@ -52,7 +65,7 @@ A page has two areas, and students move between them freely:
 
 - **Case file.** Numbered tiles grouped into *Records and documents*, *People involved*, *Medical background*, and *Policies, codes and law*. Students open any tile in any order; nothing is required. Each tile shows whether it has been opened. People have expandable interview questions. Every item has an optional notes box, and any notes appear at the end of the report.
 - **Worksheet.** The written sections. Students can answer them in any order. The navigation column shows each section as Not started, In progress, or Complete.
-- **Their own options.** In question 1, students list the real options (two to start, with Add and Remove) and write the likely consequences of each. Question 3 shows each named option again for the reasons for and against it. In question 5 they choose from their own list. The options you wrote for the case appear only after they choose, as "Options others have considered."
+- **Their own options.** In question 1, students list the real options (two to start, with Add and Remove) and write the likely consequences of each. Question 3 shows each named option again for the reasons for and against it. In question 5 they choose from their own list.
 
 The **Report** page lists any missing required answers (each one links to its field), then shows a preview with Download and Print or save as PDF. Students can download an incomplete report; it says how many answers were missing.
 
@@ -64,8 +77,6 @@ Other behavior:
 - Item numbers follow release order and never change between parts, so you can say "Ana takes items 1 to 3" at a roundtable.
 - In a later part, the case file keeps every earlier item and adds the new ones at the top under **New in Part 2**, with a New tag.
 - Answers autosave to `localStorage` on this device, under one key per case. Parts of the same case share that key, so Part 2 picks up Part 1 answers in the same browser. If they are missing, Part 2 asks students to restate them, and the report says the answers were restated.
-- Option comparisons (`perspectives`) stay hidden until the student chooses a recommendation.
-- Medical background items carry a fixed line: "Plain-language background to help you follow the case. It is simplified, and it is not medical advice."
 - **Clear my saved answers** in the footer, with a confirmation that explains what is cleared.
 
 Not included: accounts, submission, analytics, scoring, paste blocking.
@@ -81,18 +92,17 @@ A case file is an ES module (`export default { ... }`) or JSON.
 | `versionNote` | Optional banner on the opening screen (for drafts) |
 | `start` | Opening screen: `heading`, `lead`, `startLabel` (default "Open the case file"), `sections[]`. Can be set per part instead |
 | `labels` | Optional `{ worksheet, section }`: the worksheet's name in the navigation column and the name of one section. For the five questions: `{ worksheet: "The five questions", section: "Question" }` |
-| `caseFile` | Optional `{ heading, intro[], step, navLabel }`. `heading` and `intro` appear above the tiles (for example, roundtable instructions). `step` makes the case file a numbered step (six-step cases only); `navLabel` is its name in the navigation column. Can be set per part |
+| `caseFile` | Optional `{ heading, step, navLabel }`. `heading` appears above the tiles. `step` makes the case file a numbered step (six-step cases only); `navLabel` is its name in the navigation column. Can be set per part |
 | `items` | The case file: `{ id: item }`. See below |
 | `worksheet` | Written sections: `[{ id, title, introduction[], blocks[], step }]`. Sections are numbered in order; `step` repeats an earlier number, for a follow-up such as a second Question 5 in a later part. Use it only on the last sections |
 | `prompts` | `{ id: { type: textarea\|text\|choice\|listChoice, label, shortLabel, help, required, requiredIf: { prompt, equals }, options, restateLabel, rows } }`. `team.name` and `team.members` are added if missing. A `requiredIf` prompt appears only when its condition holds. If a student changes the choice after writing, the text stays on screen, labelled as left out of the report |
-| `optionSets` | `{ name: [{ id, title, description }] }` |
-| `perspectives` | `{ optionId: { addresses[], leavesOpen[] } }`, shown in a `perspectives` block |
+| `optionSets` | `{ name: [{ id, title, description }] }`, for `choice` prompts only |
 | `report` | For a single-file case: `{ title, heading, intro[], filename, downloadLabel, sections[{ title, ids[], lists[], earlier? }] }`. `lists` names `options` blocks; each named option appears with everything written for it |
 | `parts[]` | Optional. `{ id, label, file, items[], worksheet[], start, caseFile, end, report }`. Each item and each worksheet section belongs to exactly one part. `end` (`heading`, `paragraphs`, `reportHeading`, `reportIntro`, `downloadLabel`) heads the record page of a non-final part |
 
 ### Items
 
-Every item has `kind`, `title`, and optionally `look` (how its page is drawn: `chart`, `interview`, `reference`, `document`, or `letter`; the default follows the kind), `bandLabel` (the label in the band across the top of its page), `summary` (one line on the tile), `source`, `introduction[]`, `sections[]`, `limits[]` (shown as "What this can't tell you"), `noteLabel`, `noteField: false` to remove its notes box, and `revealAfter` (see Staged reveals).
+Every item has `kind`, `title`, and optionally `look` (how its page is drawn: `chart`, `interview`, `reference`, `document`, or `letter`; the default follows the kind), `bandLabel` (the label in the band across the top of its page), `summary` (one line on the tile), `source`, `introduction[]`, `sections[]`, `noteLabel`, `noteField: false` to remove its notes box, and `revealAfter` (see Staged reveals).
 
 Each entry in `sections` can have `heading`, `paragraphs[]`, `items[]` (a bulleted list), `rows` (`[label, value]` pairs, shown as a table), `quote[]`, and `quoteSource`.
 
@@ -137,9 +147,8 @@ dementia: {
 | `options` | Students list their own options. `{ id, heading, intro[], fields[{ key, label, help }], min (default 2), max (default 6), required, addLabel, reportLabel, nameLabel, nameHelp }`. An option is a course of action someone in the case could take, such as "tell the truth" or "shade the truth". Each one has a name plus these fields. The name's help text defaults to "A course of action someone in the case could take, in a few words." Set `nameHelp` to give a case-specific example |
 | `optionFields` | More fields for each named option from an `options` block, in a later section. `{ list, heading, intro[], fields[{ key, label }], required }` |
 | `dissent` | The committee vote. Write just `{ type: "dissent" }`, usually in question 5. Students choose Unanimous or Not unanimous. Not unanimous opens a required **Minority view**: the dissenting position, its strongest reason, and what would change the majority's mind. Optional `heading`, `intro`, `required` |
-| `consultNote` | The note the committee leaves in the chart for the clinician who asked, usually in question 5. `{ to, from, re, wordLimit, heading, intro, fields, required }`. `to` is the requesting clinician (for example "Dr. A. Rivera, attending"); `from` defaults to "Clinical Ethics Committee" plus the team name; `re` defaults to the case title. The default fields follow the four-part recommendation: ethical question, relevant facts, recommendation, why this recommendation, what it still owes, and next steps and follow-up (including what would change the recommendation). A word count guides length (default 250 words) but never blocks |
+| `consultNote` | The note the committee leaves in the chart for the clinician who asked, usually in question 5. `{ to, from, re, heading, intro, fields, required }`. `to` is the requesting clinician (for example "Dr. A. Rivera, attending"); `from` defaults to "Clinical Ethics Committee" plus the team name; `re` defaults to the case title. The default fields follow the four-part recommendation: ethical question, relevant facts, recommendation, why this recommendation, what it still owes, and next steps and follow-up (including what would change the recommendation). |
 | `reveal` | A staged reveal inside a section. `{ after, heading, locked, blocks[] }`. Its `blocks` (only `text`, `callout`, `list`, `quote`, `record`, or `items`) stay hidden until the prompt named by `after` has an answer; until then a note says what opens it (`locked` replaces that note) |
-| `perspectives` | Either `{ heading, intro[], prompt }` for a `choice` prompt (shows the chosen option and the rest), or `{ heading, intro[], after, options }` to show an option set only once the prompt named by `after` is answered |
 
 A `listChoice` prompt (`{ type: "listChoice", list: "<options block id>" }`) offers the student's own named options as radio buttons. A case can have one `dissent` and one `consultNote`. Both always reach the report without being listed: the consult note opens the report of its part and the final report, and the committee vote closes them. List their ids in a report section yourself (`committee.vote`, `committee.dissent`, `note.question`, and so on) to place them elsewhere.
 
@@ -170,10 +179,7 @@ export default {
   version: "0.1-draft",
   title: "My Case",
   labels: { worksheet: "The five questions", section: "Question" },
-  caseFile: {
-    heading: "Case file",
-    intro: ["Split the items among the committee, read them, and report back. Come back here whenever a question sends you looking."],
-  },
+  caseFile: { heading: "Case file" },
   items: { /* about 8 to 10: records, people, medical background, policies */ },
   worksheet: [
     {
@@ -224,7 +230,6 @@ export default {
         { type: "prompts", ids: ["choice"] },
         { type: "dissent" },
         { type: "consultNote", to: "Dr. A. Rivera, attending physician, 4 West" },
-        { type: "perspectives", heading: "Options others have considered", after: "choice", options: "case-options" },
       ],
     },
   ],
@@ -253,8 +258,6 @@ export default {
     },
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Recommendation", required: true },
   },
-  optionSets: { "case-options": [/* your own options, shown after students choose */] },
-  perspectives: { /* optionId: { addresses[], leavesOpen[] } */ },
   report: {
     title: "Consultation report",
     filename: "my-case-report.html",

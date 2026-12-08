@@ -121,6 +121,7 @@ for (const kind of ["dissent", "consultNote"]) {
 for (const [id, it] of Object.entries(items)) {
   need(/^[a-z0-9][a-z0-9-]*$/.test(id), `item ${id}: ids use lowercase letters, numbers and hyphens`);
   need(KINDS.includes(it.kind), `item ${id}: kind must be one of ${KINDS.join(", ")}`);
+  need(!it.limits, `item ${id}: "limits" ("What this can't tell you") is no longer shown to students; remove it (decided 2026-12-08)`);
   need(it.title, `item ${id}: missing title`);
   for (const q of it.questions || []) need(q.question && Array.isArray(q.answer), `item ${id}: each question needs "question" and "answer" (a list of paragraphs)`);
 }
@@ -131,7 +132,7 @@ for (const [id, p] of Object.entries(prompts)) {
   if (p.type === "choice") need(optionSets[p.options], `prompt ${id}: unknown option set "${p.options}"`);
   if (p.requiredIf) need(prompts[p.requiredIf.prompt], `prompt ${id}: requiredIf points to unknown prompt`);
 }
-const BLOCKS = ["text", "callout", "list", "quote", "record", "items", "concepts", "prompts", "options", "optionFields", "consultNote", "carryForward", "trajectory", "perspectives", "reveal"];
+const BLOCKS = ["text", "callout", "list", "quote", "record", "items", "concepts", "prompts", "options", "optionFields", "consultNote", "carryForward", "trajectory", "reveal"];
 // Blocks a reveal block may hold: content only, never answers.
 const REVEAL_INNER = ["text", "callout", "list", "quote", "record", "items"];
 // Option lists students write themselves ("options" blocks), by block id.
@@ -177,12 +178,6 @@ for (const s of source.worksheet || []) {
       else if (["prompts", "carryForward"].includes(b.type)) need(prompts[id], `section ${s.id}: unknown prompt "${id}"`);
     }
     if (b.type === "trajectory") for (const st of b.steps) for (const id of st.ids) need(prompts[id], `section ${s.id}: unknown prompt "${id}"`);
-    if (b.type === "perspectives" && b.after) {
-      need(prompts[b.after], `section ${s.id}: perspectives "after" points to unknown prompt "${b.after}"`);
-      need(optionSets[b.options], `section ${s.id}: perspectives "options" must name an option set`);
-    } else if (b.type === "perspectives") {
-      need(prompts[b.prompt] && prompts[b.prompt].type === "choice", `section ${s.id}: perspectives needs a choice prompt, or "after" and "options"`);
-    }
     if (b.type === "carryForward") for (const id of b.ids) need(!prompts[id] || prompts[id].type !== "listChoice", `section ${s.id}: a list choice can't be carried forward; carry forward the written justification instead`);
     if (b.type === "reveal") {
       need(prompts[b.after] && ["textarea", "text", "choice"].includes(prompts[b.after].type), `section ${s.id}: reveal "after" must name a text or choice prompt`);
@@ -299,19 +294,12 @@ function assemble(part, partIndex) {
   // The case file grows: a part shows its own items and every earlier part's.
   const fileItems = itemOrder.filter((id) => !part || releasedIn[id] <= partIndex);
   const usedPrompts = new Set();
-  let usesPerspectives = false;
-  const usedOptionSetNames = new Set();
   const report = part ? part.report : source.report;
 
   for (const s of sections) {
     for (const b of s.blocks) {
       if (b.type === "prompts" || b.type === "carryForward" || b.type === "consultNote") b.ids.forEach((id) => usedPrompts.add(id));
       if (b.type === "trajectory") b.steps.forEach((st) => st.ids.forEach((id) => usedPrompts.add(id)));
-      if (b.type === "perspectives") {
-        usesPerspectives = true;
-        usedPrompts.add(b.after || b.prompt);
-        if (b.options) usedOptionSetNames.add(b.options);
-      }
       if (b.type === "items") for (const id of b.ids) if (!fileItems.includes(id)) fail(`section ${s.id} points to item "${id}", which is not released until a later part`);
       if (b.type === "reveal") usedPrompts.add(b.after);
     }
@@ -326,7 +314,7 @@ function assemble(part, partIndex) {
   for (const id of [...usedPrompts]) if (prompts[id].requiredIf) usedPrompts.add(prompts[id].requiredIf.prompt);
 
   const pick = (obj, ids) => Object.fromEntries([...ids].filter((id) => obj[id]).map((id) => [id, obj[id]]));
-  const usedOptionSets = new Set([...[...usedPrompts].map((id) => prompts[id].options).filter(Boolean), ...usedOptionSetNames]);
+  const usedOptionSets = new Set([...usedPrompts].map((id) => prompts[id].options).filter(Boolean));
   // Option lists named in the report, so a later part can print an earlier part's list.
   const reportLists = Object.fromEntries(report.sections.flatMap((sec) => sec.lists || []).map((id) => [id, listBlocks[id]]));
 
@@ -354,7 +342,6 @@ function assemble(part, partIndex) {
     itemOrder: fileItems,
     prompts: pick(prompts, usedPrompts),
     optionSets: pick(optionSets, usedOptionSets),
-    perspectives: usesPerspectives ? source.perspectives || {} : {},
     lists: reportLists,
     report,
   });
@@ -365,7 +352,6 @@ function assemble(part, partIndex) {
   for (const s of source.worksheet) if (!sectionIds.includes(s.id)) excluded.push(...strings(s));
   for (const [id, v] of Object.entries(items)) if (!fileItems.includes(id)) excluded.push(...strings(v));
   for (const [id, v] of Object.entries(prompts)) if (!usedPrompts.has(id)) excluded.push(...strings(v));
-  if (!usesPerspectives) excluded.push(...strings(source.perspectives || {}));
   for (const p of partsList) if (p !== part) excluded.push(...strings([p.start, p.end, p.caseFile]));
   excluded.push(...collectNotes(source));
   const serialized = JSON.stringify(data);

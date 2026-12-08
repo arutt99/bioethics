@@ -23,27 +23,10 @@ export default {
     heading: "Mr. Reese and the Tracheostomy",
     lead:
       "A man struck by a car twelve days ago is still on a ventilator in intensive care. For a patient on a ventilator this long, the usual next step is a tracheostomy, a breathing tube placed through the neck, which is safer and more comfortable over weeks than a tube through the mouth. He can't consent, and no one has been found who can consent for him. The team is hesitant, and some of the reasons being given have more to do with who he is than with what the procedure would do for him. The team has asked the ethics committee whether it should go ahead.",
-    sections: [
-      {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of the hospital's ethics committee. The decision to operate rests with the team under the hospital's policy, and later with a court-appointed guardian. Your job is to test the reasons being given and recommend what the team should do now.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: ["Answers to four steps, including a recommendation in full."],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Read all four case-file items together (about 7 minutes), then work the steps (about 28 minutes). One more item arrives during Step 4."],
-      },
-    ],
   },
 
   caseFile: {
     heading: "Case file",
-    intro: ["Read all four items before you start. A fifth arrives during Step 4."],
   },
 
   items: {
@@ -120,7 +103,6 @@ export default {
           ],
         },
       ],
-      limits: ["How Mr. Reese in particular would do, or what kind of recovery he might make."],
       notes: "Drafted by Claude 2026-12-07. Needs a clinician's check, including typical timing and whether an ICU tracheostomy can usually be removed later.",
     },
 
@@ -139,7 +121,6 @@ export default {
           ],
         },
       ],
-      limits: ["This policy is invented for this case. Real hospitals and states handle patients with no one to speak for them in different ways."],
       notes: "Invented by Claude 2026-12-07; review, and decide whether to name a real hospital or state rule instead.",
     },
 
@@ -166,14 +147,14 @@ export default {
     {
       id: "step1",
       title: "Set it up",
-      introduction: ["About 5 minutes. You've done these moves before, so there is no model. Keep each answer short."],
+      introduction: ["You've done these moves before, so there is no model. Keep each answer short."],
       blocks: [{ type: "prompts", ids: ["decision", "options", "two-arguments"] }],
     },
     {
       id: "step2",
       title: "Line up the clear cases",
       introduction: [
-        "About 8 minutes. The main way to test whether a rule fits is to compare the hard case with clear ones. Line them up, from clear cases toward the hard one, and see which circumstance changes the answer.",
+        "The main way to test whether a rule fits is to compare the hard case with clear ones. Line them up, from clear cases toward the hard one, and see which circumstance changes the answer.",
       ],
       blocks: [
         {
@@ -202,7 +183,7 @@ export default {
       id: "step3",
       title: "Change one fact, and redescribe",
       introduction: [
-        "About 7 minutes. If removing a fact wouldn't change your judgment, that fact isn't doing much work. Here, the danger runs the other way: facts that shouldn't be doing any work may be doing a lot.",
+        "If removing a fact wouldn't change your judgment, that fact isn't doing much work. Here, the danger runs the other way: facts that shouldn't be doing any work may be doing a lot.",
       ],
       blocks: [
         {
@@ -233,7 +214,7 @@ export default {
     {
       id: "step4",
       title: "Lean, learn, and recommend",
-      introduction: ["About 8 minutes. Answer Part 1 before you go on. A new item joins the case file when you do."],
+      introduction: ["Answer Part 1 before you go on. A new item joins the case file when you do."],
       blocks: [
         { type: "prompts", heading: "Part 1, before the new fact", ids: ["lean-before"] },
         {
@@ -336,15 +317,12 @@ export default {
     },
     recommendation: {
       type: "textarea",
-      label: "Recommendation (about 150 words).",
+      label: "Recommendation.",
       shortLabel: "Recommendation",
       required: true,
       rows: 9,
     },
   },
-
-  optionSets: {},
-  perspectives: {},
 
   report: {
     title: "Scaffolding case report",

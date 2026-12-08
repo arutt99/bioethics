@@ -30,7 +30,6 @@
   function metaText(activity) {
     var parts = [];
     if (activity.week && activity.topic) parts.push(activity.topic);
-    if (activity.durationMinutes) parts.push("About " + activity.durationMinutes + " minutes");
     return parts.join(" · ");
   }
 
@@ -74,7 +73,9 @@
   function render(data, activities) {
     document.getElementById("course-title").textContent = data.courseTitle;
     document.title = data.courseTitle;
-    document.getElementById("course-description").textContent = data.courseDescription || "";
+    var description = document.getElementById("course-description");
+    description.textContent = data.courseDescription || "";
+    description.hidden = !data.courseDescription;
 
     var visible = activities
       .filter(function (a) {

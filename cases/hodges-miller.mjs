@@ -27,31 +27,10 @@ export default {
     heading: "Ellen Hodges and Mrs. Miller",
     lead:
       "Last night a 46-year-old woman admitted for observation after a minor car accident had a severe asthma attack on a hospital unit. A tired resident did a rushed emergency procedure on her airway and cut a major blood vessel, and then the portable oxygen tank failed on the way to the ICU. She died this morning. Her husband has been told she died of a severe asthma attack despite everything the team did. Tonight he is coming to the unit to collect her things, and the nurse who was with her all night will be there. The resident has asked her not to burden the family with details. She has asked the ethics committee what she should say.",
-    sections: [
-      {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of the hospital's ethics committee. Ellen Hodges, the night nurse, has asked for your advice before her shift begins. What the hospital tells the family is, in the end, the hospital's responsibility, and what Ms. Hodges says tonight is hers. Your job is to recommend what she should do before and during tonight's visit, and what the hospital owes the Miller family.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: [
-          "Work through the five questions in any order. Open the case file whenever a question sends you looking. At the end you will download a consultation report with your options, your recommendation, the committee's vote, a short consult note, and the words you would have Ms. Hodges use with Mr. Miller tonight.",
-        ],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Split the case file among the committee and report back in about 15 minutes. Leave at least 25 minutes for the five questions."],
-      },
-    ],
   },
 
   caseFile: {
     heading: "Case file",
-    intro: [
-      "Split the items among the committee, read them, and report back. Item 2 is the timeline; everyone should read it. Come back here whenever a question sends you looking.",
-    ],
   },
 
   items: {
@@ -121,11 +100,6 @@ export default {
           ],
         },
       ],
-      limits: [
-        "How long she went without enough oxygen, and when.",
-        "Whether she would have survived the asthma attack with a breathing tube instead.",
-        "Which event, or which combination, caused the brain injury.",
-      ],
       notes:
         "Events restate the sources; the six-hour interval follows \"Hard Decision\" (the 2024 version says one hour). Clock times and the respiratory therapy call were decided by Claude 2026-12-05; review.",
     },
@@ -152,7 +126,6 @@ export default {
           ],
         },
       ],
-      limits: ["What Dr. Okafor knew when she spoke to Mr. Miller.", "Whether anyone has read the event report yet."],
       notes: "Invented; the sources don't say what was reported or told (decided by Claude 2026-12-05; review).",
     },
 
@@ -333,7 +306,6 @@ export default {
         },
       ],
       source: "Gallagher, \"Duty to Disclose Someone Else's Error?\" PSNet (AHRQ, 2011); ANA Code of Ethics for Nurses (2025); AHRQ PSNet primer on disclosure of errors. All paraphrased.",
-      limits: ["These are paraphrases, not the authors' own words.", "Professional guidance is not law."],
       notes: "Paraphrased by Claude 2026-12-05: Gallagher from the online PSNet page; ANA 3.3 from the ANA's online Code; the PSNet primer (last reviewed 2024). Check wording if you want quotations.",
     },
 
@@ -368,7 +340,6 @@ export default {
           ],
         },
       ],
-      limits: ["The hospital's policy is invented for this case.", "Apology and medical-examiner laws differ from state to state."],
       notes: "Hospital policy invented (decided by Claude 2026-12-05; review), modeled on the PSNet commentary. Verify the ACGME duty-hour limits and state apology and ME rules.",
     },
   },
@@ -451,7 +422,6 @@ export default {
           ],
         },
         { type: "prompts", ids: ["tonight"] },
-        { type: "perspectives", heading: "Options others have considered", intro: ["Compare your list with these. None of them is the answer."], after: "choice", options: "case-options" },
       ],
     },
   ],
@@ -553,51 +523,14 @@ export default {
     choice: { type: "listChoice", list: "opts", label: "Which of your options do you recommend?", shortLabel: "Recommendation", required: true },
     tonight: {
       type: "textarea",
-      label: "What should Ms. Hodges say if Mr. Miller asks her, tonight, \"What happened to my wife?\" Write her words, about 100 words.",
+      label: "What should Ms. Hodges say if Mr. Miller asks her, tonight, \"What happened to my wife?\" Write her words.",
       shortLabel: "Tonight's words",
       required: true,
       rows: 6,
     },
   },
 
-  optionSets: {
-    "case-options": [
-      { id: "tell-all", title: "Tell Mr. Miller everything tonight", description: "Ms. Hodges describes the procedure, the bleeding, the tank, and how Dr. Patel seemed." },
-      { id: "follow", title: "Follow Dr. Patel's lead", description: "Offer condolences and the belongings, and say nothing about the night." },
-      {
-        id: "escalate",
-        title: "Escalate today; be honest but limited tonight",
-        description:
-          "Before her shift, Ms. Hodges goes to the patient safety officer and Dr. Okafor with everything she saw, so the hospital can plan a disclosure meeting. Tonight she says nothing false, and tells Mr. Miller his questions deserve full answers and that the doctors will meet with him soon.",
-      },
-      { id: "postpone", title: "Ask to postpone the visit", description: "Someone calls Mr. Miller to arrange a meeting with the doctors and brings the belongings then." },
-      { id: "report", title: "Also report Dr. Patel's fatigue", description: "Add to the event report what she saw of his condition and the decision not to wait." },
-    ],
-  },
 
-  perspectives: {
-    "tell-all": {
-      addresses: ["Honesty.", "His question."],
-      leavesOpen: ["What she can't know about the cause.", "Speaking beyond her role.", "A family hearing it alone from one nurse at a belongings pickup."],
-    },
-    follow: {
-      addresses: ["The family's grief tonight.", "The hospital's legal worry."],
-      leavesOpen: ["Whether silence now is taking part in hiding an error.", "What happens when the family learns later."],
-    },
-    escalate: {
-      addresses: ["Honesty without speculation.", "The team approach to disclosure."],
-      leavesOpen: ["Whether the meeting will really happen.", "What she says if he presses her."],
-    },
-    postpone: {
-      addresses: ["Getting it right the first time."],
-      leavesOpen: ["A delay he didn't ask for.", "The phone the children want."],
-    },
-    report: {
-      addresses: ["The system problem.", "The next patient."],
-      leavesOpen: ["Fairness to a resident on one bad night.", "What it costs her to report a physician."],
-    },
-    notes: "Option set and perspectives drafted by Claude 2026-12-05; review.",
-  },
 
   report: {
     title: "Consultation report",

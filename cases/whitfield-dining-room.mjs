@@ -23,27 +23,10 @@ export default {
     lead:
       "A 78-year-old woman in a small residential care home has been wrapping her lunch in a napkin and carrying it to her room, against the home's rules. She says she can't eat while watching the other residents eat. She is also losing weight. The nursing supervisor has to decide, today, whether to keep enforcing the rule that residents who can walk eat in the dining room.",
     startLabel: "Open the case file",
-    sections: [
-      {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of the home's ethics committee, which the supervisor has asked for advice. You won't settle the case in one go. You'll take it apart one move at a time: what kinds of question it raises, what reasons are in play, and which facts give those reasons their weight.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: ["Answers to four short steps, ending in two or three sentences the supervisor could actually say to the resident."],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Read all three case-file items together (about 5 minutes), then work the steps (about 25 minutes)."],
-      },
-    ],
   },
 
   caseFile: {
     heading: "Case file",
-    intro: ["Read all three items before you start. They are short."],
   },
 
   items: {
@@ -92,7 +75,6 @@ export default {
           ],
         },
       ],
-      limits: ["Whether she eats what she takes to her room.", "Whether the weight loss comes from the dining room, from grief, or from something medical."],
       notes: "Drafted by Claude 2026-12-07; the source says only that she is noticeably thinner. The weights were decided by Claude; review.",
     },
 
@@ -133,7 +115,7 @@ export default {
       id: "step1",
       title: "Sort the questions",
       introduction: [
-        "About 6 minutes. Hard cases tangle different kinds of question together. Pull them apart before you try to answer anything. Each kind is answered a different way: a factual question with evidence, a legal question by checking the law, a question of preference with no reasons needed, and a moral question with reasons others can examine.",
+        "Hard cases tangle different kinds of question together. Pull them apart before you try to answer anything. Each kind is answered a different way: a factual question with evidence, a legal question by checking the law, a question of preference with no reasons needed, and a moral question with reasons others can examine.",
       ],
       blocks: [
         {
@@ -162,7 +144,7 @@ export default {
       id: "step2",
       title: "Find the reasons",
       introduction: [
-        "About 7 minutes. A moral reason joins a fact in the case to something worth caring about. Reasons hide in a few familiar places. Ask whether anyone could be harmed or helped, whether someone's choices are being respected, whether anyone is treated unfairly, whether someone has a duty, and whether trust could be strengthened or damaged.",
+        "A moral reason joins a fact in the case to something worth caring about. Reasons hide in a few familiar places. Ask whether anyone could be harmed or helped, whether someone's choices are being respected, whether anyone is treated unfairly, whether someone has a duty, and whether trust could be strengthened or damaged.",
       ],
       blocks: [
         {
@@ -190,7 +172,7 @@ export default {
       id: "step3",
       title: "One fact at a time",
       introduction: [
-        "About 8 minutes. The principle behind a reason stays the same, but the circumstances set how much it weighs. Below are four facts that Ms. Petrakis might learn this afternoon. Take them one at a time, each on its own, against the case as it stands.",
+        "The principle behind a reason stays the same, but the circumstances set how much it weighs. Below are four facts that Ms. Petrakis might learn this afternoon. Take them one at a time, each on its own, against the case as it stands.",
       ],
       blocks: [
         {
@@ -211,7 +193,7 @@ export default {
     {
       id: "step4",
       title: "Say it to her",
-      introduction: ["About 5 minutes. No model this time. Take the case as it stands, without the cards."],
+      introduction: ["No model this time. Take the case as it stands, without the cards."],
       blocks: [{ type: "prompts", ids: ["petrakis-words", "losing-reason"] }],
     },
   ],
@@ -323,9 +305,6 @@ export default {
       rows: 3,
     },
   },
-
-  optionSets: {},
-  perspectives: {},
 
   report: {
     title: "Scaffolding case report",

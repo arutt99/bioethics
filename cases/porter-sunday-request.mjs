@@ -25,20 +25,6 @@ export default {
       "It is Sunday afternoon in a hospital's newborn intensive care unit. The parents of a two-week-old boy born with serious lung, heart, kidney, and bone problems have asked that his breathing machine be removed this evening. Two days ago almost no one expected him to live. Since then, unexpectedly, his breathing has improved. The weekend doctor has called the on-call ethicist, and the ethicist has called your committee before he gives an answer.",
     sections: [
       {
-        heading: "Your role",
-        paragraphs: [
-          "You are members of the hospital's ethics committee, helping the on-call ethicist think. The decision about the baby belongs to his parents and his doctors. Your job is to lay out the arguments clearly, find where people actually disagree, and say what the ethicist should recommend today.",
-        ],
-      },
-      {
-        heading: "What you will produce",
-        paragraphs: ["Answers to four short steps, ending in a short note to the on-call ethicist."],
-      },
-      {
-        heading: "Timing",
-        paragraphs: ["Read all four case-file items together (about 6 minutes), then work the steps (about 24 minutes)."],
-      },
-      {
         heading: "Before you begin",
         paragraphs: ["This case involves the death of a baby. If that is hard for you right now, tell your instructor; you don't have to say why."],
       },
@@ -47,7 +33,6 @@ export default {
 
   caseFile: {
     heading: "Case file",
-    intro: ["Read all four items before you start. The remarks overheard at the nurses' station are short and are used in Step 3."],
   },
 
   items: {
@@ -98,7 +83,6 @@ export default {
           ],
         },
       ],
-      limits: ["What Dr. Osei would say about today's request.", "Whether a few more days would make his outlook clearer."],
       notes:
         "Decided by Claude 2026-12-07; review. The source says only that the primary team was off for the weekend and objected on Monday that it had been left out. This note puts that fact where committees can see it on Sunday.",
     },
@@ -150,7 +134,7 @@ export default {
       id: "step1",
       title: "Sort the facts, then find the one that matters",
       introduction: [
-        "About 6 minutes. Before you weigh anything, sort what you know. An established fact is something the evidence clearly shows. An assumption is something people are treating as true without having checked it. An uncertainty is something nobody yet knows.",
+        "Before you weigh anything, sort what you know. An established fact is something the evidence clearly shows. An assumption is something people are treating as true without having checked it. An uncertainty is something nobody yet knows.",
       ],
       blocks: [
         {
@@ -182,7 +166,7 @@ export default {
       id: "step2",
       title: "Lay out the arguments",
       introduction: [
-        "About 7 minutes. An argument has a claim (what someone wants done), grounds (the facts offered for it), and a warrant (the rule that links them, often unsaid). Most practical arguments also come with an “unless”: the condition under which the argument would stop working.",
+        "An argument has a claim (what someone wants done), grounds (the facts offered for it), and a warrant (the rule that links them, often unsaid). Most practical arguments also come with an “unless”: the condition under which the argument would stop working.",
       ],
       blocks: [
         {
@@ -207,7 +191,7 @@ export default {
     {
       id: "step3",
       title: "Words and weak arguments",
-      introduction: ["About 6 minutes."],
+      introduction: [],
       blocks: [
         { type: "prompts", heading: "Loaded and vague words", ids: ["neutral-words"] },
         {
@@ -228,7 +212,7 @@ export default {
     {
       id: "step4",
       title: "Name the disagreement and choose your move",
-      introduction: ["About 5 minutes. No model this time."],
+      introduction: ["No model this time."],
       blocks: [
         { type: "prompts", ids: ["fair-question", "kind-of-disagreement", "note-hart"] },
         {
@@ -358,7 +342,7 @@ export default {
     "note-hart": {
       type: "textarea",
       label:
-        "Note to Dr. Hart (about 100 words): what should he recommend today, and to whom? Name which of the seven moves (refute, undercut, distinguish, qualify, outweigh, accommodate, concede) your recommendation makes against the parents' argument, and say what it still owes the parents.",
+        "Note to Dr. Hart: what should he recommend today, and to whom? Name which of the seven moves (refute, undercut, distinguish, qualify, outweigh, accommodate, concede) your recommendation makes against the parents' argument, and say what it still owes the parents.",
       shortLabel: "Note to Dr. Hart",
       required: true,
       rows: 7,
@@ -370,9 +354,6 @@ export default {
       rows: 3,
     },
   },
-
-  optionSets: {},
-  perspectives: {},
 
   report: {
     title: "Scaffolding case report",
