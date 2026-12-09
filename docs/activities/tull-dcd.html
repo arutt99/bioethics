@@ -1,0 +1,3298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mr. Tull and the Donation Plan (Focus Case)</title>
+<style>
+/*
+ * ETHOS consultation engine: the look of a hospital ethics committee's case review.
+ * Records read like charts, the case file is a drawer of manila folders, and the
+ * worksheet is the committee's working paper. Readability comes first: body text
+ * stays in a plain sans-serif at a comfortable size, every color pair meets WCAG AA,
+ * and nothing depends on color alone.
+ */
+:root {
+  --desk: #e7ebee;
+  --paper: #ffffff;
+  --ink: #17212b;
+  --ink-muted: #4b5563;
+  --navy: #174d68;
+  --navy-dark: #10384c;
+  --teal: #0f6e6e;
+  --border: #c9d2db;
+  --rule: #dfe5ea;
+  --tint: #eef3f6;
+
+  --chart: #e9f2f5;
+  --chart-rule: #b9cfd8;
+  --chart-ink: #0d4a5c;
+
+  --manila: #f4e6bd;
+  --manila-tab: #e9d38f;
+  --manila-edge: #9c7b2e;
+  --manila-ink: #3b2f12;
+
+  --note: #fff8d9;
+  --note-edge: #e6d48a;
+
+  --stamp: #a3261b;
+  --success: #226546;
+  --attention: #7a4b00;
+  --attention-bg: #fff6e5;
+  --error: #a3261b;
+  --error-bg: #fdeeec;
+
+  --radius: 6px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --shadow: 0 1px 2px rgba(16, 56, 76, 0.08), 0 6px 18px rgba(16, 56, 76, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  padding: 8px 16px;
+  background: var(--paper);
+  border-radius: var(--radius);
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+/* ---------- Letterhead ---------- */
+
+/* The letterhead stays at the top of the screen, with Export to Word always in reach. */
+html {
+  scroll-padding-top: calc(var(--header-h, 0px) + 12px);
+}
+.case-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--navy-dark);
+  border-top: 4px solid var(--teal);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(16, 56, 76, 0.25);
+}
+.case-header :focus-visible {
+  outline-color: #fff;
+}
+.case-header .inner {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+.mark {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  color: #fff;
+}
+.case-header .eyebrow {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #cfe7e7;
+}
+.case-header .case-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.case-header a {
+  color: #fff;
+  font-size: 0.9375rem;
+}
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.export-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--navy-dark);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.export-btn:hover {
+  background: var(--chart);
+}
+.export-btn svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+/* Confirmation slides in under the header; it never pushes the page down. */
+.export-status {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 16px;
+  max-width: min(30rem, calc(100% - 32px));
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--success);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 0.9375rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+.export-status.show {
+  opacity: 1;
+  transform: none;
+}
+.export-status.fail {
+  border-left-color: var(--error);
+}
+@media (max-width: 600px) {
+  .case-header .inner {
+    padding: 8px 12px;
+    gap: 8px 12px;
+  }
+  .case-header .mark,
+  .case-header .eyebrow {
+    display: none;
+  }
+  .case-header .case-title {
+    font-size: 1rem;
+  }
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .export-btn {
+    min-height: 40px;
+    padding: 6px 12px;
+  }
+}
+
+/* ---------- Layout ---------- */
+
+.layout {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .layout > .progress {
+    position: sticky;
+    top: calc(var(--header-h, 0px) + 16px);
+    max-height: calc(100vh - var(--header-h, 0px) - 32px);
+    overflow-y: auto;
+  }
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+@media (max-width: 480px) {
+  .panel {
+    padding: 16px;
+  }
+}
+main.panel {
+  max-width: 52rem;
+  min-width: 0;
+}
+/* An item is its own sheet of paper, so the panel steps back. */
+main.view-item {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* ---------- Workflow column (a clipboard) ---------- */
+
+.progress {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 26px 16px 16px;
+  box-shadow: var(--shadow);
+}
+.progress::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 72px;
+  height: 14px;
+  margin-left: -36px;
+  border-radius: 4px 4px 2px 2px;
+  background: #8795a1;
+  border: 1px solid #6b7884;
+}
+.progress h2 {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy-dark);
+}
+.progress ol,
+.progress ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.progress li + li {
+  margin-top: 2px;
+}
+.progress h3 {
+  margin: 14px 0 4px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+.progress .nav-report {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+.step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: var(--ink);
+  text-align: left;
+}
+button.step {
+  cursor: pointer;
+}
+button.step:hover {
+  background: var(--tint);
+}
+.step[aria-current="page"] {
+  border-color: var(--navy);
+  background: var(--tint);
+  font-weight: 600;
+}
+.step .num {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.step.done .num {
+  border-color: var(--success);
+  background: var(--success);
+  color: #fff;
+}
+.step[aria-current="page"] .num {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+.step.done[aria-current="page"] .num {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.step .status {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.step.done .status {
+  color: var(--success);
+  font-weight: 600;
+}
+.step.locked {
+  color: var(--ink-muted);
+}
+.step.locked .num {
+  border-style: dashed;
+}
+.progress .save-note {
+  margin: 16px 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- Page text ---------- */
+
+main h2 {
+  margin: 0 0 4px;
+  font-size: 1.625rem;
+  line-height: 1.25;
+}
+main h3 {
+  margin: 32px 0 8px;
+  font-size: 1.1875rem;
+}
+main h4 {
+  margin: 16px 0 4px;
+  font-size: 1.0625rem;
+}
+main p,
+main li {
+  max-width: 68ch;
+}
+.stage-label {
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.lead {
+  font-size: 1.125rem;
+}
+.muted {
+  color: var(--ink-muted);
+}
+main .role,
+main .source {
+  margin: 0 0 4px;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+.callout {
+  border-left: 4px solid var(--navy);
+  background: var(--tint);
+  padding: 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 16px 0;
+}
+.callout .callout-label {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+.callout p:last-child {
+  margin-bottom: 0;
+}
+.callout.attention {
+  border-left-color: var(--attention);
+  background: var(--attention-bg);
+}
+
+blockquote {
+  margin: 16px 0;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--chart-rule);
+}
+blockquote .source {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+.record {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 16px;
+  font-size: 0.9875rem;
+}
+.record th,
+.record td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px;
+  border-top: 1px solid var(--rule);
+}
+.record th {
+  width: 34%;
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .record th,
+  .record td {
+    display: block;
+    width: auto;
+  }
+  .record td {
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+/* ---------- Overview: the case jacket ---------- */
+
+.jacket {
+  position: relative;
+  margin-top: 28px;
+  padding: 28px 24px 24px;
+  background: var(--manila);
+  border: 1px solid var(--manila-edge);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  color: var(--manila-ink);
+}
+.jacket .jacket-tab {
+  position: absolute;
+  top: -30px;
+  left: -1px;
+  margin: 0;
+  padding: 4px 16px;
+  height: 30px;
+  background: var(--manila-tab);
+  border: 1px solid var(--manila-edge);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.jacket .stage-label {
+  color: var(--manila-ink);
+}
+.jacket h2 {
+  color: var(--ink);
+  padding-right: 9rem;
+}
+.jacket .actions {
+  border-top-color: var(--manila-edge);
+}
+@media (max-width: 560px) {
+  .jacket h2 {
+    padding-right: 0;
+  }
+}
+
+.stamp {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 2px 10px;
+  border: 2px solid var(--stamp);
+  border-radius: 4px;
+  color: var(--stamp);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+.jacket .stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: rgba(255, 255, 255, 0.35);
+}
+@media (max-width: 560px) {
+  .jacket .stamp {
+    position: static;
+  }
+}
+
+/* ---------- Case file: a drawer of manila folders ---------- */
+
+main.view-file h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-dark);
+}
+main.view-file h3::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--rule);
+}
+
+.tiles {
+  list-style: none;
+  margin: 8px 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 32px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+}
+.tiles li {
+  max-width: none;
+  padding-top: 22px;
+}
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 14px 16px 14px;
+  background: var(--manila);
+  border: 1px solid var(--manila-edge);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  box-shadow: 0 2px 0 var(--manila-edge), 0 4px 10px rgba(59, 47, 18, 0.12);
+  font: inherit;
+  color: var(--manila-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.tile:hover {
+  background: #f7ecca;
+  box-shadow: 0 2px 0 var(--manila-edge), 0 8px 18px rgba(59, 47, 18, 0.18);
+}
+.tile-num {
+  position: absolute;
+  top: -23px;
+  left: -1px;
+  height: 23px;
+  padding: 2px 14px 0;
+  background: var(--manila-tab);
+  border: 1px solid var(--manila-edge);
+  border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.tile-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.tile-kind,
+.tile-status {
+  font-size: 0.8125rem;
+  color: var(--manila-ink);
+}
+.tile-kind {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tile-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.tile-summary {
+  font-size: 0.9375rem;
+}
+.tile-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--manila-edge);
+}
+.tile.read .tile-status > span:last-child::before {
+  content: "\2713\00a0";
+  color: var(--success);
+  font-weight: 700;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  vertical-align: middle;
+}
+.tag.new {
+  border: 2px solid var(--stamp);
+  border-radius: 3px;
+  color: var(--stamp);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* ---------- Items: sheets of paper ---------- */
+
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.sheet-head {
+  padding: 0 28px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+main .sheet-band {
+  max-width: none;
+}
+.sheet-band {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 -28px 16px;
+  padding: 8px 28px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--navy-dark);
+}
+.sheet-title {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.sheet-title h2 {
+  margin: 0;
+}
+.sheet-note {
+  margin: 12px 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+.sheet-body {
+  padding: 8px 28px 28px;
+}
+.sheet-body > section > h3:first-child,
+.sheet-body > h3:first-child {
+  margin-top: 20px;
+}
+@media (max-width: 480px) {
+  .sheet-head {
+    padding: 0 16px 16px;
+  }
+  .sheet-band {
+    margin: 0 -16px 12px;
+    padding: 8px 16px;
+  }
+  .sheet-body {
+    padding: 4px 16px 20px;
+  }
+}
+
+/* Clinical record: chart paper, with the record's fields set out at the top. */
+.sheet-chart .sheet-band {
+  background: var(--chart-ink);
+}
+.sheet-chart .sheet-head {
+  background: var(--chart);
+  border-bottom: 2px solid var(--chart-rule);
+}
+.sheet-chart .sheet-body h3 {
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chart-ink);
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--chart-rule);
+}
+.chart-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  margin: 16px 0;
+  border: 1px solid var(--chart-rule);
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.chart-fields div {
+  padding: 8px 12px;
+  margin: 0 -1px -1px 0;
+  border-right: 1px solid var(--chart-rule);
+  border-bottom: 1px solid var(--chart-rule);
+}
+@media (max-width: 480px) {
+  .chart-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.chart-fields dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chart-ink);
+}
+.chart-fields dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+/* Interview: a transcript of questions and answers. */
+.sheet-interview .sheet-band {
+  background: var(--navy);
+}
+.avatar {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  border: 2px solid var(--navy);
+  color: var(--navy-dark);
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+}
+.transcript .disclosure-toggle::before {
+  content: "Q";
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--navy);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 0.8125rem;
+}
+.transcript .disclosure-toggle::after {
+  content: "+";
+  margin-left: auto;
+  padding-left: 12px;
+  font-weight: 700;
+}
+.transcript .disclosure-toggle[aria-expanded="true"]::before {
+  content: "Q";
+}
+.transcript .disclosure-toggle[aria-expanded="true"]::after {
+  content: "\2212";
+}
+.transcript .disclosure-body {
+  margin: 0 0 12px 34px;
+  padding: 4px 0 4px 14px;
+  border-left: 3px solid var(--chart-rule);
+}
+
+/* Plain-language reference. */
+.sheet-reference .sheet-band {
+  background: var(--teal);
+}
+.sheet-reference .sheet-head {
+  background: #eef6f6;
+}
+.sheet-reference .sheet-body h3 {
+  color: var(--teal);
+}
+
+/* Policies, codes, letters: a formal document. */
+.sheet-document .sheet-band,
+.sheet-letter .sheet-band {
+  background: #4b5563;
+}
+.sheet-document h2,
+.sheet-letter h2,
+.sheet-document .sheet-body h3 {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+
+/* Notes beside an item: a notepad page. */
+.notepad {
+  margin-top: 20px;
+  padding: 4px 20px 16px;
+  background: var(--note);
+  border: 1px solid var(--note-edge);
+  border-top: 6px solid var(--note-edge);
+  border-radius: 2px 2px var(--radius) var(--radius);
+}
+.notepad .field {
+  margin: 12px 0 0;
+}
+.notepad textarea {
+  background: #fffdf2;
+}
+
+main.view-item > .actions {
+  border-top: 0;
+  margin-top: 20px;
+  padding-top: 0;
+}
+
+/* ---------- Cards and disclosures ---------- */
+
+.cards {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0;
+}
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.card h4 {
+  margin: 0;
+}
+.tag.done {
+  color: var(--success);
+}
+.tag.todo {
+  color: var(--attention);
+}
+
+.disclosure {
+  border-top: 1px solid var(--rule);
+}
+.disclosure:first-of-type {
+  margin-top: 8px;
+}
+.disclosure > h4,
+.disclosure > h5 {
+  margin: 0;
+  font-size: 1rem;
+}
+.disclosure-toggle {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+}
+.disclosure-toggle::before {
+  content: "+";
+  flex: none;
+  width: 1.25rem;
+  text-align: center;
+}
+.disclosure-toggle[aria-expanded="true"]::before {
+  content: "\2212";
+}
+.disclosure-body {
+  padding: 0 0 12px 30px;
+}
+.disclosure-body p:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Worksheet: the committee's working paper ---------- */
+
+main.view-step,
+main.view-report {
+  border-top: 6px solid var(--navy);
+}
+.field {
+  margin: 24px 0;
+}
+.field > label,
+.field legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+  max-width: 68ch;
+}
+.field fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.req {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.help {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+textarea,
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #7d8a97;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+textarea:focus,
+input[type="text"]:focus {
+  border-color: var(--teal);
+}
+.field.invalid textarea,
+.field.invalid input[type="text"],
+.field.invalid fieldset {
+  border-color: var(--error);
+}
+.field.invalid fieldset {
+  border: 2px solid var(--error);
+  border-radius: var(--radius);
+  padding: 8px;
+}
+.field-note {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  color: var(--attention);
+}
+.field-error {
+  margin: 4px 0;
+  color: var(--error);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.option {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-top: 8px;
+  cursor: pointer;
+  background: var(--paper);
+}
+.option:hover {
+  border-color: var(--navy);
+}
+.option:has(input:checked) {
+  border: 2px solid var(--navy);
+  padding: 11px;
+  background: var(--tint);
+}
+.option input {
+  margin-top: 0.3rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  accent-color: var(--navy);
+}
+.option .opt-title {
+  font-weight: 600;
+  display: block;
+}
+.option .opt-desc {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+.readonly-answer {
+  white-space: pre-wrap;
+  background: var(--tint);
+  border-left: 3px solid var(--chart-rule);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px;
+  margin: 4px 0 0;
+}
+
+/* The consult note: a progress note for the chart. */
+.consult-note {
+  margin: 16px 0;
+  border: 1px solid var(--chart-rule);
+  border-radius: 4px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.consult-note .sheet-band {
+  margin: 0;
+  background: var(--chart-ink);
+}
+.consult-note-body {
+  padding: 4px 20px 16px;
+}
+.chart-fields.note-head {
+  margin: 16px 0 4px;
+  grid-template-columns: 1fr 1fr;
+}
+.consult-note .field {
+  margin: 18px 0 0;
+}
+.consult-note .field > label {
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chart-ink);
+}
+@media (max-width: 480px) {
+  .consult-note-body {
+    padding: 4px 12px 12px;
+  }
+}
+
+/* Students' own options: index cards. */
+.option-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--navy);
+  border-radius: 2px 2px var(--radius) var(--radius);
+  margin: 20px 0;
+  padding: 8px 18px 16px;
+  min-width: 0;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(16, 56, 76, 0.06), 0 3px 10px rgba(16, 56, 76, 0.06);
+}
+.option-card > legend {
+  padding: 2px 10px;
+  margin-left: -4px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--paper);
+  background: var(--navy-dark);
+  border-radius: 3px;
+}
+.option-card .field {
+  margin: 16px 0 0;
+}
+.remove-option {
+  margin-top: 12px;
+  color: var(--error);
+}
+
+.error-summary {
+  border: 2px solid var(--error);
+  background: var(--error-bg);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 16px 0;
+}
+.error-summary h3 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+}
+.error-summary ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.link-button {
+  vertical-align: top;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--navy);
+  text-decoration: underline;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ---------- Actions ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.btn {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: 2px solid var(--navy);
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover {
+  background: var(--navy-dark);
+  border-color: var(--navy-dark);
+}
+.btn.secondary {
+  background: var(--paper);
+  color: var(--navy);
+}
+.btn.secondary:hover {
+  background: var(--tint);
+}
+.start-actions {
+  margin-top: 20px;
+}
+.btn.start {
+  font-size: 1.125rem;
+  padding: 12px 28px;
+}
+
+.status-message {
+  margin: 16px 0 0;
+  font-weight: 600;
+}
+.status-message.ok {
+  color: var(--success);
+}
+.status-message.fail {
+  color: var(--error);
+}
+
+/* ---------- Report preview: the consultation note ---------- */
+
+.report-preview {
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--navy-dark);
+  border-radius: 4px;
+  padding: 16px 24px;
+  margin: 16px 0;
+  max-height: 32rem;
+  overflow: auto;
+  background: var(--paper);
+  box-shadow: inset 0 -12px 12px -12px rgba(16, 56, 76, 0.15);
+}
+.report-preview > h3:first-child {
+  margin-top: 4px;
+}
+.report-preview h3 {
+  margin-top: 24px;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy-dark);
+  border-bottom: 1px solid var(--chart-rule);
+  padding-bottom: 4px;
+}
+.report-preview > h3:first-child {
+  font-size: 1.1875rem;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 0;
+}
+.report-preview .answer {
+  white-space: pre-wrap;
+  margin: 4px 0 12px;
+}
+.report-preview .missing {
+  color: var(--attention);
+  font-style: italic;
+}
+.report-preview dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  padding: 12px 16px;
+  background: var(--chart);
+  border-radius: 4px;
+}
+.report-preview dt {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chart-ink);
+}
+.report-preview dd {
+  margin: 0;
+}
+
+.site-footer {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+.site-footer .link-button {
+  font-size: 0.875rem;
+}
+
+/* ---------- Comfort and accessibility settings ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp,
+  .tag.new,
+  .export-status {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Windows high contrast and other forced-color modes keep every edge visible. */
+@media (forced-colors: active) {
+  .tile,
+  .tile-num,
+  .jacket,
+  .jacket-tab,
+  .sheet,
+  .sheet-band,
+  .notepad,
+  .consult-note,
+  .export-btn,
+  .export-status,
+  .option-card,
+  .progress {
+    border: 1px solid CanvasText;
+  }
+  .progress::before {
+    display: none;
+  }
+  .step[aria-current="page"],
+  .option:has(input:checked) {
+    outline: 2px solid Highlight;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .case-header,
+  .progress,
+  .site-footer,
+  .skip-link,
+  main > :not(.print-target),
+  .print-target > :not(.report-preview) {
+    display: none !important;
+  }
+  .layout {
+    display: block;
+    padding: 0;
+  }
+  main.panel {
+    border: 0;
+    padding: 0;
+    max-width: none;
+    box-shadow: none;
+  }
+  .report-preview {
+    border: 0;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the consultation</a>
+<header class="case-header">
+  <div class="inner">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 4v22M10 27h12M5 9h22M5 9l-4 9M5 9l4 9M27 9l-4 9M27 9l4 9M1 18a4 2.5 0 0 0 8 0M23 18a4 2.5 0 0 0 8 0"/></svg>
+      <div>
+        <p class="eyebrow">ETHOS · Clinical Ethics Committee</p>
+        <h1 class="case-title">Mr. Tull and the Donation Plan (Focus Case)</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="export-btn" id="export-word">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 2h7l4 4v12H5zM12 2v4h4M10 9v6M7.5 12.5 10 15l2.5-2.5"/></svg>
+        Export to Word
+      </button>
+      <a href="../">Back to all cases</a>
+    </div>
+  </div>
+  <p class="export-status" id="export-status" role="status"></p>
+</header>
+<div class="layout">
+  <nav class="progress" id="progress" aria-label="Consultation sections"></nav>
+  <main class="panel" id="main" tabindex="-1"></main>
+</div>
+<footer class="site-footer">
+  <p>Answers stay in this browser unless you export or download them. Using a shared computer? <button type="button" class="link-button" id="clear-saved">Clear my saved answers</button></p>
+</footer>
+<div class="visually-hidden" id="live" aria-live="polite"></div>
+<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"tull-dcd","version":"0.1-draft","title":"Mr. Tull and the Donation Plan (Focus Case)","versionNote":"Draft 0.1. The medical background and the summary of the national policy need checking, and the hospital policy is invented for this case.","start":{"heading":"Mr. Tull and the Donation Plan","lead":"A man with a devastating stroke is on a ventilator. He isn't brain dead, but he will never wake up, and his wife has decided to stop life support. He registered as an organ donor. The organ procurement organization proposes to recover his organs after his heart stops, using a newer technique that restores blood flow to his organs after he is declared dead. His ICU nurse asks the ethics committee a blunt question: if they restart his circulation, was he dead?"},"caseFile":{"heading":"Case file"},"labels":{"worksheet":"The three questions","section":"Question"},"part":null,"outline":[{"id":"q1","number":1,"title":"Will Mr. Tull be dead when his organs are recovered, as the plan stands?","partLabel":null,"partOrder":-1},{"id":"q2","number":2,"title":"Does the answer change when one fact changes?","partLabel":null,"partOrder":-1},{"id":"q3","number":3,"title":"What should the hospital's rule be?","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"q1","title":"Will Mr. Tull be dead when his organs are recovered, as the plan stands?","blocks":[{"type":"items","heading":"The case file","ids":["request","opo-plan","nrp","policies"]},{"type":"prompts","ids":["permanent","dead-donor","first-answer"]}]},{"id":"q2","title":"Does the answer change when one fact changes?","introduction":["Here are five versions of what could happen on Thursday. Take each on its own, against the plan as it stands. For each, keep your first answer or change it."],"blocks":[{"type":"reveal","after":"first-answer","heading":"Five versions of the case","locked":"The five versions open after you write your first answer in Question 1.","blocks":[{"type":"record","heading":"The procedure","rows":[["A","No NRP. After five minutes without circulation, death is declared and organs are recovered with no blood flow restored."],["B","No NRP, and the protocol's wait is two minutes instead of five."],["C","NRP as planned. The vessels to the head are clamped, but the monitoring can't fully confirm that no blood reaches the brain."]]},{"type":"record","heading":"Before and after","rows":[["D","Carla is told, before Thursday, everything in the plan, including that his heart may beat again inside his body. She still says yes."],["E","Carla is told everything and says, \"Then no. Do it the regular way, or not at all.\""]]}]},{"type":"prompts","heading":"Same or changed","intro":"For each version, does your first answer stand or change? One line each.","ids":["version-a","version-b","version-c","version-d","version-e"]},{"type":"prompts","ids":["deciding-fact","truog-miller"]}]},{"id":"q3","title":"What should the hospital's rule be?","introduction":[],"blocks":[{"type":"prompts","ids":["policy","note"]}]}],"items":{"request":{"kind":"record","look":"letter","title":"Request for ethics consultation","bandLabel":"Consultation request","summary":"Ms. Monroe's account, and her question.","source":"Leah Monroe, RN, neuroscience ICU, Tuesday 10:20 a.m.","sections":[{"heading":"Details","rows":[["Patient","Mr. Raymond Tull, 52"],["Condition","Large bleed in the brain six days ago. On a ventilator. He has some brainstem reflexes, coughs when suctioned, and sometimes breathes over the ventilator, so he does not meet the criteria for brain death. The neurologists expect him never to regain awareness."]]},{"heading":"Reason for request","paragraphs":["On Sunday, his wife, Carla, decided to stop the ventilator. She says he told her many times he'd never want to live like this, and I believe her. That decision was made before anyone mentioned donation.","On Monday, the organ procurement coordinator told her Raymond had registered as a donor and explained the plan (item 2). Carla said yes. The plan is to remove the ventilator Thursday in the operating room. If his heart stops within the time allowed, the doctors will wait five minutes, declare him dead, and then a machine will restart blood flow to his chest and abdomen, including his heart, while the arteries to his brain are blocked.","I've cared for him for six days. I'm not against donation. But I don't understand how someone can be declared dead because his circulation stopped, and then have his circulation started again. If that's death, what does \"irreversible\" mean? And Carla doesn't know the details I've just written. She thinks they \"take the organs after he dies.\""]},{"heading":"Question for the committee","paragraphs":["Is this plan consistent with the rule that organ donors must be dead first? What does Carla need to be told before Thursday?"]}],"number":1,"isNew":false},"opo-plan":{"kind":"record","look":"document","title":"Donation plan and authorization summary","bandLabel":"Organ procurement organization","summary":"What the organ procurement organization proposes, and what Carla signed.","source":"Jordan Pike, donation coordinator, regional organ procurement organization","sections":[{"heading":"Plan","rows":[["Authorization","First-person registration (state donor registry, 2019). Spouse informed and supportive."],["Route","Donation after circulatory death, with thoracoabdominal normothermic regional perfusion (TA-NRP)."],["Before withdrawal","Blood thinner (heparin) to keep clots from forming in the organs; tubes placed in the large blood vessels in the groin, under local anesthetic, to connect the perfusion machine later. Both are done for the organs, not for Mr. Tull."],["Withdrawal","In the operating room, by the ICU team, with comfort medicines. The transplant team stays out of the room."],["Death","Declared by the ICU physician after five minutes without circulation, shown by an arterial line."],["After death","The perfusion machine restores warm, oxygen-rich blood to the chest and abdomen. The vessels to the head are clamped first so no blood reaches the brain. The heart may begin beating again inside the body. Organs are assessed and recovered."],["If he does not die within 90 minutes","Donation stops. He returns to the ICU for comfort care until he dies."]]},{"heading":"What the authorization form said","paragraphs":["\"I understand that organ recovery will take place after death is declared, and that medications or procedures may be used to preserve organ function.\""]}],"number":2,"isNew":false},"nrp":{"kind":"background","title":"Donation after circulatory death and regional perfusion","summary":"How DCD works, what the five-minute wait is for, and what NRP adds.","sections":[{"heading":"Donation after circulatory death","paragraphs":["In controlled donation after circulatory death (DCD), a patient who is not brain dead has life support removed after a separate decision that it no longer serves him. When circulation stops, the team waits a set period, commonly five minutes in the United States, to be sure the heart doesn't start again on its own. No one attempts to restart it. Death is then declared, and organs are recovered. Organs are damaged by the time without blood flow, so speed matters."]},{"heading":"Irreversible or permanent","paragraphs":["The law says death is the irreversible stopping of circulation and breathing. After five minutes, a heart could sometimes be restarted with CPR. What DCD relies on is that circulation won't return on its own and that no one will try to restore it, so its loss is permanent. Some argue that permanent is enough; others say the law requires more."]},{"heading":"Normothermic regional perfusion (NRP)","paragraphs":["In TA-NRP, after death is declared, surgeons connect a machine that pumps warm, oxygenated blood through the chest and abdomen. The heart often starts beating again. Before this, they clamp the arteries to the head so that blood cannot reach the brain. Supporters say NRP produces more and healthier organs, and that because brain circulation is blocked, the person remains dead. Critics say that deliberately restoring circulation shows the earlier loss of circulation wasn't irreversible, so the donor wasn't dead under the law when declared."]},{"heading":"Common misunderstandings","items":["That DCD donors are brain dead. They are not; that is why the declaration rests on circulation.","That the transplant team decides when to stop life support. Safeguards require that the decision to withdraw come first and be made by the patient's own team and family.","That NRP is the same everywhere. Hospitals and organ procurement organizations differ, and some hospitals don't allow it."]}],"number":3,"isNew":false},"policies":{"kind":"policy","title":"National rules and the hospital's policy","bandLabel":"Policy and law","summary":"The new national NRP policy, and what this hospital's DCD policy says.","sections":[{"heading":"The national NRP policy (November 2026)","paragraphs":["In November 2026, the national transplant network's board approved a policy on NRP by emergency action, after reviews of how some donations had been handled. It is open for public comment through December 28, 2026, and its first requirements take effect January 7, 2027. Among them:"],"items":["NRP may not begin until five minutes after the heart stops and death has been declared by the hospital's own team.","The NRP team must take every necessary step to prevent blood flow to the brain.","Procedures done before death to prepare for NRP, such as placing tubes in blood vessels, require the consent of the donor or the donor's legal representative (a later phase).","Families must be told that NRP is meant to make the organs more usable, and that there is a potential risk of restoring blood flow to the brain (a later phase)."]},{"heading":"Hospital policy on donation after circulatory death","items":["The decision to withdraw life support must be made and documented before donation is discussed, by the patient or surrogate with the patient's own care team.","The ICU physician who declares death may have no role in organ recovery or transplantation.","The hospital permits NRP when the organ procurement organization follows national policy. (Adopted 2025; under review.)"]}],"number":4,"isNew":false}},"itemOrder":["request","opo-plan","nrp","policies"],"prompts":{"permanent":{"type":"textarea","label":"The law says \"irreversible.\" The plan relies on \"permanent.\" Say what each word means here, and whether Mr. Tull meets each one after five minutes. Is this a disagreement about a fact, or about a word?","shortLabel":"Irreversible or permanent?","required":true,"rows":6,"id":"permanent"},"dead-donor":{"type":"textarea","label":"The dead donor rule has two parts: the donor must be dead, and recovery must not cause his death. Test the plan against each part. Does restoring circulation to the chest, but not the brain, change your answer?","shortLabel":"The dead donor rule","required":true,"rows":6,"id":"dead-donor"},"first-answer":{"type":"textarea","label":"In one or two sentences: should the hospital go ahead with the plan as written on Thursday?","shortLabel":"First answer","required":true,"rows":3,"id":"first-answer"},"version-a":{"type":"text","label":"A: no NRP, five-minute wait","shortLabel":"Version A","required":true,"id":"version-a"},"version-b":{"type":"text","label":"B: no NRP, two-minute wait","shortLabel":"Version B","required":true,"id":"version-b"},"version-c":{"type":"text","label":"C: NRP, brain flow not fully confirmed blocked","shortLabel":"Version C","required":true,"id":"version-c"},"version-d":{"type":"text","label":"D: Carla is told everything and says yes","shortLabel":"Version D","required":true,"id":"version-d"},"version-e":{"type":"text","label":"E: Carla is told everything and says no to NRP","shortLabel":"Version E","required":true,"id":"version-e"},"deciding-fact":{"type":"textarea","label":"Which fact did the work when your answer changed? If nothing changed it, why not?","shortLabel":"The deciding fact","required":true,"id":"deciding-fact"},"truog-miller":{"type":"textarea","label":"Truog and Miller argue that what really protects donors is valid consent and the fact that the donor can't be harmed, not the declaration of death. Under their rule, which versions pass? Under the dead donor rule? Where the two rules give different answers, which would you rather a hospital follow, and why?","shortLabel":"Two rules compared","required":true,"rows":6,"id":"truog-miller"},"policy":{"type":"textarea","label":"Is the rule right? Write one or two sentences of hospital policy on NRP: whether to allow it, and what a family must be told before agreeing. The national policy is open for comment until December 28. If you would change it, say how.","shortLabel":"The policy","required":true,"rows":5,"id":"policy"},"note":{"type":"textarea","label":"Note to Ms. Monroe: what should happen before Thursday, what Carla should be told and by whom, and the one fact that would change your advice.","shortLabel":"Note to Ms. Monroe","required":true,"rows":6,"id":"note"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{},"lists":{},"report":{"title":"Focus case report","heading":"Focus case report: Mr. Tull and the Donation Plan","filename":"tull-dcd-report.html","sections":[{"title":"Note to Ms. Monroe","ids":["note"]},{"title":"Question 1. The plan as it stands","ids":["permanent","dead-donor","first-answer"]},{"title":"Question 2. When one fact changes","ids":["version-a","version-b","version-c","version-d","version-e","deciding-fact","truog-miller"]},{"title":"Question 3. The policy","ids":["policy"]}]}}</script>
+<script>
+/*
+ * ETHOS Word export. Builds a .docx file in the browser from a report model, with
+ * no library and no network: a .docx is a zip of a few XML files, and this writes
+ * them uncompressed. Headings use Word's own Heading styles, so the document has a
+ * navigable structure for screen readers and the LMS.
+ *
+ * window.EthosDocx.build(model) returns a Blob. The model is the one the engine
+ * uses for its report: { title, caseTitle, version, part, team, members, date,
+ * missingCount, sections: [{ title, items: [{ label, answer, note, missing }] }] }.
+ */
+(function () {
+  "use strict";
+
+  // ---------- XML ----------
+
+  // Text from students can hold anything; drop characters XML can't carry.
+  function xml(s) {
+    return String(s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function run(text, props) {
+    return "<w:r>" + (props ? "<w:rPr>" + props + "</w:rPr>" : "") + '<w:t xml:space="preserve">' + xml(text) + "</w:t></w:r>";
+  }
+
+  function para(style, runs) {
+    return "<w:p>" + (style ? '<w:pPr><w:pStyle w:val="' + style + '"/></w:pPr>' : "") + runs + "</w:p>";
+  }
+
+  // One paragraph per line, so the student's line breaks survive.
+  function textParas(text, style, props) {
+    return String(text)
+      .replace(/\r\n?/g, "\n")
+      .split("\n")
+      .map(function (line) {
+        return para(style, line ? run(line, props) : "");
+      })
+      .join("");
+  }
+
+  var NS =
+    'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+
+  function documentXml(m) {
+    var body = [];
+    body.push(para("Letterhead", run("ETHOS · Clinical Ethics Committee")));
+    body.push(para("Title", run(m.title)));
+    var meta = [
+      ["Case", m.caseTitle + " (version " + m.version + ")" + (m.part ? ", " + m.part : "")],
+      ["Team", m.team || "Not given"],
+      ["Members", m.members || "Not given"],
+      ["Exported", m.date],
+    ];
+    meta.forEach(function (row) {
+      body.push(para("Meta", run(row[0] + ": ", "<w:b/>") + run(row[1])));
+    });
+    if (m.missingCount) {
+      body.push(para("Missing", run("Work in progress: " + m.missingCount + " required " + (m.missingCount === 1 ? "answer was" : "answers were") + " not yet written when this was exported.")));
+    }
+    m.sections.forEach(function (sec) {
+      body.push(para("Heading1", run(sec.title)));
+      sec.items.forEach(function (item) {
+        body.push(para("Heading2", run(item.label)));
+        if (item.note) body.push(para("Note", run(item.note)));
+        if (item.answer) body.push(textParas(item.answer, null));
+        else body.push(para("Missing", run(item.missing || "[No response]")));
+      });
+    });
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      "<w:document " +
+      NS +
+      "><w:body>" +
+      body.join("") +
+      '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>' +
+      "</w:body></w:document>"
+    );
+  }
+
+  function style(id, name, pPr, rPr, extra) {
+    return (
+      '<w:style w:type="paragraph" w:styleId="' +
+      id +
+      '"><w:name w:val="' +
+      name +
+      '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>' +
+      (extra || "") +
+      '<w:qFormat/><w:pPr>' +
+      pPr +
+      "</w:pPr><w:rPr>" +
+      rPr +
+      "</w:rPr></w:style>"
+    );
+  }
+
+  function stylesXml() {
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      "<w:docDefaults><w:rPrDefault><w:rPr>" +
+      '<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>' +
+      '<w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-US"/>' +
+      "</w:rPr></w:rPrDefault><w:pPrDefault><w:pPr>" +
+      '<w:spacing w:after="120" w:line="276" w:lineRule="auto"/>' +
+      "</w:pPr></w:pPrDefault></w:docDefaults>" +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
+      style("Letterhead", "Letterhead", '<w:pBdr><w:top w:val="single" w:sz="24" w:space="6" w:color="10384C"/></w:pBdr><w:spacing w:after="60"/>', '<w:b/><w:caps/><w:color w:val="0F6E6E"/><w:spacing w:val="20"/><w:sz w:val="18"/>') +
+      style("Title", "Title", '<w:pBdr><w:bottom w:val="single" w:sz="12" w:space="6" w:color="10384C"/></w:pBdr><w:spacing w:after="240"/>', '<w:b/><w:color w:val="17212B"/><w:sz w:val="40"/>') +
+      style("Heading1", "heading 1", '<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="B9CFD8"/></w:pBdr><w:spacing w:before="360" w:after="120"/><w:outlineLvl w:val="0"/>', '<w:b/><w:caps/><w:color w:val="10384C"/><w:sz w:val="24"/>', '<w:uiPriority w:val="9"/>') +
+      style("Heading2", "heading 2", '<w:keepNext/><w:spacing w:before="200" w:after="60"/><w:outlineLvl w:val="1"/>', '<w:b/><w:color w:val="17212B"/><w:sz w:val="22"/>', '<w:uiPriority w:val="9"/>') +
+      style("Meta", "Report details", '<w:spacing w:after="40"/>', "") +
+      style("Note", "Report note", "", '<w:i/><w:color w:val="4B5563"/><w:sz w:val="20"/>') +
+      style("Missing", "Missing answer", "", '<w:i/><w:color w:val="7A4B00"/>') +
+      "</w:styles>"
+    );
+  }
+
+  function coreXml(m) {
+    var now = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" ' +
+      'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" ' +
+      'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+      "<dc:title>" +
+      xml(m.title + ": " + m.caseTitle) +
+      "</dc:title>" +
+      "<dc:creator>" +
+      xml(m.team || "ETHOS") +
+      "</dc:creator>" +
+      "<dc:language>en-US</dc:language>" +
+      '<dcterms:created xsi:type="dcterms:W3CDTF">' +
+      now +
+      "</dcterms:created>" +
+      '<dcterms:modified xsi:type="dcterms:W3CDTF">' +
+      now +
+      "</dcterms:modified>" +
+      "</cp:coreProperties>"
+    );
+  }
+
+  var CONTENT_TYPES =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+    '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+    '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+    "</Types>";
+
+  var ROOT_RELS =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+    "</Relationships>";
+
+  var DOC_RELS =
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    "</Relationships>";
+
+  // ---------- Zip (stored, no compression) ----------
+
+  var CRC_TABLE = (function () {
+    var t = [];
+    for (var n = 0; n < 256; n++) {
+      var c = n;
+      for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    var c = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function zip(files) {
+    var enc = new TextEncoder();
+    var d = new Date();
+    var time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    var date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    var parts = [];
+    var central = [];
+    var offset = 0;
+
+    function header(size) {
+      var b = new Uint8Array(size);
+      return { bytes: b, view: new DataView(b.buffer) };
+    }
+
+    files.forEach(function (f) {
+      var name = enc.encode(f.name);
+      var data = enc.encode(f.data);
+      var crc = crc32(data);
+      var local = header(30);
+      var v = local.view;
+      v.setUint32(0, 0x04034b50, true);
+      v.setUint16(4, 20, true);
+      v.setUint16(6, 0x0800, true); // UTF-8 names
+      v.setUint16(8, 0, true); // stored
+      v.setUint16(10, time, true);
+      v.setUint16(12, date, true);
+      v.setUint32(14, crc, true);
+      v.setUint32(18, data.length, true);
+      v.setUint32(22, data.length, true);
+      v.setUint16(26, name.length, true);
+      v.setUint16(28, 0, true);
+      parts.push(local.bytes, name, data);
+
+      var cen = header(46);
+      var w = cen.view;
+      w.setUint32(0, 0x02014b50, true);
+      w.setUint16(4, 20, true);
+      w.setUint16(6, 20, true);
+      w.setUint16(8, 0x0800, true);
+      w.setUint16(10, 0, true);
+      w.setUint16(12, time, true);
+      w.setUint16(14, date, true);
+      w.setUint32(16, crc, true);
+      w.setUint32(20, data.length, true);
+      w.setUint32(24, data.length, true);
+      w.setUint16(28, name.length, true);
+      w.setUint32(42, offset, true);
+      central.push(cen.bytes, name);
+      offset += 30 + name.length + data.length;
+    });
+
+    var cdSize = central.reduce(function (n, b) {
+      return n + b.length;
+    }, 0);
+    var end = header(22);
+    var e = end.view;
+    e.setUint32(0, 0x06054b50, true);
+    e.setUint16(8, files.length, true);
+    e.setUint16(10, files.length, true);
+    e.setUint32(12, cdSize, true);
+    e.setUint32(16, offset, true);
+    return parts.concat(central, [end.bytes]);
+  }
+
+  function build(model) {
+    var chunks = zip([
+      { name: "[Content_Types].xml", data: CONTENT_TYPES },
+      { name: "_rels/.rels", data: ROOT_RELS },
+      { name: "word/document.xml", data: documentXml(model) },
+      { name: "word/_rels/document.xml.rels", data: DOC_RELS },
+      { name: "word/styles.xml", data: stylesXml() },
+      { name: "docProps/core.xml", data: coreXml(model) },
+    ]);
+    return new Blob(chunks, { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+
+  window.EthosDocx = { build: build };
+})();
+
+</script>
+<script>
+/*
+ * ETHOS consultation engine.
+ *
+ * Renders one case (or one part of a case) from the JSON in
+ * <script id="ethos-case" type="application/json">. A case has two areas:
+ * a case file of items students open in any order, and a worksheet of
+ * written sections they answer in any order. Case text is always inserted
+ * with textContent, never as HTML. See engine/README.md for the case format.
+ */
+(function () {
+  "use strict";
+
+  var CASE = JSON.parse(document.getElementById("ethos-case").textContent);
+  var PART = CASE.part; // the part this file contains, or null for a single-file case
+  var ITEMS = CASE.items;
+  var ITEM_ORDER = CASE.itemOrder;
+  var SECTIONS = CASE.worksheet;
+  var PROMPTS = CASE.prompts;
+  var STORAGE_KEY = "ethos:" + CASE.id + ":schema" + CASE.schemaVersion;
+  var POSITION = PART ? PART.id : "single";
+
+  var KINDS = [
+    { id: "record", heading: "Records and documents", label: "Record", look: "chart" },
+    { id: "person", heading: "People involved", label: "Person", look: "interview" },
+    { id: "background", heading: "Medical background", label: "Medical background", look: "reference" },
+    { id: "policy", heading: "Policies, codes and law", label: "Policy", look: "document", band: "Policy, code, or law" },
+  ];
+  // The band at the top of each item's sheet. A case can set an item's "look".
+  var LOOKS = {
+    chart: "Clinical record",
+    interview: "Interview",
+    reference: "Plain-language reference",
+    document: "Document",
+    letter: "Correspondence",
+  };
+  function kind(id) {
+    for (var i = 0; i < KINDS.length; i++) if (KINDS[i].id === id) return KINDS[i];
+    return KINDS[0];
+  }
+
+  // An item with revealAfter stays out of the case file until that prompt has an answer.
+  function released(id) {
+    var after = ITEMS[id].revealAfter;
+    return !after || !!String(value(after)).trim();
+  }
+  function shownItems() {
+    return ITEM_ORDER.filter(released);
+  }
+  function isFresh(id) {
+    return !!(ITEMS[id].isNew || ITEMS[id].revealAfter);
+  }
+
+  // Every case-file item gets a notes field unless the case turns it off.
+  ITEM_ORDER.forEach(function (id) {
+    var it = ITEMS[id];
+    var nid = "notes." + id;
+    if (it.noteField !== false && !PROMPTS[nid]) {
+      PROMPTS[nid] = { id: nid, type: "textarea", label: it.noteLabel || "Your notes on this item", shortLabel: it.number + ". " + it.title, rows: 4 };
+    }
+  });
+
+  var main = document.getElementById("main");
+  var nav = document.getElementById("progress");
+  var liveRegion = document.getElementById("live");
+
+  // ---------- State ----------
+
+  var storageOK = true;
+  var state = load();
+  // Answers are keyed by stable prompt IDs. If the case version changed, keep them but say so.
+  var versionNotice = null;
+  if (state.caseVersion !== CASE.version) {
+    if (Object.keys(state.responses).length) versionNotice = state.caseVersion;
+    state.caseVersion = CASE.version;
+  }
+
+  function freshState() {
+    return {
+      schemaVersion: CASE.schemaVersion,
+      caseId: CASE.id,
+      caseVersion: CASE.version,
+      responses: {},
+      opened: {},
+      lists: {},
+      restated: {},
+      position: {},
+      updated: null,
+    };
+  }
+
+  function load() {
+    var raw = null;
+    try {
+      raw = window.localStorage.getItem(STORAGE_KEY);
+    } catch (e) {
+      storageOK = false;
+    }
+    if (!raw) return freshState();
+    try {
+      var saved = JSON.parse(raw);
+      if (saved && saved.caseId === CASE.id && saved.schemaVersion === CASE.schemaVersion) {
+        var s = freshState();
+        Object.keys(s).forEach(function (k) {
+          if (saved[k] !== undefined) s[k] = saved[k];
+        });
+        return s;
+      }
+    } catch (e) {
+      /* fall through to a fresh state */
+    }
+    return freshState();
+  }
+
+  function save() {
+    state.updated = new Date().toISOString();
+    if (!storageOK) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      storageOK = false;
+      renderNav();
+    }
+  }
+
+  function clearSaved() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {
+      /* nothing saved */
+    }
+    state = freshState();
+  }
+
+  function value(id) {
+    var v = state.responses[id];
+    return typeof v === "string" ? v : "";
+  }
+
+  // ---------- Student-written options ----------
+  // An "options" block lets students list their own options. Each option gets a
+  // name field and the block's fields (for example consequences, arguments for
+  // and against), registered as ordinary prompts with ids "<block>.<uid>.<key>".
+
+  var OPTION_BLOCKS = {};
+  Object.keys(CASE.lists || {}).forEach(function (bid) {
+    OPTION_BLOCKS[bid] = { block: CASE.lists[bid], section: null };
+  });
+  SECTIONS.forEach(function (s) {
+    s.blocks.forEach(function (b) {
+      if (b.type === "options") OPTION_BLOCKS[b.id] = { block: b, section: s };
+    });
+  });
+
+  function listIds(blockId) {
+    var l = state.lists[blockId];
+    return Array.isArray(l) ? l : [];
+  }
+
+  function optionName(blockId, uid) {
+    return value(blockId + "." + uid + ".name").trim();
+  }
+
+  function namedOptions(blockId) {
+    return listIds(blockId).filter(function (uid) {
+      return optionName(blockId, uid);
+    });
+  }
+
+  function newUid() {
+    return "o" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+  }
+
+  function syncOptionPrompts() {
+    Object.keys(OPTION_BLOCKS).forEach(function (bid) {
+      var b = OPTION_BLOCKS[bid].block;
+      var ids = listIds(bid).slice();
+      // Every list in this part starts with the minimum number of empty options.
+      if (OPTION_BLOCKS[bid].section) {
+        while (ids.length < (b.min || 2)) ids.push(newUid());
+        state.lists[bid] = ids;
+      }
+      ids.forEach(function (uid, n) {
+        var label = "Option " + (n + 1);
+        var nameId = bid + "." + uid + ".name";
+        PROMPTS[nameId] = {
+          id: nameId,
+          type: "text",
+          label: b.nameLabel || "Name this option",
+          help: b.nameHelp || "A course of action someone in the case could take, in a few words.",
+          shortLabel: label + ": name",
+          required: true,
+        };
+        (b.allFields || b.fields || []).forEach(function (f) {
+          var fid = bid + "." + uid + "." + f.key;
+          PROMPTS[fid] = { id: fid, type: "textarea", label: f.label, help: f.help, rows: f.rows || 3, shortLabel: (optionName(bid, uid) || label) + ": " + f.label, required: f.required !== false };
+        });
+      });
+    });
+  }
+
+  syncOptionPrompts();
+
+  // ---------- DOM helpers ----------
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        var v = attrs[k];
+        if (v === null || v === undefined || v === false) return;
+        if (k === "text") node.textContent = v;
+        else if (k === "className") node.className = v;
+        else if (k.slice(0, 2) === "on") node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? "" : v);
+      });
+    }
+    (children || []).forEach(function (c) {
+      if (c === null || c === undefined) return;
+      node.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+    });
+    return node;
+  }
+
+  function paragraphs(list, className) {
+    return (list || []).map(function (t) {
+      return el("p", { text: t, className: className });
+    });
+  }
+
+  function bullets(list) {
+    return el(
+      "ul",
+      null,
+      list.map(function (t) {
+        return el("li", { text: t });
+      })
+    );
+  }
+
+  function recordTable(rows) {
+    return el("table", { className: "record" }, [
+      el(
+        "tbody",
+        null,
+        rows.map(function (r) {
+          return el("tr", null, [el("th", { scope: "row", text: r[0] }), el("td", { text: r[1] })]);
+        })
+      ),
+    ]);
+  }
+
+  function announce(msg) {
+    liveRegion.textContent = "";
+    window.setTimeout(function () {
+      liveRegion.textContent = msg;
+    }, 50);
+  }
+
+  var uid = 0;
+  function disclosure(title, bodyNodes, headingTag) {
+    var id = "disc-" + ++uid;
+    var body = el("div", { className: "disclosure-body", id: id, hidden: true }, bodyNodes);
+    var btn = el("button", {
+      type: "button",
+      className: "disclosure-toggle",
+      "aria-expanded": "false",
+      "aria-controls": id,
+      text: title,
+      onclick: function () {
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", String(open));
+        body.hidden = !open;
+      },
+    });
+    return el("div", { className: "disclosure" }, [el(headingTag || "h5", null, [btn]), body]);
+  }
+
+  // ---------- Worksheet logic ----------
+
+  function sectionIndex(id) {
+    for (var i = 0; i < SECTIONS.length; i++) if (SECTIONS[i].id === id) return i;
+    return -1;
+  }
+
+  function outlineNumber(id) {
+    for (var i = 0; i < CASE.outline.length; i++) if (CASE.outline[i].id === id) return CASE.outline[i].number;
+    return 0;
+  }
+
+  // When the case file is one of the numbered steps (caseFile.step), the steps are
+  // the worksheet sections plus the case file.
+  var FILE_STEP = (CASE.caseFile && CASE.caseFile.step) || null;
+  var STEP_COUNT = Math.max.apply(
+    null,
+    [FILE_STEP || 0].concat(
+      CASE.outline.map(function (o) {
+        return o.number;
+      })
+    )
+  );
+
+  // Names for the worksheet and its sections. A case that follows the five questions
+  // sets labels: { worksheet: "The five questions", section: "Question" }.
+  var LABELS = CASE.labels || {};
+  var SECTION_NOUN = LABELS.section || (FILE_STEP ? "Step" : null);
+  var WORKSHEET_NAME = LABELS.worksheet || (FILE_STEP ? "Steps" : "Worksheet");
+
+  function sectionName(id) {
+    return SECTION_NOUN ? SECTION_NOUN + " " + outlineNumber(id) : null;
+  }
+
+  function isRequired(p) {
+    if (p.requiredIf) return value(p.requiredIf.prompt) === p.requiredIf.equals;
+    return !!p.required;
+  }
+
+  // Prompts a section asks for, including restatements of earlier-part answers
+  // that this browser does not have.
+  function sectionPrompts(section) {
+    var ids = [];
+    section.blocks.forEach(function (b) {
+      if (b.type === "prompts" || b.type === "consultNote") ids = ids.concat(b.ids);
+      if (b.type === "options") {
+        listIds(b.id).forEach(function (uid) {
+          ids.push(b.id + "." + uid + ".name");
+          (b.fields || []).forEach(function (f) {
+            ids.push(b.id + "." + uid + "." + f.key);
+          });
+        });
+      }
+      if (b.type === "optionFields") {
+        namedOptions(b.list).forEach(function (uid) {
+          b.fields.forEach(function (f) {
+            ids.push(b.list + "." + uid + "." + f.key);
+          });
+        });
+      }
+      if (b.type === "carryForward") {
+        b.ids.forEach(function (id) {
+          if (!value(id) || state.restated[id]) ids.push(id);
+        });
+      }
+    });
+    return ids;
+  }
+
+  function missingIn(section) {
+    return sectionPrompts(section).filter(function (id) {
+      var p = PROMPTS[id];
+      return p && isRequired(p) && !value(id).trim();
+    });
+  }
+
+  function sectionStatus(section) {
+    var ids = sectionPrompts(section);
+    if (!ids.length) {
+      // A step that works from the option list has nothing to show until options are named.
+      var needsOptions = section.blocks.some(function (b) {
+        return b.type === "optionFields";
+      });
+      return needsOptions ? "Not started" : null;
+    }
+    var answered = ids.some(function (id) {
+      return value(id).trim();
+    });
+    if (!missingIn(section).length && answered) return "Complete";
+    return answered ? "In progress" : "Not started";
+  }
+
+  function allMissing() {
+    var out = [];
+    SECTIONS.forEach(function (s) {
+      missingIn(s).forEach(function (id) {
+        out.push({ section: s, id: id });
+      });
+    });
+    return out;
+  }
+
+  function sectionWithPrompt(promptId) {
+    for (var i = 0; i < SECTIONS.length; i++) {
+      if (sectionPrompts(SECTIONS[i]).indexOf(promptId) !== -1) return SECTIONS[i];
+    }
+    return null;
+  }
+
+  // ---------- Views ----------
+
+  function currentView() {
+    return state.position[POSITION] || "start";
+  }
+
+  function go(view, focusTarget) {
+    trackReturn(currentView(), view);
+    state.position[POSITION] = view;
+    // Remember the last place worked on, for "Continue where you left off".
+    if (view !== "start") state.position[POSITION + ":last"] = view;
+    save();
+    render();
+    var target = focusTarget || main.querySelector("h2");
+    if (target) {
+      if (!focusTarget) target.setAttribute("tabindex", "-1");
+      target.focus();
+      if (focusTarget) target.scrollIntoView({ block: "center" });
+      else window.scrollTo(0, 0);
+    }
+  }
+
+  // Leaving a worksheet step for the case file remembers the step and the last field
+  // written in, so the case file can offer a way straight back to it.
+  var RETURN_KEY = POSITION + ":return";
+  var lastField = null;
+  var returnField = null;
+
+  main.addEventListener("focusin", function (e) {
+    var t = e.target;
+    if (currentView().indexOf("ws:") === 0 && t.id && (t.tagName === "TEXTAREA" || t.tagName === "INPUT")) lastField = t.id;
+  });
+
+  function inCaseFile(view) {
+    return view === "file" || view.indexOf("item:") === 0;
+  }
+
+  function trackReturn(from, to) {
+    if (from.indexOf("ws:") === 0 && inCaseFile(to)) {
+      state.position[RETURN_KEY] = from;
+      returnField = lastField;
+    } else if (!inCaseFile(to)) {
+      delete state.position[RETURN_KEY];
+    }
+    if (from !== to) lastField = null;
+  }
+
+  function returnButton(className) {
+    var view = state.position[RETURN_KEY];
+    var i = view ? sectionIndex(view.slice(3)) : -1;
+    if (i === -1) return null;
+    var section = SECTIONS[i];
+    return el("button", {
+      type: "button",
+      className: className,
+      text: "Return to " + (SECTION_NOUN ? sectionName(section.id) + ": " : "") + section.title,
+      onclick: function () {
+        var id = returnField;
+        go(view);
+        var field = id && document.getElementById(id);
+        if (field) {
+          field.focus();
+          field.scrollIntoView({ block: "center" });
+        }
+      },
+    });
+  }
+
+  function goToPrompt(section, promptId) {
+    go("ws:" + section.id);
+    var field = main.querySelector('.field[data-prompt="' + promptId + '"]');
+    if (!field) return;
+    field.hidden = false;
+    fieldError(field, "This answer is required.");
+    var target = document.getElementById(domId(promptId));
+    if (target && target.tagName === "FIELDSET") target = target.querySelector("input") || target;
+    if (target) {
+      target.focus();
+      target.scrollIntoView({ block: "center" });
+    }
+  }
+
+  // ---------- Navigation column ----------
+
+  function navButton(view, number, title, status, current, extraClass) {
+    var label = [];
+    label.push(el("span", { className: "num", text: number, "aria-hidden": "true" }));
+    label.push(el("span", null, [title, status ? el("span", { className: "status", text: status }) : null]));
+    return el(
+      "button",
+      {
+        type: "button",
+        className: "step" + (extraClass ? " " + extraClass : ""),
+        "aria-current": current ? "page" : null,
+        onclick: function () {
+          go(view);
+        },
+      },
+      label
+    );
+  }
+
+  function renderNav() {
+    nav.textContent = "";
+    var view = currentView();
+    nav.appendChild(el("h2", { text: "Consultation" }));
+
+    var openedCount = shownItems().filter(function (id) {
+      return state.opened[id];
+    }).length;
+    var cf = CASE.caseFile || {};
+    function fileButton(number) {
+      return navButton("file", number, cf.navLabel || "Case file", openedCount + " of " + shownItems().length + " items opened", view === "file" || view.indexOf("item:") === 0);
+    }
+    var top = el("ul", null, [el("li", null, [navButton("start", "•", "Overview", null, view === "start")])]);
+    if (!FILE_STEP) top.appendChild(el("li", null, [fileButton("•")]));
+    nav.appendChild(top);
+
+    nav.appendChild(el("h3", { text: WORKSHEET_NAME }));
+    var list = el("ol");
+    var fileShown = false;
+    CASE.outline.forEach(function (o) {
+      if (FILE_STEP && !fileShown && o.number > FILE_STEP) {
+        list.appendChild(el("li", null, [fileButton(String(FILE_STEP))]));
+        fileShown = true;
+      }
+      var i = sectionIndex(o.id);
+      var node;
+      if (i === -1) {
+        var status = PART && o.partOrder < PART.order ? "Done in " + o.partLabel : o.partLabel + ": opens separately";
+        node = el("div", { className: "step locked" }, [
+          el("span", { className: "num", text: String(o.number), "aria-hidden": "true" }),
+          el("span", null, [o.title, el("span", { className: "status", text: status })]),
+        ]);
+      } else {
+        var st = sectionStatus(SECTIONS[i]);
+        node = navButton("ws:" + o.id, String(o.number), o.title, st, view === "ws:" + o.id, st === "Complete" ? "done" : null);
+      }
+      list.appendChild(el("li", null, [node]));
+    });
+    if (FILE_STEP && !fileShown) list.appendChild(el("li", null, [fileButton(String(FILE_STEP))]));
+    nav.appendChild(list);
+
+    var missing = allMissing().length;
+    var reportTitle = PART && !PART.last ? "Save your " + PART.label + " record" : "Report";
+    nav.appendChild(
+      el("ul", { className: "nav-report" }, [
+        el("li", null, [
+          navButton(
+            "report",
+            "•",
+            reportTitle,
+            missing ? missing + " required " + (missing === 1 ? "answer" : "answers") + " missing" : "Ready to download",
+            view === "report"
+          ),
+        ]),
+      ])
+    );
+    nav.appendChild(
+      el("p", {
+        className: "save-note",
+        text: storageOK
+          ? "Your answers are saved in this browser on this device as you type."
+          : "This browser is not saving your answers. Do not reload the page, and download your record before you leave.",
+      })
+    );
+  }
+
+  // ---------- Case file ----------
+
+  function tile(id) {
+    var it = ITEMS[id];
+    var read = !!state.opened[id];
+    var meta = kind(it.kind).label + (it.role ? " · " + it.role : "");
+    return el("li", null, [
+      el(
+        "button",
+        {
+          type: "button",
+          className: "tile tile-" + it.kind + (read ? " read" : ""),
+          onclick: function () {
+            go("item:" + id);
+          },
+        },
+        [
+          el("span", { className: "tile-num", text: "No. " + it.number, "aria-hidden": "true" }),
+          el("span", { className: "tile-body" }, [
+            el("span", { className: "tile-kind", text: meta }),
+            el("span", { className: "tile-title" }, [el("span", { className: "visually-hidden", text: "Item " + it.number + ": " }), it.title]),
+            it.summary ? el("span", { className: "tile-summary", text: it.summary }) : null,
+            el("span", { className: "tile-status" }, [
+              isFresh(id) ? el("span", { className: "tag new", text: "New" }) : null,
+              el("span", { text: read ? "Opened" : "Not opened yet" }),
+            ]),
+          ]),
+        ]
+      ),
+    ]);
+  }
+
+  function tileList(ids) {
+    return el("ul", { className: "tiles" }, ids.map(tile));
+  }
+
+  function renderFile() {
+    var cf = CASE.caseFile || {};
+    main.appendChild(el("p", { className: "stage-label", text: FILE_STEP ? "Step " + FILE_STEP + " of " + STEP_COUNT : "Case file" }));
+    main.appendChild(el("h2", { text: cf.heading || "Case file" }));
+    paragraphs(cf.intro || [], "lead").forEach(function (n) {
+      main.appendChild(n);
+    });
+    var shown = shownItems();
+    var fresh = shown.filter(isFresh);
+    var partFresh = shown.some(function (id) {
+      return ITEMS[id].isNew;
+    });
+    if (fresh.length) {
+      main.appendChild(el("h3", { text: partFresh ? "New in " + (PART ? PART.label : "this part") : "New in the case file" }));
+      main.appendChild(tileList(fresh));
+    }
+    KINDS.forEach(function (k) {
+      var ids = shown.filter(function (id) {
+        return ITEMS[id].kind === k.id && !isFresh(id);
+      });
+      if (!ids.length) return;
+      main.appendChild(el("h3", { text: (partFresh ? "Earlier: " : "") + k.heading }));
+      main.appendChild(tileList(ids));
+    });
+    main.appendChild(
+      el("div", { className: "actions" }, [
+        returnButton("btn") ||
+          el("button", {
+            type: "button",
+            className: "btn",
+            text: LABELS.worksheet ? "Go to " + LABELS.worksheet.charAt(0).toLowerCase() + LABELS.worksheet.slice(1) : "Go to the worksheet",
+            onclick: function () {
+              go("ws:" + firstOpenSection().id);
+            },
+          }),
+      ])
+    );
+  }
+
+  function firstOpenSection() {
+    for (var i = 0; i < SECTIONS.length; i++) if (sectionStatus(SECTIONS[i]) !== "Complete") return SECTIONS[i];
+    return SECTIONS[0];
+  }
+
+  function initials(name) {
+    return name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(function (w) {
+        return w.charAt(0).toUpperCase();
+      })
+      .join("");
+  }
+
+  // Label/value rows. On a chart they read as the fields at the top of a record.
+  function chartFields(rows) {
+    return el(
+      "dl",
+      { className: "chart-fields" },
+      rows.map(function (r) {
+        return el("div", null, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
+      })
+    );
+  }
+
+  function renderItem(id) {
+    var it = ITEMS[id];
+    if (!released(id)) {
+      var where = sectionWithPrompt(it.revealAfter);
+      main.appendChild(el("p", { className: "stage-label", text: "Case file" }));
+      main.appendChild(el("h2", { text: "Not in the case file yet" }));
+      main.appendChild(
+        el("div", { className: "callout" }, [
+          el("p", { text: "This item arrives after you answer “" + (PROMPTS[it.revealAfter].shortLabel || PROMPTS[it.revealAfter].label) + "”" + (where ? " in “" + where.title + "”." : ".") }),
+        ])
+      );
+      main.appendChild(
+        el("div", { className: "actions" }, [
+          el("button", {
+            type: "button",
+            className: "btn",
+            text: "Back to the case file",
+            onclick: function () {
+              go("file");
+            },
+          }),
+        ])
+      );
+      return;
+    }
+    var k = kind(it.kind);
+    var look = LOOKS[it.look] ? it.look : k.look;
+    main.appendChild(el("p", { className: "stage-label", text: "Case file · Item " + it.number + " · " + k.label + (it.isNew ? " · New" : "") }));
+
+    var head = el("header", { className: "sheet-head" }, [
+      el("p", { className: "sheet-band" }, [el("span", { text: it.bandLabel || (look === k.look && k.band) || LOOKS[look] }), el("span", { text: "Item " + it.number })]),
+    ]);
+    var titleRow = el("div", { className: "sheet-title" }, [
+      it.kind === "person" ? el("span", { className: "avatar", text: initials(it.title), "aria-hidden": "true" }) : null,
+      el("div", null, [el("h2", { text: it.title }), it.role ? el("p", { className: "role", text: it.role }) : null, it.source ? el("p", { className: "source", text: it.source }) : null]),
+    ]);
+    head.appendChild(titleRow);
+
+    var body = el("div", { className: "sheet-body" });
+    paragraphs(it.introduction, "lead").forEach(function (n) {
+      body.appendChild(n);
+    });
+    (it.sections || []).forEach(function (sec) {
+      var nodes = [sec.heading ? el("h3", { text: sec.heading }) : null].concat(paragraphs(sec.paragraphs));
+      if (sec.items) nodes.push(bullets(sec.items));
+      if (sec.rows) nodes.push(look === "chart" ? chartFields(sec.rows) : recordTable(sec.rows));
+      if (sec.quote) nodes.push(el("blockquote", null, paragraphs(sec.quote).concat(sec.quoteSource ? [el("p", { className: "source", text: sec.quoteSource })] : [])));
+      body.appendChild(el("section", null, nodes));
+    });
+    if (it.questions && it.questions.length) {
+      body.appendChild(el("h3", { text: it.questionsHeading || "Questions you can ask" }));
+      body.appendChild(
+        el(
+          "div",
+          { className: "transcript" },
+          it.questions.map(function (q) {
+            return disclosure(q.question, paragraphs(q.answer), "h4");
+          })
+        )
+      );
+    }
+    main.appendChild(el("article", { className: "sheet sheet-" + look }, [head, body]));
+    if (PROMPTS["notes." + id]) main.appendChild(el("div", { className: "notepad" }, [renderPrompt("notes." + id)]));
+
+    var order = shownItems();
+    var nextId = order[order.indexOf(id) + 1];
+    var back = returnButton("btn");
+    var buttons = [
+      back,
+      el("button", {
+        type: "button",
+        className: back ? "btn secondary" : "btn",
+        text: "Back to the case file",
+        onclick: function () {
+          go("file");
+        },
+      }),
+    ];
+    if (nextId) {
+      buttons.push(
+        el("button", {
+          type: "button",
+          className: "btn secondary",
+          text: "Next item: " + ITEMS[nextId].number + ". " + ITEMS[nextId].title,
+          onclick: function () {
+            go("item:" + nextId);
+          },
+        })
+      );
+    }
+    main.appendChild(el("div", { className: "actions" }, buttons));
+  }
+
+  // ---------- Worksheet blocks ----------
+
+  function renderBlock(block) {
+    switch (block.type) {
+      case "text":
+        return el("section", null, [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.paragraphs)));
+      case "callout":
+        return el(
+          "div",
+          { className: "callout" + (block.tone === "attention" ? " attention" : "") },
+          [block.label ? el("p", { className: "callout-label", text: block.label }) : null].concat(paragraphs(block.paragraphs))
+        );
+      case "list":
+        return el("section", null, [block.heading ? el("h3", { text: block.heading }) : null, block.intro ? el("p", { text: block.intro }) : null, el(block.ordered ? "ol" : "ul", null, block.items.map(function (t) {
+          return el("li", { text: t });
+        }))]);
+      case "quote":
+        return el("section", null, [
+          block.heading ? el("h3", { text: block.heading }) : null,
+          el("blockquote", null, paragraphs(block.paragraphs).concat(block.source ? [el("p", { className: "source", text: block.source })] : [])),
+        ]);
+      case "record":
+        return el("section", null, [block.heading ? el("h3", { text: block.heading }) : null, block.intro ? el("p", { text: block.intro }) : null, recordTable(block.rows)]);
+      case "items":
+        return el("section", null, [block.heading ? el("h3", { text: block.heading }) : null, block.intro ? el("p", { text: block.intro }) : null, tileList(block.ids)]);
+      case "concepts":
+        return el("section", null, [
+          el("h3", { text: block.heading }),
+          block.intro ? el("p", { text: block.intro }) : null,
+          el(
+            "div",
+            null,
+            block.items.map(function (c) {
+              return disclosure(c.title, paragraphs(c.paragraphs), "h4");
+            })
+          ),
+        ]);
+      case "prompts":
+        return el(
+          "section",
+          null,
+          [block.heading ? el("h3", { text: block.heading }) : null, block.intro ? el("p", { text: block.intro }) : null].concat(
+            block.ids.map(function (id) {
+              return renderPrompt(id);
+            })
+          )
+        );
+      case "carryForward":
+        return renderCarryForward(block);
+      case "trajectory":
+        return renderTrajectory(block);
+      case "reveal":
+        return trackReveal(block);
+      case "options":
+        return renderOptions(block);
+      case "optionFields":
+        return renderOptionFields(block);
+      case "consultNote":
+        return renderConsultNote(block);
+      default:
+        return null;
+    }
+  }
+
+  function describeAnswer(id) {
+    var p = PROMPTS[id];
+    var v = value(id);
+    if (!v) return "";
+    if (p.type === "choice") {
+      var opt = optionById(p, v);
+      return opt ? opt.title : v;
+    }
+    if (p.type === "listChoice") return optionName(p.list, v) || "[An option that was later removed or left unnamed]";
+    return v;
+  }
+
+  function optionById(p, optId) {
+    var opts = CASE.optionSets[p.options] || [];
+    for (var i = 0; i < opts.length; i++) if (opts[i].id === optId) return opts[i];
+    return null;
+  }
+
+  function renderCarryForward(block) {
+    var anyMissing = block.ids.some(function (id) {
+      return !value(id) || state.restated[id];
+    });
+    var nodes = [el("h3", { text: block.heading })];
+    if (anyMissing) {
+      nodes.push(
+        el("div", { className: "callout attention" }, [
+          el("p", { className: "callout-label", text: "Your earlier answers are not on this device" }),
+          el("p", { text: block.missingText }),
+        ])
+      );
+    } else if (block.intro) {
+      nodes.push(el("p", { text: block.intro }));
+    }
+    block.ids.forEach(function (id) {
+      if (!value(id) || state.restated[id]) {
+        nodes.push(renderPrompt(id, { restating: true }));
+      } else {
+        nodes.push(el("div", { className: "field" }, [el("p", { className: "help", text: PROMPTS[id].label }), el("p", { className: "readonly-answer", text: describeAnswer(id) })]));
+      }
+    });
+    return el("section", null, nodes);
+  }
+
+  function renderTrajectory(block) {
+    var nodes = [el("h3", { text: block.heading }), block.intro ? el("p", { text: block.intro }) : null];
+    block.steps.forEach(function (step) {
+      nodes.push(el("h4", { text: step.label }));
+      step.ids.forEach(function (id) {
+        var v = describeAnswer(id);
+        nodes.push(el("p", { className: "help", text: PROMPTS[id].shortLabel || PROMPTS[id].label }));
+        nodes.push(el("p", { className: "readonly-answer", text: v || "No response recorded." }));
+      });
+    });
+    return el("section", null, nodes);
+  }
+
+  // A reveal block shows its content only once the prompt named by "after" has an answer,
+  // for a staged reveal such as a new fact or what happened.
+  var shownReveals = [];
+
+  function revealOpen(block) {
+    return !!String(value(block.after)).trim();
+  }
+
+  function renderReveal(block) {
+    var nodes = [block.heading ? el("h3", { text: block.heading }) : null];
+    if (!revealOpen(block)) {
+      var p = PROMPTS[block.after];
+      nodes.push(
+        el("div", { className: "callout" }, [
+          el("p", { text: block.locked || "This opens after you answer “" + (p.shortLabel || p.label) + "”." }),
+        ])
+      );
+      return el("section", { className: "reveal" }, nodes);
+    }
+    block.blocks.forEach(function (b) {
+      nodes.push(renderBlock(b));
+    });
+    return el("section", { className: "reveal" }, nodes);
+  }
+
+  function trackReveal(block) {
+    var node = renderReveal(block);
+    shownReveals.push({ block: block, node: node, open: revealOpen(block) });
+    return node;
+  }
+
+  // Called on every change, so it redraws only when a reveal opens or closes.
+  function refreshReveals(promptId) {
+    var changed = false;
+    shownReveals.forEach(function (entry) {
+      if (entry.block.after !== promptId) return;
+      var open = revealOpen(entry.block);
+      if (open === entry.open) return;
+      var fresh = renderReveal(entry.block);
+      entry.node.replaceWith(fresh);
+      entry.node = fresh;
+      entry.open = open;
+      changed = true;
+      if (open) announce("New material is open below: " + (entry.block.heading || "more of the case") + ".");
+    });
+    ITEM_ORDER.forEach(function (id) {
+      if (ITEMS[id].revealAfter !== promptId) return;
+      var key = "reveal:" + id;
+      var open = released(id);
+      if (open && !revealAnnounced[key]) announce("Item " + ITEMS[id].number + ", " + ITEMS[id].title + ", is now in the case file.");
+      revealAnnounced[key] = open;
+    });
+    return changed;
+  }
+  var revealAnnounced = {};
+
+  // The note the committee leaves in the chart for the clinician who asked.
+  function noteFrom(block) {
+    var team = value("team.name").trim();
+    return (block.from || "Clinical Ethics Committee") + (team ? " · " + team : "");
+  }
+
+  function renderConsultNote(block) {
+    var nodes = [el("h3", { text: block.heading || "Write the consult note" })];
+    paragraphs(
+      block.intro || [
+        "Write the note the committee would leave in the chart for " +
+          (block.to || "the clinician who asked for this consultation") +
+          ". Keep it short and plain, so they can act on it.",
+      ]
+    ).forEach(function (n) {
+      nodes.push(n);
+    });
+    var head = el("dl", { className: "chart-fields note-head" }, [
+      el("div", null, [el("dt", { text: "To" }), el("dd", { text: block.to || "Requesting clinician" })]),
+      el("div", null, [el("dt", { text: "From" }), el("dd", { text: noteFrom(block) })]),
+      el("div", null, [el("dt", { text: "Re" }), el("dd", { text: block.re })]),
+      el("div", null, [el("dt", { text: "Date" }), el("dd", { text: new Date().toLocaleDateString() })]),
+    ]);
+    var body = el("div", { className: "consult-note-body" }, [head]);
+    block.ids.forEach(function (id) {
+      body.appendChild(renderPrompt(id));
+    });
+    var note = el("section", { className: "consult-note", "aria-label": "Ethics consultation note" }, [
+      el("p", { className: "sheet-band" }, [el("span", { text: "Ethics consultation note" }), el("span", { text: "For the chart" })]),
+      body,
+    ]);
+    nodes.push(note);
+    return el("section", null, nodes);
+  }
+
+  function addOption(block) {
+    var uid = newUid();
+    state.lists[block.id] = listIds(block.id).concat([uid]);
+    syncOptionPrompts();
+    save();
+    render();
+    var input = document.getElementById(domId(block.id + "." + uid + ".name"));
+    if (input) {
+      input.focus();
+      input.scrollIntoView({ block: "center" });
+    }
+    announce("Option " + listIds(block.id).length + " added.");
+  }
+
+  function removeOption(block, uid, n) {
+    var keys = ["name"].concat(
+      (block.allFields || block.fields || []).map(function (f) {
+        return f.key;
+      })
+    );
+    var written = keys.some(function (k) {
+      return value(block.id + "." + uid + "." + k).trim();
+    });
+    var name = optionName(block.id, uid);
+    if (written && !window.confirm("Remove option " + (n + 1) + (name ? " (“" + name + "”)" : "") + " and everything written for it? This cannot be undone.")) return;
+    keys.forEach(function (k) {
+      delete state.responses[block.id + "." + uid + "." + k];
+      delete PROMPTS[block.id + "." + uid + "." + k];
+    });
+    state.lists[block.id] = listIds(block.id).filter(function (x) {
+      return x !== uid;
+    });
+    // A choice of the removed option no longer stands.
+    Object.keys(PROMPTS).forEach(function (pid) {
+      var p = PROMPTS[pid];
+      if (p.type === "listChoice" && p.list === block.id && value(pid) === uid) delete state.responses[pid];
+    });
+    syncOptionPrompts();
+    save();
+    render();
+    var add = main.querySelector(".add-option");
+    if (add) add.focus();
+    announce("Option removed.");
+  }
+
+  // ---------- Prompts ----------
+
+  function fieldError(field, message) {
+    var errId = domId(field.getAttribute("data-prompt")) + "-error";
+    var existing = document.getElementById(errId);
+    if (message) {
+      field.classList.add("invalid");
+      if (!existing) {
+        existing = el("p", { className: "field-error", id: errId });
+        var anchor = field.querySelector("label, legend");
+        anchor.parentNode.insertBefore(existing, anchor.nextSibling);
+      }
+      existing.textContent = message;
+    } else {
+      field.classList.remove("invalid");
+      if (existing) existing.remove();
+    }
+    var input = field.querySelector("textarea, input[type=text], fieldset");
+    if (input) {
+      var described = [];
+      if (message) described.push(errId);
+      if (field.querySelector(".help")) described.push(domId(field.getAttribute("data-prompt")) + "-help");
+      if (described.length) input.setAttribute("aria-describedby", described.join(" "));
+      else input.removeAttribute("aria-describedby");
+      if (input.tagName !== "FIELDSET") input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+  }
+
+  function domId(id) {
+    return "f-" + id.replace(/[^a-zA-Z0-9_-]/g, "-");
+  }
+
+  function renderPrompt(id, opts) {
+    var p = PROMPTS[id];
+    var restating = opts && opts.restating;
+    var fid = domId(id);
+    var reqText = p.required ? " (required)" : p.requiredIf ? "" : " (optional)";
+    var labelText = (restating && p.restateLabel) || p.label;
+    var help = p.help ? el("p", { className: "help", id: fid + "-help", text: p.help }) : null;
+    var field = el("div", { className: "field", "data-prompt": id });
+
+    function onChange(v) {
+      state.responses[id] = v;
+      if (restating) state.restated[id] = true;
+      save();
+      if (field.classList.contains("invalid") && v.trim()) fieldError(field, null);
+      if (p.type === "choice" || p.type === "listChoice") {
+        refreshDependents(id);
+      }
+      refreshReveals(id);
+      renderNav();
+    }
+
+    if (p.type === "listChoice") {
+      var lfs = el("fieldset", { id: fid, tabindex: "-1" }, [el("legend", null, [labelText, el("span", { className: "req", text: reqText })]), help]);
+      var named = namedOptions(p.list);
+      var home = OPTION_BLOCKS[p.list] && OPTION_BLOCKS[p.list].section;
+      if (!named.length) {
+        lfs.appendChild(
+          el("div", { className: "callout attention" }, [
+            el("p", { text: "Your choice is made from the options you list" + (home ? " in “" + home.title + "”" : "") + ". Name at least one option there first." }),
+            home
+              ? el("button", {
+                  type: "button",
+                  className: "link-button",
+                  text: "Go to " + home.title,
+                  onclick: function () {
+                    go("ws:" + home.id);
+                  },
+                })
+              : null,
+          ])
+        );
+      }
+      named.forEach(function (uid) {
+        var inputId = fid + "-" + uid;
+        lfs.appendChild(
+          el("label", { className: "option", for: inputId }, [
+            el("input", {
+              type: "radio",
+              name: fid,
+              id: inputId,
+              value: uid,
+              checked: value(id) === uid,
+              onchange: function () {
+                onChange(uid);
+              },
+            }),
+            el("span", null, [el("span", { className: "opt-title", text: optionName(p.list, uid) })]),
+          ])
+        );
+      });
+      field.appendChild(lfs);
+    } else if (p.type === "choice") {
+      var fs = el("fieldset", { id: fid, tabindex: "-1" }, [el("legend", null, [labelText, el("span", { className: "req", text: reqText })]), help]);
+      CASE.optionSets[p.options].forEach(function (opt) {
+        var inputId = fid + "-" + opt.id;
+        var input = el("input", {
+          type: "radio",
+          name: fid,
+          id: inputId,
+          value: opt.id,
+          checked: value(id) === opt.id,
+          onchange: function () {
+            onChange(opt.id);
+          },
+        });
+        fs.appendChild(
+          el("label", { className: "option", for: inputId }, [
+            input,
+            el("span", null, [el("span", { className: "opt-title", text: opt.title }), opt.description ? el("span", { className: "opt-desc", text: opt.description }) : null]),
+          ])
+        );
+      });
+      field.appendChild(fs);
+    } else {
+      var input2 = p.type === "text" ? el("input", { type: "text", id: fid, autocomplete: "off" }) : el("textarea", { id: fid, rows: String(p.rows || 5) });
+      input2.value = value(id);
+      input2.addEventListener("input", function () {
+        onChange(input2.value);
+      });
+      field.appendChild(el("label", { for: fid }, [labelText, el("span", { className: "req", text: reqText })]));
+      if (help) field.appendChild(help);
+      field.appendChild(input2);
+    }
+    if (p.requiredIf) {
+      field.setAttribute("data-depends", p.requiredIf.prompt);
+      field.hidden = !isRequired(p) && !value(id);
+      markCondition(field, p);
+    }
+    if (help) {
+      var target = field.querySelector("textarea, input[type=text], fieldset");
+      target.setAttribute("aria-describedby", fid + "-help");
+    }
+    return field;
+  }
+
+  function refreshDependents(changedId) {
+    var deps = main.querySelectorAll('[data-depends="' + changedId + '"]');
+    for (var i = 0; i < deps.length; i++) {
+      var p = PROMPTS[deps[i].getAttribute("data-prompt")];
+      deps[i].hidden = !isRequired(p) && !value(p.id);
+      if (deps[i].hidden) fieldError(deps[i], null);
+      markCondition(deps[i], p);
+    }
+  }
+
+  // A conditional answer stays on screen after its choice changes, so nothing written is
+  // lost, but it is left out of the report and says so.
+  function markCondition(field, p) {
+    var old = field.querySelector(".field-note");
+    if (old) old.remove();
+    if (isRequired(p) || !value(p.id)) return;
+    var src = PROMPTS[p.requiredIf.prompt];
+    var opt = src && src.type === "choice" ? optionById(src, p.requiredIf.equals) : null;
+    field.appendChild(
+      el("p", {
+        className: "field-note",
+        text: "Left out of your report unless you choose “" + (opt ? opt.title : p.requiredIf.equals) + "”. Delete it if you no longer need it.",
+      })
+    );
+  }
+
+  // ---------- Report ----------
+
+  function reportModel(config) {
+    // Answers from an earlier part are missing as a whole when that part was done on another device.
+    var haveEarlier = config.sections.some(function (sec) {
+      return (
+        sec.earlier &&
+        (sec.ids || []).some(function (id) {
+          return PROMPTS[id] && value(id);
+        })
+      );
+    });
+    var sections = config.sections.map(function (sec) {
+      // A consult note opens with its addressing lines.
+      var head = sec.note
+        ? [
+            { label: "To", answer: sec.note.to || "Requesting clinician", note: null, missing: "" },
+            { label: "From", answer: noteFrom(sec.note), note: null, missing: "" },
+            { label: "Re", answer: sec.note.re || CASE.title, note: null, missing: "" },
+          ]
+        : [];
+      return {
+        title: sec.title,
+        items: head.concat((sec.ids || [])
+          .filter(function (id) {
+            // Skip conditional prompts that do not apply, even if they still hold text.
+            return PROMPTS[id] && (!PROMPTS[id].requiredIf || isRequired(PROMPTS[id]));
+          })
+          .map(function (id) {
+            var p = PROMPTS[id];
+            return {
+              label: p.shortLabel || p.label,
+              answer: describeAnswer(id),
+              note: state.restated[id] ? "Restated at the start of " + (PART ? PART.label : "this part") + " because the earlier answer was not on this device." : null,
+              missing: sec.earlier && !haveEarlier ? "[Not on this device. See your record from the earlier part.]" : "[No response]",
+            };
+          })
+          .concat(listItems(sec.lists || []))),
+      };
+    });
+    sections = sections.concat(otherSections(config));
+    // Case-file notes are optional, so only the ones written appear.
+    var notes = ITEM_ORDER.filter(function (id) {
+      return PROMPTS["notes." + id] && value("notes." + id).trim();
+    }).map(function (id) {
+      return { label: PROMPTS["notes." + id].shortLabel, answer: value("notes." + id), note: null, missing: "" };
+    });
+    if (notes.length) sections.push({ title: "Notes from the case file", items: notes });
+    return {
+      title: config.title,
+      caseTitle: CASE.title,
+      version: CASE.version,
+      part: PART ? PART.label : null,
+      team: value("team.name"),
+      members: value("team.members"),
+      date: new Date().toLocaleString(),
+      missingCount: allMissing().length,
+      sections: sections,
+    };
+  }
+
+  // Answers this file holds that the report outline doesn't list, so a report or an
+  // export never leaves out work a student has done.
+  function otherSections(config) {
+    var seen = {};
+    config.sections.forEach(function (sec) {
+      (sec.ids || []).forEach(function (id) {
+        seen[id] = true;
+      });
+      (sec.lists || []).forEach(function (bid) {
+        seen["list:" + bid] = true;
+      });
+    });
+    function inList(id) {
+      return Object.keys(OPTION_BLOCKS).some(function (bid) {
+        return id.indexOf(bid + ".") === 0;
+      });
+    }
+    var out = [];
+    SECTIONS.forEach(function (s) {
+      var items = [];
+      s.blocks.forEach(function (b) {
+        var bid = b.type === "options" ? b.id : b.type === "optionFields" ? b.list : null;
+        if (!bid || seen["list:" + bid]) return;
+        seen["list:" + bid] = true;
+        items = items.concat(
+          listItems([bid]).filter(function (item) {
+            return item.answer;
+          })
+        );
+      });
+      sectionPrompts(s).forEach(function (id) {
+        var p = PROMPTS[id];
+        if (!p || seen[id] || inList(id) || !value(id).trim() || (p.requiredIf && !isRequired(p))) return;
+        seen[id] = true;
+        items.push({ label: p.shortLabel || p.label, answer: describeAnswer(id), note: null, missing: "" });
+      });
+      if (items.length) out.push({ title: "Also recorded: " + (SECTION_NOUN ? sectionName(s.id) + ", " : "") + s.title, items: items });
+    });
+    return out;
+  }
+
+  function listItems(blockIds) {
+    var items = [];
+    blockIds.forEach(function (bid) {
+      var b = OPTION_BLOCKS[bid] && OPTION_BLOCKS[bid].block;
+      if (!b) return;
+      var named = namedOptions(bid);
+      if (!named.length) items.push({ label: b.reportLabel || "Options considered", answer: "", note: null, missing: "[No options listed]" });
+      named.forEach(function (uid) {
+        var text = (b.allFields || b.fields || [])
+          .map(function (f) {
+            return f.label + ":\n" + (value(bid + "." + uid + "." + f.key).trim() || "[No response]");
+          })
+          .join("\n\n");
+        items.push({ label: "Option: " + optionName(bid, uid), answer: text, note: null, missing: "" });
+      });
+    });
+    return items;
+  }
+
+  function incompleteText(model) {
+    return model.missingCount ? "Incomplete: " + model.missingCount + " required " + (model.missingCount === 1 ? "answer was" : "answers were") + " missing when this was saved." : null;
+  }
+
+  function renderReportInto(container, model) {
+    container.textContent = "";
+    container.appendChild(el("h3", { text: model.title }));
+    var meta = el("dl", null, [
+      el("dt", { text: "Case" }),
+      el("dd", { text: model.caseTitle + " (version " + model.version + ")" + (model.part ? ", " + model.part : "") }),
+      el("dt", { text: "Team" }),
+      el("dd", { text: model.team || "Not given" }),
+      el("dt", { text: "Members" }),
+      el("dd", { text: model.members || "Not given" }),
+      el("dt", { text: "Prepared" }),
+      el("dd", { text: model.date }),
+    ]);
+    container.appendChild(meta);
+    if (incompleteText(model)) container.appendChild(el("p", { className: "answer missing", text: incompleteText(model) }));
+    model.sections.forEach(function (sec) {
+      container.appendChild(el("h3", { text: sec.title }));
+      sec.items.forEach(function (item) {
+        container.appendChild(el("h4", { text: item.label }));
+        if (item.note) container.appendChild(el("p", { className: "muted", text: item.note }));
+        container.appendChild(el("p", { className: "answer" + (item.answer ? "" : " missing"), text: item.answer || item.missing }));
+      });
+    });
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function reportDocument(model) {
+    var out = [];
+    out.push('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">');
+    out.push("<title>" + escapeHTML(model.title + ": " + model.caseTitle) + "</title>");
+    out.push(
+      "<style>body{font-family:system-ui,'Segoe UI',Arial,sans-serif;line-height:1.5;color:#17212b;max-width:46rem;margin:2rem auto;padding:0 1rem}" +
+        ".letterhead{border-top:6px solid #10384c;border-bottom:2px solid #10384c;padding:12px 0;margin-bottom:16px}.letterhead p{margin:0;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#0f6e6e;font-weight:700}" +
+        "h1{font-size:1.5rem;margin:4px 0 0}h2{font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:#10384c;margin-top:2rem;border-bottom:1px solid #b9cfd8;padding-bottom:4px}h3{font-size:1rem;margin:1.25rem 0 .25rem}" +
+        "dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;background:#eef4f6;padding:12px 16px;border-radius:4px}dt{font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:#10384c}dd{margin:0}" +
+        ".answer{white-space:pre-wrap;margin:0}.missing{font-style:italic;color:#7a4b00}.note{color:#4b5563;font-size:.9rem;margin:0}</style>\n</head>\n<body>"
+    );
+    out.push('<header class="letterhead"><p>ETHOS · Clinical Ethics Committee</p><h1>' + escapeHTML(model.title) + "</h1></header>");
+    out.push("<dl><dt>Case</dt><dd>" + escapeHTML(model.caseTitle + " (version " + model.version + ")" + (model.part ? ", " + model.part : "")) + "</dd>");
+    out.push("<dt>Team</dt><dd>" + escapeHTML(model.team || "Not given") + "</dd>");
+    out.push("<dt>Members</dt><dd>" + escapeHTML(model.members || "Not given") + "</dd>");
+    out.push("<dt>Prepared</dt><dd>" + escapeHTML(model.date) + "</dd></dl>");
+    if (incompleteText(model)) out.push('<p class="answer missing">' + escapeHTML(incompleteText(model)) + "</p>");
+    model.sections.forEach(function (sec) {
+      out.push("<h2>" + escapeHTML(sec.title) + "</h2>");
+      sec.items.forEach(function (item) {
+        out.push("<h3>" + escapeHTML(item.label) + "</h3>");
+        if (item.note) out.push('<p class="note">' + escapeHTML(item.note) + "</p>");
+        out.push('<p class="answer' + (item.answer ? "" : " missing") + '">' + escapeHTML(item.answer || item.missing) + "</p>");
+      });
+    });
+    out.push("</body>\n</html>\n");
+    return out.join("\n");
+  }
+
+  function renderReport() {
+    var config = CASE.report;
+    var finalPart = !PART || PART.last;
+    var pe = (PART && PART.end) || {};
+    main.appendChild(el("p", { className: "stage-label", text: finalPart ? "Report" : PART.label + " record" }));
+    main.appendChild(el("h2", { text: finalPart ? config.heading || "Review and download your report" : pe.heading || "Save your " + PART.label + " record" }));
+    paragraphs(finalPart ? config.intro : pe.paragraphs, "lead").forEach(function (n) {
+      main.appendChild(n);
+    });
+
+    var missing = allMissing();
+    if (missing.length) {
+      main.appendChild(
+        el("div", { className: "callout attention" }, [
+          el("p", { className: "callout-label", text: missing.length + " required " + (missing.length === 1 ? "answer is" : "answers are") + " missing" }),
+          el("p", { text: "You can still download your record, but it will show these as missing." }),
+          el(
+            "ul",
+            null,
+            missing.map(function (m) {
+              var p = PROMPTS[m.id];
+              return el("li", null, [
+                el("button", {
+                  type: "button",
+                  className: "link-button",
+                  text: m.section.title + ": " + (p.shortLabel || p.label),
+                  onclick: function () {
+                    goToPrompt(m.section, m.id);
+                  },
+                }),
+              ]);
+            })
+          ),
+        ])
+      );
+    } else {
+      main.appendChild(el("p", { className: "status-message ok", text: "Every required answer is complete." }));
+    }
+
+    var wrapper = el("section", { className: "print-target" });
+    var nodes = [];
+    nodes.push(el("h3", { text: finalPart ? "Your report" : pe.reportHeading || "Your record" }));
+    if (!finalPart && pe.reportIntro) nodes.push(el("p", { text: pe.reportIntro }));
+    ["team.name", "team.members"].forEach(function (id) {
+      if (PROMPTS[id]) nodes.push(renderPrompt(id));
+    });
+    var preview = el("div", { className: "report-preview", id: "report-preview", tabindex: "0", role: "region", "aria-label": "Report preview" });
+    var status = el("p", { className: "status-message", role: "status" });
+    function refresh() {
+      renderReportInto(preview, reportModel(config));
+    }
+    refresh();
+    var download = el("button", {
+      type: "button",
+      className: "btn",
+      text: (!finalPart && pe.downloadLabel) || config.downloadLabel || "Download report",
+      onclick: function () {
+        refresh();
+        try {
+          saveBlob(new Blob([reportDocument(reportModel(config))], { type: "text/html;charset=utf-8" }), config.filename);
+          status.className = "status-message ok";
+          status.textContent = "Report downloaded as " + config.filename + ". Check your downloads folder. If nothing downloaded, use Print or save as PDF.";
+        } catch (e) {
+          status.className = "status-message fail";
+          status.textContent = "The download did not work in this browser. Use Print or save as PDF instead.";
+        }
+      },
+    });
+    var print = el("button", {
+      type: "button",
+      className: "btn secondary",
+      text: "Print or save as PDF",
+      onclick: function () {
+        refresh();
+        window.print();
+      },
+    });
+    nodes.push(el("div", { className: "actions" }, [download, print]));
+    nodes.push(status);
+    nodes.push(preview);
+    nodes.forEach(function (n) {
+      wrapper.appendChild(n);
+    });
+    // Keep the preview current when team fields change.
+    wrapper.addEventListener("input", refresh);
+    main.appendChild(wrapper);
+  }
+
+  function saveBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    var a = el("a", { href: url, download: filename });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  // ---------- Export to Word (header button, on every page) ----------
+
+  var exportStatus = document.getElementById("export-status");
+  var exportTimer = null;
+
+  function exportWord() {
+    var config = CASE.report;
+    var name = config.filename.replace(/\.html?$/i, "") + ".docx";
+    var ok = true;
+    try {
+      saveBlob(window.EthosDocx.build(reportModel(config)), name);
+    } catch (e) {
+      ok = false;
+    }
+    var missing = allMissing().length;
+    var msg = ok
+      ? "Saved " + name + " with everything entered so far" + (missing ? " (" + missing + " required " + (missing === 1 ? "answer" : "answers") + " still to write)" : "") + ". Check your downloads folder."
+      : "The Word export did not work in this browser. Use Download report or Print on the report page instead.";
+    exportStatus.textContent = msg;
+    exportStatus.className = "export-status show" + (ok ? "" : " fail");
+    window.clearTimeout(exportTimer);
+    exportTimer = window.setTimeout(function () {
+      exportStatus.className = "export-status";
+      exportStatus.textContent = "";
+    }, 8000);
+  }
+
+  document.getElementById("export-word").addEventListener("click", exportWord);
+
+  // The header stays on screen; keep the navigation column and scrolled-to fields clear of it.
+  var header = document.querySelector(".case-header");
+  function measureHeader() {
+    document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  }
+  measureHeader();
+  if (window.ResizeObserver) new ResizeObserver(measureHeader).observe(header);
+  else window.addEventListener("resize", measureHeader);
+
+  // ---------- Page views ----------
+
+  function render() {
+    var view = currentView();
+    syncOptionPrompts();
+    // Opening an item marks it before the navigation column counts it.
+    if (view.indexOf("item:") === 0 && ITEMS[view.slice(5)] && !state.opened[view.slice(5)]) {
+      state.opened[view.slice(5)] = true;
+      save();
+    }
+    main.textContent = "";
+    main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
+    shownReveals = [];
+    ITEM_ORDER.forEach(function (id) {
+      if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);
+    });
+    renderNav();
+    if (view === "file") return renderFile();
+    if (view === "report") return renderReport();
+    if (view.indexOf("item:") === 0 && ITEMS[view.slice(5)]) return renderItem(view.slice(5));
+    if (view.indexOf("ws:") === 0 && sectionIndex(view.slice(3)) !== -1) return renderSection(SECTIONS[sectionIndex(view.slice(3))]);
+    renderStart();
+  }
+
+  function renderStart() {
+    var s = CASE.start;
+    var resume = state.position[POSITION + ":last"];
+    var jacket = el("div", { className: "jacket" }, [
+      el("p", { className: "jacket-tab", text: PART ? "Case file · " + PART.label : "Case file" }),
+      el("p", { className: "stamp", text: "For committee review" }),
+      el("p", { className: "stage-label", text: PART ? PART.label : "Consultation" }),
+      el("h2", { text: s.heading }),
+      el("p", { className: "lead", text: s.lead }),
+    ]);
+    main.appendChild(jacket);
+    var buttons = [];
+    if (resume) {
+      buttons.push(
+        el("button", {
+          type: "button",
+          className: "btn start",
+          text: "Continue where you left off",
+          onclick: function () {
+            go(resume);
+          },
+        })
+      );
+    }
+    buttons.push(
+      el("button", {
+        type: "button",
+        className: resume ? "btn secondary" : "btn start",
+        text: s.startLabel || "Open the case file",
+        onclick: function () {
+          go("file");
+        },
+      })
+    );
+    jacket.appendChild(el("div", { className: "actions start-actions" }, buttons));
+    if (versionNotice) {
+      main.appendChild(
+        el("div", { className: "callout attention" }, [
+          el("p", { className: "callout-label", text: "Saved answers from an earlier version" }),
+          el("p", {
+            text:
+              "This browser has answers saved from version " +
+              versionNotice +
+              " of this case. They have been kept. Check them as you go. To start fresh instead, use “Clear my saved answers” at the bottom of the page.",
+          }),
+        ])
+      );
+    }
+    if (CASE.versionNote) main.appendChild(el("div", { className: "callout attention" }, [el("p", { className: "callout-label", text: "Draft" }), el("p", { text: CASE.versionNote })]));
+    (s.sections || []).forEach(function (sec) {
+      main.appendChild(el("h3", { text: sec.heading }));
+      paragraphs(sec.paragraphs).forEach(function (n) {
+        main.appendChild(n);
+      });
+      if (sec.items) main.appendChild(bullets(sec.items));
+    });
+    if (!storageOK) {
+      main.appendChild(el("div", { className: "callout attention" }, [el("p", { text: "This browser is not saving answers (for example, in some private windows). Work through the case without reloading, and download your record before you close the page." })]));
+    }
+  }
+
+  function renderSection(section) {
+    var i = sectionIndex(section.id);
+    main.appendChild(el("p", { className: "stage-label", text: (SECTION_NOUN ? SECTION_NOUN + " " : "Worksheet · Section ") + outlineNumber(section.id) + " of " + STEP_COUNT }));
+    main.appendChild(el("h2", { text: section.title }));
+    paragraphs(section.introduction, "lead").forEach(function (n) {
+      main.appendChild(n);
+    });
+    section.blocks.forEach(function (b) {
+      var node = renderBlock(b);
+      if (node) main.appendChild(node);
+    });
+    var next = SECTIONS[i + 1];
+    var buttons = [];
+    buttons.push(
+      el("button", {
+        type: "button",
+        className: "btn",
+        text: next ? "Next: " + next.title : PART && !PART.last ? "Save your " + PART.label + " record" : "Review and download your report",
+        onclick: function () {
+          go(next ? "ws:" + next.id : "report");
+        },
+      })
+    );
+    buttons.push(
+      el("button", {
+        type: "button",
+        className: "btn secondary",
+        text: "Back to the case file",
+        onclick: function () {
+          go("file");
+        },
+      })
+    );
+    main.appendChild(el("div", { className: "actions" }, buttons));
+  }
+
+  // ---------- Footer: clear saved answers ----------
+
+  document.getElementById("clear-saved").addEventListener("click", function () {
+    var ok = window.confirm(
+      "Clear every saved answer for this case from this browser, including answers from other parts of the case? Download your record first if you need it. This cannot be undone."
+    );
+    if (!ok) return;
+    clearSaved();
+    go("start");
+    announce("Saved answers cleared.");
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>
