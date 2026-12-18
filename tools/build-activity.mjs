@@ -35,6 +35,8 @@ if ((outAbs === rootAbs || outAbs.startsWith(rootAbs + sep)) && outAbs !== publi
   fail(`Refusing: inside this repository, build only into docs/activities (got ${outAbs}).`);
 }
 
+const toolkitSource = (await import(pathToFileURL(join(engineDir, "toolkit.mjs")).href)).default;
+
 const source =
   extname(casePath) === ".json"
     ? JSON.parse(readFileSync(casePath, "utf8"))
@@ -71,7 +73,8 @@ const NOTE_FIELDS = [
   { key: "question", label: "Ethical question", help: "One sentence." },
   { key: "facts", label: "Relevant facts", help: "Only the facts the recommendation depends on." },
   { key: "recommendation", label: "Recommendation", help: "What the committee recommends, in plain words." },
-  { key: "reasons", label: "Why this recommendation", help: "The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them." },
+  { key: "reasons", label: "Why this recommendation", help: "The main reasons, ideally ones the people it goes against could recognize." },
+  { key: "other-side", label: "Why the other side doesn't win", help: "Name the strongest argument against your recommendation and the move you make against it: refute, undercut, distinguish, qualify, outweigh, accommodate, or concede." },
   { key: "owed", label: "What it still owes", help: "What the recommendation still owes the people it goes against." },
   { key: "followup", label: "Next steps and follow-up", help: "Who does what next, when the committee will check back, and what would change the recommendation." },
 ];
@@ -249,7 +252,32 @@ need(
   "labels must be an object with optional text for worksheet and section"
 );
 need(!(labels && fileStep), "use labels or caseFile.step, not both: a case that follows the five questions keeps the case file outside the numbered questions");
+// The toolkit: tools up to the case's level (1, 2, or 3, the default), or none with false.
+const toolkitLevel = source.toolkit === undefined ? 3 : source.toolkit;
+need(toolkitLevel === false || [1, 2, 3].includes(toolkitLevel), "toolkit must be 1, 2, 3, or false");
+const toolGroupIds = toolkitSource.groups.map((g) => g.id);
+for (const s of source.worksheet || []) {
+  need(s.tools === undefined || (Array.isArray(s.tools) && s.tools.every((g) => toolGroupIds.includes(g))), `section ${s.id}: "tools" must list toolkit groups (${toolGroupIds.join(", ")})`);
+}
 if (errors.length) fail(`case file has problems:\n  ${errors.join("\n  ")}`);
+
+const toolkit =
+  toolkitLevel === false
+    ? null
+    : {
+        heading: toolkitSource.heading,
+        lead: toolkitSource.lead,
+        groups: toolkitSource.groups
+          .map((g) => ({ id: g.id, number: g.number, title: g.title, tools: g.tools.filter((t) => t.level <= toolkitLevel).map(({ level, ...t }) => t) }))
+          .filter((g) => g.tools.length),
+      };
+// Which toolkit groups each section links to: its own "tools", or, in a five-question
+// case, the group for its question number.
+const fiveQuestions = !!(source.labels && source.labels.section === "Question" && (source.worksheet || []).length >= 5 && /five questions/i.test(source.labels.worksheet || ""));
+(source.worksheet || []).forEach((s, i) => {
+  const wanted = s.tools || (!fiveQuestions ? [] : s.step ? [`q${s.step}`] : i < 5 ? [`q${i + 1}`] : []);
+  s.toolGroups = toolkit ? wanted.filter((g) => toolkit.groups.some((x) => x.id === g)) : [];
+});
 
 // ---------- Number the case-file items ----------
 
@@ -327,6 +355,7 @@ function assemble(part, partIndex) {
     start: (part && part.start) || source.start,
     caseFile: (part && part.caseFile) || source.caseFile || null,
     labels: source.labels || null,
+    toolkit,
     part: part
       ? { id: part.id, label: part.label, order: partIndex, last: partIndex === partsList.length - 1, end: part.end || null }
       : null,

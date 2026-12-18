@@ -366,7 +366,7 @@ export default {
       id: "q2",
       title: "What are we actually disagreeing about?",
       introduction: [
-        "A disagreement about a fact is settled by finding out. A disagreement about a word is settled by asking what each person means by it. Some disagreements are about neither.",
+        "Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, a rule by checking whether it applies, giving it backing, or weighing reasons, and who decides by finding out what the law or policy says.",
       ],
       blocks: [{ type: "prompts", ids: ["disagreements", "told", "person-system"] }],
     },
@@ -389,13 +389,13 @@ export default {
     {
       id: "q4",
       title: "What's the strongest case for the other side, and where could each argument break?",
-      blocks: [{ type: "prompts", ids: ["strongest", "cause", "expert", "timing", "rule-right"] }],
+      blocks: [{ type: "prompts", ids: ["strongest", "breaks", "cause", "expert", "timing", "rule-right"] }],
     },
     {
       id: "q5",
       title: "What should be done, what is still owed, and what would change my mind?",
       introduction: [
-        "Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, whether the rule it turns on holds up, what it still owes, and what would change it.",
+        "Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, why the other side doesn't, whether the rule it turns on holds up, what it still owes, and what would change it.",
       ],
       blocks: [
         { type: "prompts", ids: ["choice"] },
@@ -410,7 +410,12 @@ export default {
             {
               key: "reasons",
               label: "Why this recommendation",
-              help: "The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them.",
+              help: "The main reasons, ideally ones the people it goes against could recognize.",
+            },
+            {
+              key: "other-side",
+              label: "Why the other side doesn't win",
+              help: "Name the strongest argument against your recommendation and the move you make against it: refute, undercut, distinguish, qualify, outweigh, accommodate, or concede.",
             },
             {
               key: "rule",
@@ -436,7 +441,7 @@ export default {
     },
     deciders: {
       type: "textarea",
-      label: "Who gets to decide each part? Who else is affected?",
+      label: "Who decides each part of this decision, who should be heard without deciding, and when is it due?",
       shortLabel: "Who decides",
       help: "Think about Ms. Hodges, Dr. Patel, Dr. Okafor, the charge nurse, risk management, and the Miller family, including the children.",
       required: true,
@@ -449,7 +454,7 @@ export default {
     },
     disagreements: {
       type: "textarea",
-      label: "Name each disagreement in the case. Is it about a fact, about what a word means, or about something else? How would each be settled?",
+      label: "Name each disagreement in the case. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision?",
       shortLabel: "The disagreements",
       help: "\"The truth\" and \"details\" may mean different things to Ms. Hodges and Dr. Patel. So may \"error.\"",
       required: true,
@@ -472,7 +477,7 @@ export default {
     },
     warrant: {
       type: "textarea",
-      label: "Lay out Dr. Patel's argument for keeping the details from the family and the argument for telling them. State each claim, its grounds, and its warrant.",
+      label: "Lay out Dr. Patel's argument for keeping the details from the family and the argument for telling them. State each claim, its grounds, and its warrant. Add each argument's \"unless\": when would it stop working?",
       shortLabel: "Claim, grounds, and warrant",
       required: true,
     },
@@ -486,6 +491,12 @@ export default {
       type: "textarea",
       label: "State the strongest case for the position your committee is leaning against.",
       shortLabel: "Strongest case for the other side",
+      required: true,
+    },
+    breaks: {
+      type: "textarea",
+      label: "Where could each argument break: in its grounds (is a fact wrong?), in whether its rule fits this case (compare a clear case), or in similar cases (would the same reasoning hold up there)? Say what the case file shows.",
+      shortLabel: "Where each argument breaks",
       required: true,
     },
     cause: {
@@ -540,7 +551,7 @@ export default {
       { title: "1. What is being decided", ids: ["decision", "deciders", "initial-view"], lists: ["opts"] },
       { title: "2. The disagreements", ids: ["disagreements", "told", "person-system"] },
       { title: "3. Reasons and warrants", ids: ["warrant", "superior"] },
-      { title: "4. The other side", ids: ["strongest", "cause", "expert", "timing", "rule-right"] },
+      { title: "4. The other side", ids: ["strongest", "breaks", "cause", "expert", "timing", "rule-right"] },
       { title: "5. Recommendation", ids: ["choice", "tonight"] },
     ],
   },

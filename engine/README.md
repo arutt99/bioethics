@@ -30,15 +30,39 @@ The converter turns stakeholders into people in the case file, evidence cards in
 
 Cases follow the five questions students use in *Bedside Judgment* to work through a hard case:
 
-1. What exactly is being decided, and who gets to decide?
+1. What's being decided, and who decides?
 2. What are we actually disagreeing about?
-3. What reasons are being given, and what rule connects each to its conclusion?
+3. What reasons are being given, and what rule connects them to the conclusion?
 4. What's the strongest case for the other side, and where could each argument break?
-5. What should be done, what does that still owe the people it goes against, and what would change my mind?
+5. What should be done, what is still owed, and what would change my mind?
+
+Use this wording exactly; it matches the book.
 
 Write one worksheet section per question, and set `labels: { worksheet: "The five questions", section: "Question" }`. The navigation column then lists Question 1 to Question 5, with the case file above them. The case file is not a numbered step: students open it whenever a question sends them looking, most often in question 2 (is this a disagreement about a fact?) and question 4 (what fact would break this argument?). A skeleton is at the end of this file.
 
 Earlier cases used a six-step method with the case file as step 2 (`caseFile.step: 2`). The engine still builds them, but new cases should follow the five questions. A case can use `labels` or `caseFile.step`, not both.
+
+### The toolkit
+
+Every case page has a **Toolkit** in the navigation column: the tools from the book's reasoning chapters (the four topics, kinds of disagreement, claim/grounds/warrant, the clear-case check, the seven moves, and so on), grouped by the five questions. It is written once, in `engine/toolkit.mjs`, and built into every page, so no case defines these tools itself. Change the instructor's "ETHOS Toolkit – Tools for the Five Questions" doc first, then the file.
+
+- Each worksheet section shows a **Tools for this question** (or step) button that opens the matching group. In a five-question case, question N opens group N. Any other section can list groups with `tools: ["q2", "q4"]`; a section with none opens the whole toolkit.
+- Each tool has a level. A case shows tools up to its `toolkit` level: `1` (Miss Whitfield), `2` (Baby Elias), or `3`, the default, for every other case. `toolkit: false` leaves it out.
+- The toolkit has no prompts, so it never appears in the report, the Word export, or the section counts. Students come back from it with the same **Return to Question N** button as the case file.
+
+### Standard hooks for committee consults
+
+The toolkit is a reference; these required prompts send committees into it. Every committee consult uses them, in the case's own words where the case needs to name people, and keeps its case-specific prompts beside them.
+
+| Question | Prompt id | Standard wording |
+| --- | --- | --- |
+| 1 | `deciders` | Who decides each part of this decision, who should be heard without deciding, and when is it due? |
+| 2 | `disagreements` | Name each disagreement in the case. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision? |
+| 3 | `warrant` | Lay out [the arguments]. State each claim, its grounds, and its warrant. Add each argument's "unless": when would it stop working? |
+| 4 | `breaks` | Where could each argument break: in its grounds (is a fact wrong?), in whether its rule fits this case (compare a clear case), or in similar cases (would the same reasoning hold up there)? Say what the case file shows. |
+| 5 | `note.other-side` | Consult-note field "Why the other side doesn't win": name the strongest argument against your recommendation and the move you make against it. The default consult note includes it. |
+
+The question 2 introduction is: "Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, a rule by checking whether it applies, giving it backing, or weighing reasons, and who decides by finding out what the law or policy says."
 
 ### Fitting a case into 50 to 60 minutes
 
@@ -147,7 +171,7 @@ dementia: {
 | `options` | Students list their own options. `{ id, heading, intro[], fields[{ key, label, help }], min (default 2), max (default 6), required, addLabel, reportLabel, nameLabel, nameHelp }`. An option is a course of action someone in the case could take, such as "tell the truth" or "shade the truth". Each one has a name plus these fields. The name's help text defaults to "A course of action someone in the case could take, in a few words." Set `nameHelp` to give a case-specific example |
 | `optionFields` | More fields for each named option from an `options` block, in a later section. `{ list, heading, intro[], fields[{ key, label }], required }` |
 | `dissent` | The committee vote. Write just `{ type: "dissent" }`, usually in question 5. Students choose Unanimous or Not unanimous. Not unanimous opens a required **Minority view**: the dissenting position, its strongest reason, and what would change the majority's mind. Optional `heading`, `intro`, `required` |
-| `consultNote` | The note the committee leaves in the chart for the clinician who asked, usually in question 5. `{ to, from, re, heading, intro, fields, required }`. `to` is the requesting clinician (for example "Dr. A. Rivera, attending"); `from` defaults to "Clinical Ethics Committee" plus the team name; `re` defaults to the case title. The default fields follow the four-part recommendation: ethical question, relevant facts, recommendation, why this recommendation, what it still owes, and next steps and follow-up (including what would change the recommendation). |
+| `consultNote` | The note the committee leaves in the chart for the clinician who asked, usually in question 5. `{ to, from, re, heading, intro, fields, required }`. `to` is the requesting clinician (for example "Dr. A. Rivera, attending"); `from` defaults to "Clinical Ethics Committee" plus the team name; `re` defaults to the case title. The default fields follow the complete recommendation: ethical question, relevant facts, recommendation, why this recommendation, why the other side doesn't win, what it still owes, and next steps and follow-up (including what would change the recommendation). A case that sets its own `fields` keeps an `other-side` field. |
 | `reveal` | A staged reveal inside a section. `{ after, heading, locked, blocks[] }`. Its `blocks` (only `text`, `callout`, `list`, `quote`, `record`, or `items`) stay hidden until the prompt named by `after` has an answer; until then a note says what opens it (`locked` replaces that note) |
 
 A `listChoice` prompt (`{ type: "listChoice", list: "<options block id>" }`) offers the student's own named options as radio buttons. A case can have one `dissent` and one `consultNote`. Both always reach the report without being listed: the consult note opens the report of its part and the final report, and the committee vote closes them. List their ids in a report section yourself (`committee.vote`, `committee.dissent`, `note.question`, and so on) to place them elsewhere.
@@ -164,7 +188,7 @@ The material is hidden on the page, not kept secret: anyone who reads the page s
 
 ### Scaffolding cases
 
-Scaffolding cases (the reasoning chapters) are short single-file cases of three or four steps, each practicing one move. Set `labels: { worksheet: "Steps", section: "Step" }`, keep the case file to two to five items that everyone reads, and put the worked example above its prompt as a `callout` with `label: "Worked example"`. They use no `options` block, vote, or consult note; the last step asks for a short piece of writing instead.
+Scaffolding cases (the reasoning chapters) are short single-file cases of three or four steps, each practicing one move. Set `labels: { worksheet: "Steps", section: "Step" }`, a `toolkit` level (1 or 2, or leave it out for the full toolkit), `tools` on each step, keep the case file to two to five items that everyone reads, and put the worked example above its prompt as a `callout` with `label: "Worked example"`. They use no `options` block, vote, or consult note; the last step asks for a short piece of writing instead.
 
 ## New information
 
@@ -184,7 +208,7 @@ export default {
   worksheet: [
     {
       id: "q1",
-      title: "What exactly is being decided, and who gets to decide?",
+      title: "What's being decided, and who decides?",
       introduction: ["Name the real options, which are often more than the two people are arguing about."],
       blocks: [
         { type: "prompts", ids: ["decision", "deciders", "initial-view"] },
@@ -201,12 +225,12 @@ export default {
     {
       id: "q2",
       title: "What are we actually disagreeing about?",
-      introduction: ["Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, what matters most by argument, and who decides by law, policy, or the patient's own authority."],
+      introduction: ["Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, a rule by checking whether it applies, giving it backing, or weighing reasons, and who decides by finding out what the law or policy says."],
       blocks: [{ type: "prompts", ids: ["disagreements"] }],
     },
     {
       id: "q3",
-      title: "What reasons are being given, and what rule connects each to its conclusion?",
+      title: "What reasons are being given, and what rule connects them to the conclusion?",
       blocks: [
         {
           type: "optionFields",
@@ -224,8 +248,8 @@ export default {
     },
     {
       id: "q5",
-      title: "What should be done, what does that still owe the people it goes against, and what would change my mind?",
-      introduction: ["Choose from your own options, then write the consult note. Its last three parts are the rest of question 5: why the recommendation wins, what it still owes, and what would change it."],
+      title: "What should be done, what is still owed, and what would change my mind?",
+      introduction: ["Choose from your own options, then write the consult note. Its last four parts are the rest of question 5: why the recommendation wins, why the other side doesn't, what it still owes, and what would change it."],
       blocks: [
         { type: "prompts", ids: ["choice"] },
         { type: "dissent" },
@@ -235,24 +259,24 @@ export default {
   ],
   prompts: {
     decision: { type: "textarea", label: "What exactly has to be decided, and by when?", shortLabel: "The decision", required: true },
-    deciders: { type: "textarea", label: "Who gets to decide, and who decides what? Who else is affected?", shortLabel: "Who decides", required: true },
+    deciders: { type: "textarea", label: "Who decides each part of this decision, who should be heard without deciding, and when is it due?", shortLabel: "Who decides", required: true },
     "initial-view": { type: "textarea", label: "Your committee's first view, before you've opened much of the case file. It's fine if it changes.", shortLabel: "First view", required: true },
     disagreements: {
       type: "textarea",
-      label: "Name each disagreement in the case. Is it about a fact, what a word means, what matters most, or who decides? How would each be settled?",
+      label: "Name each disagreement in the case. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision?",
       shortLabel: "The disagreements",
       required: true,
     },
     warrant: {
       type: "textarea",
-      label: "Pick the argument the case turns on. State its claim, grounds, and warrant. If the warrant is unstated, put it in words its holder would recognize as their own.",
+      label: "Lay out the argument for each side. State each claim, its grounds, and its warrant. If a warrant is unstated, put it in words its holder would recognize as their own. Add each argument's \"unless\": when would it stop working?",
       shortLabel: "Claim, grounds, and warrant",
       required: true,
     },
     strongest: { type: "textarea", label: "State the strongest case for the position your committee is leaning against.", shortLabel: "Strongest case for the other side", required: true },
     breaks: {
       type: "textarea",
-      label: "Where could each argument break? Name the fact, word, or rule each one depends on, and say what the case file shows about it.",
+      label: "Where could each argument break: in its grounds (is a fact wrong?), in whether its rule fits this case (compare a clear case), or in similar cases (would the same reasoning hold up there)? Say what the case file shows.",
       shortLabel: "Where each argument breaks",
       required: true,
     },

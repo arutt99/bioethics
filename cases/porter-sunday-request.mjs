@@ -17,6 +17,7 @@ export default {
   version: "0.1-draft",
   title: "Baby Elias and the Sunday Request",
   versionNote: "Draft 0.1. The clinical summary, the Friday note, and the remarks at the nurses' station are still being reviewed.",
+  toolkit: 2,
   labels: { worksheet: "Steps", section: "Step" },
 
   start: {
@@ -133,6 +134,7 @@ export default {
     {
       id: "step1",
       title: "Sort the facts, then find the one that matters",
+      tools: ["q2"],
       introduction: [
         "Before you weigh anything, sort what you know. An established fact is something the evidence clearly shows. An assumption is something people are treating as true without having checked it. An uncertainty is something nobody yet knows.",
       ],
@@ -165,6 +167,7 @@ export default {
     {
       id: "step2",
       title: "Lay out the arguments",
+      tools: ["q3"],
       introduction: [
         "An argument has a claim (what someone wants done), grounds (the facts offered for it), and a warrant (the rule that links them, often unsaid). Most practical arguments also come with an “unless”: the condition under which the argument would stop working.",
       ],
@@ -191,6 +194,7 @@ export default {
     {
       id: "step3",
       title: "Words and weak arguments",
+      tools: ["q1", "q4"],
       introduction: [],
       blocks: [
         { type: "prompts", heading: "Loaded and vague words", ids: ["neutral-words"] },
@@ -212,6 +216,7 @@ export default {
     {
       id: "step4",
       title: "Name the disagreement and choose your move",
+      tools: ["q1", "q2", "q5"],
       introduction: ["No model this time."],
       blocks: [
         { type: "prompts", ids: ["fair-question", "kind-of-disagreement", "note-hart"] },
@@ -334,7 +339,7 @@ export default {
     "kind-of-disagreement": {
       type: "textarea",
       label:
-        "Kind of disagreement: is the disagreement between the parents and those who would wait about a fact, a word, rules or justification, or who decides? If it's about rules, is it about whether a rule applies, or which reason should win? It may be more than one.",
+        "Kind of disagreement: is the disagreement between the parents and those who would wait about a fact, a word, rules or justification, or who decides? If it's about rules, is it about whether a rule applies, whether the rule is right, or which reason should win? It may be more than one.",
       shortLabel: "Kind of disagreement",
       required: true,
       rows: 4,

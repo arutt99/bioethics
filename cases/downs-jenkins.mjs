@@ -380,7 +380,7 @@ export default {
       id: "q5",
       title: "What should be done, what is still owed, and what would change my mind?",
       introduction: [
-        "Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, whether the rule it turns on holds up, what it still owes, and what would change it.",
+        "Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, why the other side doesn't, whether the rule it turns on holds up, what it still owes, and what would change it.",
       ],
       blocks: [
         { type: "prompts", ids: ["choice"] },
@@ -395,7 +395,12 @@ export default {
             {
               key: "reasons",
               label: "Why this recommendation",
-              help: "The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them.",
+              help: "The main reasons, ideally ones the people it goes against could recognize.",
+            },
+            {
+              key: "other-side",
+              label: "Why the other side doesn't win",
+              help: "Name the strongest argument against your recommendation and the move you make against it: refute, undercut, distinguish, qualify, outweigh, accommodate, or concede.",
             },
             {
               key: "rule",
@@ -421,7 +426,7 @@ export default {
     },
     deciders: {
       type: "textarea",
-      label: "Who gets to decide each part? Who else is affected, and who isn't in the room?",
+      label: "Who decides each part of this decision, who should be heard without deciding (including anyone who isn't in the room), and when is it due?",
       shortLabel: "Who decides",
       help: "Think about Miss Jenkins, Ms. Downs, her supervisor, a court, the neighbors, and Ms. Downs's other patients.",
       required: true,
@@ -434,7 +439,7 @@ export default {
     },
     disagreements: {
       type: "textarea",
-      label: "Name each disagreement in the case. Is it about a word or about a fact? How would each be settled?",
+      label: "Name each disagreement in the case. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision?",
       shortLabel: "The disagreements",
       help: "Ms. Downs and her supervisor agree on what the room looks like. Look for where they part.",
       required: true,
@@ -457,7 +462,7 @@ export default {
     },
     warrant: {
       type: "textarea",
-      label: "Lay out Ms. Alvarez's argument for the referral and Miss Jenkins's argument for being left alone. State each claim, its grounds, and its warrant.",
+      label: "Lay out Ms. Alvarez's argument for the referral and Miss Jenkins's argument for being left alone. State each claim, its grounds, and its warrant. Add each argument's \"unless\": when would it stop working?",
       shortLabel: "Claim, grounds, and warrant",
       help: "The warrant is often unstated. Ask what rule would have to be true for the grounds to support the claim.",
       required: true,
@@ -476,7 +481,7 @@ export default {
     },
     breaks: {
       type: "textarea",
-      label: "Where could each argument break? Name the fact, word, or rule each one depends on, and say what the case file shows about it.",
+      label: "Where could each argument break: in its grounds (is a fact wrong?), in whether its rule fits this case (compare a clear case), or in similar cases (would the same reasoning hold up there)? Say what the case file shows.",
       shortLabel: "Where each argument breaks",
       help: "An argument that rests on a label breaks if she doesn't meet the label.",
       required: true,

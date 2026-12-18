@@ -16,6 +16,7 @@ export default {
   version: "0.1-draft",
   title: "Miss Whitfield and the Dining Room",
   versionNote: "Draft 0.1. Some facts and the four cards in Step 3 are still being reviewed.",
+  toolkit: 1,
   labels: { worksheet: "Steps", section: "Step" },
 
   start: {
@@ -114,6 +115,7 @@ export default {
     {
       id: "step1",
       title: "Sort the questions",
+      tools: ["q2", "q1"],
       introduction: [
         "Hard cases tangle different kinds of question together. Pull them apart before you try to answer anything. Each kind is answered a different way: a factual question with evidence, a legal question by checking the law, a question of preference with no reasons needed, and a moral question with reasons others can examine.",
       ],
@@ -143,6 +145,7 @@ export default {
     {
       id: "step2",
       title: "Find the reasons",
+      tools: ["q3"],
       introduction: [
         "A moral reason joins a fact in the case to something worth caring about. Reasons hide in a few familiar places. Ask whether anyone could be harmed or helped, whether someone's choices are being respected, whether anyone is treated unfairly, whether someone has a duty, and whether trust could be strengthened or damaged.",
       ],
@@ -171,6 +174,7 @@ export default {
     {
       id: "step3",
       title: "One fact at a time",
+      tools: ["q4", "q3"],
       introduction: [
         "The principle behind a reason stays the same, but the circumstances set how much it weighs. Below are four facts that Ms. Petrakis might learn this afternoon. Take them one at a time, each on its own, against the case as it stands.",
       ],

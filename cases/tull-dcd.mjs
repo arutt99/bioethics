@@ -173,6 +173,7 @@ export default {
     {
       id: "q2",
       title: "Does the answer change when one fact changes?",
+      tools: ["q4"],
       introduction: ["Here are five versions of what could happen on Thursday. Take each on its own, against the plan as it stands. For each, keep your first answer or change it."],
       blocks: [
         {
@@ -212,6 +213,7 @@ export default {
     {
       id: "q3",
       title: "What should the hospital's rule be?",
+      tools: ["q3"],
       introduction: [],
       blocks: [{ type: "prompts", ids: ["policy", "note"] }],
     },
