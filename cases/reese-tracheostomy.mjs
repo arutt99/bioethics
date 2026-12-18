@@ -147,12 +147,14 @@ export default {
     {
       id: "step1",
       title: "Set it up",
+      tools: ["q1", "q3"],
       introduction: ["You've done these moves before, so there is no model. Keep each answer short."],
       blocks: [{ type: "prompts", ids: ["decision", "options", "two-arguments"] }],
     },
     {
       id: "step2",
       title: "Line up the clear cases",
+      tools: ["q4"],
       introduction: [
         "The main way to test whether a rule fits is to compare the hard case with clear ones. Line them up, from clear cases toward the hard one, and see which circumstance changes the answer.",
       ],
@@ -182,6 +184,7 @@ export default {
     {
       id: "step3",
       title: "Change one fact, and redescribe",
+      tools: ["q4"],
       introduction: [
         "If removing a fact wouldn't change your judgment, that fact isn't doing much work. Here, the danger runs the other way: facts that shouldn't be doing any work may be doing a lot.",
       ],
@@ -214,6 +217,7 @@ export default {
     {
       id: "step4",
       title: "Lean, learn, and recommend",
+      tools: ["q5"],
       introduction: ["Answer Part 1 before you go on. A new item joins the case file when you do."],
       blocks: [
         { type: "prompts", heading: "Part 1, before the new fact", ids: ["lean-before"] },

@@ -309,7 +309,7 @@ export default {
   worksheet: [
     {
       id: "q1",
-      title: "What exactly is being decided, and who gets to decide?",
+      title: "What's being decided, and who decides?",
       introduction: ["Name the real options, which are often more than the two people are arguing about."],
       blocks: [
         { type: "items", heading: "Start with these", ids: ["request", "levy", "order"] },
@@ -328,13 +328,13 @@ export default {
       id: "q2",
       title: "What are we actually disagreeing about?",
       introduction: [
-        "Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, what matters most by argument, and who decides by law, policy, or the patient's own authority.",
+        "Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, a rule by checking whether it applies, giving it backing, or weighing reasons, and who decides by finding out what the law or policy says.",
       ],
       blocks: [{ type: "prompts", ids: ["disagreements", "default"] }],
     },
     {
       id: "q3",
-      title: "What reasons are being given, and what rule connects each to its conclusion?",
+      title: "What reasons are being given, and what rule connects them to the conclusion?",
       blocks: [
         {
           type: "optionFields",
@@ -355,9 +355,9 @@ export default {
     },
     {
       id: "q5",
-      title: "What should be done, what does that still owe the people it goes against, and what would change my mind?",
+      title: "What should be done, what is still owed, and what would change my mind?",
       introduction: [
-        "Choose from your own options, then write the consult note. Its last three parts are the rest of question 5: why the recommendation wins, what it still owes, and what would change it.",
+        "Choose from your own options, then write the consult note. Its last four parts are the rest of question 5: why the recommendation wins, why the other side doesn't, what it still owes, and what would change it.",
       ],
       blocks: [
         { type: "prompts", ids: ["choice"] },
@@ -375,7 +375,7 @@ export default {
       help: "There may be more than one decision, such as whether the feedings stop and who stops them.",
       required: true,
     },
-    deciders: { type: "textarea", label: "Who gets to decide each part? Who else is affected?", shortLabel: "Who decides", required: true },
+    deciders: { type: "textarea", label: "Who decides each part of this decision, who should be heard without deciding, and when is it due?", shortLabel: "Who decides", required: true },
     "initial-view": {
       type: "textarea",
       label: "Your committee's first view, before you've opened much of the case file. It's fine if it changes.",
@@ -384,7 +384,7 @@ export default {
     },
     disagreements: {
       type: "textarea",
-      label: "Name each disagreement in the case. Is it about a fact, what a word means, whether something is justified, or who decides? How would each be settled?",
+      label: "Name each disagreement in the case. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision?",
       shortLabel: "The disagreements",
       help: "Look at what \"treatment\" and \"the dying process\" mean to each person.",
       required: true,
@@ -397,7 +397,7 @@ export default {
     },
     warrant: {
       type: "textarea",
-      label: "Lay out Mrs. Levy's argument and the physician's. State each claim, its grounds, and its warrant. If a warrant is unstated, put it in words its holder would recognize as their own.",
+      label: "Lay out Mrs. Levy's argument and the physician's. State each claim, its grounds, and its warrant. If a warrant is unstated, put it in words its holder would recognize as their own. Add each argument's \"unless\": when would it stop working?",
       shortLabel: "Claim, grounds, and warrant",
       required: true,
     },
@@ -415,7 +415,7 @@ export default {
     },
     breaks: {
       type: "textarea",
-      label: "Where could each argument break? Name the fact, word, or rule each one depends on, and say what the case file shows about it.",
+      label: "Where could each argument break: in its grounds (is a fact wrong?), in whether its rule fits this case (compare a clear case), or in similar cases (would the same reasoning hold up there)? Say what the case file shows.",
       shortLabel: "Where each argument breaks",
       required: true,
     },

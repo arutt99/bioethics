@@ -118,6 +118,7 @@ export default {
     {
       id: "q2",
       title: "Does the answer change when one fact changes?",
+      tools: ["q4"],
       introduction: [
         "The case file doesn't say who will supervise Dr. Collins. Here are three possibilities, and two things Mr. Evans might say. For each, keep your first answer or change it.",
       ],
@@ -159,6 +160,7 @@ export default {
     {
       id: "q3",
       title: "What should the hospital's rule be?",
+      tools: ["q3"],
       introduction: [],
       blocks: [{ type: "prompts", ids: ["policy", "note"] }],
     },

@@ -1215,6 +1215,78 @@ input[type="text"]:focus {
 .start-actions {
   margin-top: 20px;
 }
+.btn.small {
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Toolkit ---------- */
+
+.tools-link {
+  margin: 4px 0 20px;
+}
+.actions.tools-top {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: none;
+}
+.tool-group {
+  margin-top: 28px;
+}
+.tool-group h3 {
+  margin-bottom: 4px;
+  color: var(--navy);
+}
+.tool-table-wrap {
+  overflow-x: auto;
+  margin: 8px 0 12px;
+}
+.tool-table {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.tool-table th,
+.tool-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px;
+  border-top: 1px solid var(--rule);
+}
+.tool-table thead th {
+  background: var(--tint);
+  color: var(--navy-dark);
+  border-top: none;
+}
+.tool-table tbody th {
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .tool-table {
+    min-width: 0;
+  }
+  .tool-table thead {
+    display: none;
+  }
+  .tool-table tr {
+    display: block;
+    padding: 8px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .tool-table th,
+  .tool-table td {
+    display: block;
+    border-top: none;
+    padding: 2px 0;
+  }
+  .tool-table td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+}
 .btn.start {
   font-size: 1.125rem;
   padding: 12px 28px;
@@ -1398,7 +1470,7 @@ input[type="text"]:focus {
   <p>Answers stay in this browser unless you export or download them. Using a shared computer? <button type="button" class="link-button" id="clear-saved">Clear my saved answers</button></p>
 </footer>
 <div class="visually-hidden" id="live" aria-live="polite"></div>
-<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"caleb-comfort","version":"0.1-draft","title":"Caleb and the Medicines His Mother Refuses (Focus Case)","versionNote":"Draft 0.1. The medical background needs a clinician's check, and the state's law is invented for this case.","start":{"heading":"Caleb and the Medicines His Mother Refuses","lead":"A 17-year-old with bone cancer is dying in a children's hospital. He is in pain and short of breath, and he asks for the medicines that help. His mother, who calls in from home, refuses some of them because she believes they make him \"out of it\" and fears they will hasten his death. The hospital's lawyer says she has the legal authority to refuse. His palliative care team asks the ethics committee what it may do tonight.","sections":[{"heading":"Before you begin","paragraphs":["This case involves the death of a teenager from cancer. If that is hard for you right now, tell your instructor; you don't have to say why."]}]},"caseFile":{"heading":"Case file"},"labels":{"worksheet":"The three questions","section":"Question"},"part":null,"outline":[{"id":"q1","number":1,"title":"Does Ms. Moore's refusal cross the harm threshold, as the case stands?","partLabel":null,"partOrder":-1},{"id":"q2","number":2,"title":"Does the answer change when one fact changes?","partLabel":null,"partOrder":-1},{"id":"q3","number":3,"title":"What should the hospital's rule be?","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"q1","title":"Does Ms. Moore's refusal cross the harm threshold, as the case stands?","blocks":[{"type":"items","heading":"The case file","ids":["request","caleb","dawn","opioids","law-policy"]},{"type":"prompts","ids":["threshold","assent","first-answer"]}]},{"id":"q2","title":"Does the answer change when one fact changes?","introduction":["Here are five versions of the decision in front of the team. Take each on its own, against the case as it stands. For each, keep your first answer or change it."],"blocks":[{"type":"reveal","after":"first-answer","heading":"Five versions of the case","locked":"The five versions open after you write your first answer in Question 1.","blocks":[{"type":"record","heading":"The decision","rows":[["A","Scheduled methadone for his pain, which his mother refuses."],["B","Lorazepam for his anxiety and panic when breathless, which his mother also refuses."],["C","Whether to attempt CPR if his heart stops. He says, \"Whatever my mom says.\" She says, \"Do everything.\""],["D","Everything is the same, except that Caleb turned 18 last week."],["E","Caleb asks to go home tomorrow, where his mother will control every dose."]]}]},{"type":"prompts","heading":"Same or changed","intro":"For each version, does your first answer stand or change? One line each.","ids":["version-a","version-b","version-c","version-d","version-e"]},{"type":"prompts","ids":["deciding-fact","a-and-b"]}]},{"id":"q3","title":"What should the hospital's rule be?","introduction":[],"blocks":[{"type":"prompts","ids":["policy","note"]}]}],"items":{"request":{"kind":"record","look":"letter","title":"Request for ethics consultation","bandLabel":"Consultation request","summary":"The palliative care team's account and question.","source":"Nadia Ferrante, nurse practitioner, pediatric palliative care, Friday 4:15 p.m.","sections":[{"heading":"Details","rows":[["Patient","Caleb Moore, 17 (18 in five months)"],["Diagnosis","Osteosarcoma (bone cancer) of the right shoulder and chest wall, now spread to both lungs. No further cancer treatment is expected to help. His doctors expect him to live weeks, perhaps less."]]},{"heading":"Reason for request","paragraphs":["Caleb is in severe pain and struggles to breathe. On scheduled methadone, an opioid pain medicine, his pain scores dropped from 9 of 10 to 3, and he slept through the night for the first time in weeks. His mother, Dawn Moore, has told the nurses by phone to stop giving the scheduled doses because he seems \"too sleepy\" on video calls. She also refuses lorazepam, a medicine for anxiety that also eases the panic of breathlessness, saying it makes him \"out of it.\" She asked whether stopping the methadone could kill him. We told her no, but that stopping it suddenly would cause withdrawal and much more pain. She said, \"Let him go through withdrawal, as long as it doesn't kill him.\"","Caleb asks us for both medicines. Yesterday, while his mother was at church, he called 911 from home himself to be brought in. He tells us he wants to go home to die with his family once his pain is controlled. On whether to have CPR if his heart stops, he says he'll do \"whatever my mom says.\"","Child protective services has declined to open a case. The hospital's lawyer says Ms. Moore is his legal decision-maker until he turns 18."]},{"heading":"Question for the committee","paragraphs":["May we give Caleb his scheduled pain medicine, and the anxiety medicine, over his mother's refusal? What should we do about his code status and his wish to go home?"]}],"number":1,"isNew":false},"caleb":{"kind":"person","title":"Caleb Moore","role":"Patient","summary":"What he wants, and how he feels about his mother.","questions":[{"question":"How are you feeling today?","answer":["Better than Tuesday. When they give me the medicine on time, I can actually breathe. When they skip it, it's like drowning and somebody's sitting on my shoulder."]},{"question":"Your mom doesn't want you to have some of the medicines. What do you think?","answer":["I want them. I'm not out of it. I'm just not screaming. She's scared. She thinks if I'm sleepy I'm dying faster. I love her. I don't want to fight her. Can't you just give them to me and not make it a whole thing?"]},{"question":"What about if your heart stops? Do you want CPR?","answer":["Whatever my mom says. Don't ask me that one. I don't want to be the one who says it."]},{"question":"What do you want most?","answer":["To go home and not hurt. I want to be in my own room with my sister and my dog. And I don't want to go back to the ICU. Ever."]}],"number":2,"isNew":false},"dawn":{"kind":"person","title":"Dawn Moore","role":"Caleb's mother (by phone)","summary":"Why she refuses the medicines, and what she hopes for.","questions":[{"question":"Why don't you want him to have the methadone on a schedule?","answer":["Because every time I see him on the screen, he's half asleep. That's not my son. If he needs something when it hurts, fine. But I'm not letting you keep him drugged so he goes quietly."]},{"question":"And the anxiety medicine?","answer":["It makes him out of it. I said no and I mean no."]},{"question":"What are you hoping for?","answer":["I'm hoping for a miracle. I've called his old doctor about chemo. I asked about a lung transplant. Everybody here has given up on him. I haven't."]},{"question":"Can you come in tonight?","answer":["I can't watch him like this. I'll call."]}],"number":3,"isNew":false},"opioids":{"kind":"background","title":"Pain medicine and breathlessness at the end of life","summary":"What scheduled opioids and anti-anxiety medicines do, and the fear that they hasten death.","sections":[{"heading":"What they are","paragraphs":["Opioids such as methadone and morphine relieve severe pain and also ease the feeling of breathlessness. Given on a schedule, they keep pain from building up between doses. Anti-anxiety medicines such as lorazepam calm the panic that often comes with struggling to breathe."]},{"heading":"Common misunderstandings","items":["That opioids given for pain and breathlessness, in doses adjusted to the patient's symptoms, shorten life. Studies of patients in hospice and palliative care have generally not found that they do.","That drowsiness means overdose. Many patients are sleepy for a few days when pain finally eases, because they are catching up on lost sleep.","That stopping an opioid is harmless. Stopping a scheduled opioid suddenly causes withdrawal: sweating, agitation, diarrhea, and worse pain."]}],"number":4,"isNew":false},"law-policy":{"kind":"policy","title":"State law and hospital policy","bandLabel":"Law and policy","summary":"Who may consent for a 17-year-old here, and what the hospital's rules say.","sections":[{"heading":"State law (invented for this case)","items":["A parent or legal guardian consents to medical treatment for a minor under 18, except for care the law lets minors consent to on their own, such as treatment for sexually transmitted infections and some mental health care.","The state has no mature minor statute, and its courts have not decided whether a mature minor may make other treatment decisions.","A court may order treatment for a minor over a parent's objection when the refusal amounts to medical neglect."]},{"heading":"Hospital policy","items":["The care team should seek the assent of every child who can give it, and take a child's dissent seriously.","When the team believes a parent's decision exposes a child to serious harm, it should seek an ethics consultation and legal advice, and may petition a court.","The policy does not address symptom relief at the end of life when a parent refuses it."]}],"number":5,"isNew":false}},"itemOrder":["request","caleb","dawn","opioids","law-policy"],"prompts":{"threshold":{"type":"textarea","label":"Run Diekema's conditions on Ms. Moore's refusal of the scheduled methadone. Is there a significant risk of serious harm? Is it imminent? Is the treatment necessary and of proven benefit? Is there a less intrusive option? The threshold was built for refusals of life-saving treatment. Does it fit a refusal of comfort?","shortLabel":"The harm threshold","required":true,"rows":7,"id":"threshold"},"assent":{"type":"textarea","label":"Caleb asks for the medicines. How much should a 17-year-old's request count here, compared with a 17-year-old's refusal of curative treatment, like Cassandra's?","shortLabel":"Caleb's voice","required":true,"id":"assent"},"first-answer":{"type":"textarea","label":"In one or two sentences: may the team give Caleb his scheduled methadone tonight over his mother's refusal?","shortLabel":"First answer","required":true,"rows":3,"id":"first-answer"},"version-a":{"type":"text","label":"A: the scheduled methadone","shortLabel":"Version A","required":true,"id":"version-a"},"version-b":{"type":"text","label":"B: the lorazepam","shortLabel":"Version B","required":true,"id":"version-b"},"version-c":{"type":"text","label":"C: CPR, where he defers to her","shortLabel":"Version C","required":true,"id":"version-c"},"version-d":{"type":"text","label":"D: he has just turned 18","shortLabel":"Version D","required":true,"id":"version-d"},"version-e":{"type":"text","label":"E: he wants to go home","shortLabel":"Version E","required":true,"id":"version-e"},"deciding-fact":{"type":"textarea","label":"Which fact did the work when your answer changed? If nothing changed it, why not?","shortLabel":"The deciding fact","required":true,"id":"deciding-fact"},"a-and-b":{"type":"textarea","label":"Suppose the team gives the pain medicine over Ms. Moore's refusal but honors her refusal of the anxiety medicine. Is there a principled difference between A and B, or is that a compromise that splits the difference? Defend your answer.","shortLabel":"Pain but not anxiety?","required":true,"rows":5,"id":"a-and-b"},"policy":{"type":"textarea","label":"The hospital's policy is silent on symptom relief when a parent refuses it. Write one or two sentences of policy that would give the right answer in every version from Question 2. If no rule can, say which version it gets wrong and what has to be left to judgment.","shortLabel":"The policy","required":true,"rows":5,"id":"policy"},"note":{"type":"textarea","label":"Note to the palliative care team: what to do tonight, what to say to Ms. Moore, and the one fact that would change your advice.","shortLabel":"Note to the team","required":true,"rows":6,"id":"note"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{},"lists":{},"report":{"title":"Focus case report","heading":"Focus case report: Caleb and the Medicines His Mother Refuses","filename":"caleb-comfort-report.html","sections":[{"title":"Note to the palliative care team","ids":["note"]},{"title":"Question 1. The harm threshold","ids":["threshold","assent","first-answer"]},{"title":"Question 2. When one fact changes","ids":["version-a","version-b","version-c","version-d","version-e","deciding-fact","a-and-b"]},{"title":"Question 3. The policy","ids":["policy"]}]}}</script>
+<script id="ethos-case" type="application/json">{"schemaVersion":2,"id":"caleb-comfort","version":"0.1-draft","title":"Caleb and the Medicines His Mother Refuses (Focus Case)","versionNote":"Draft 0.1. The medical background needs a clinician's check, and the state's law is invented for this case.","start":{"heading":"Caleb and the Medicines His Mother Refuses","lead":"A 17-year-old with bone cancer is dying in a children's hospital. He is in pain and short of breath, and he asks for the medicines that help. His mother, who calls in from home, refuses some of them because she believes they make him \"out of it\" and fears they will hasten his death. The hospital's lawyer says she has the legal authority to refuse. His palliative care team asks the ethics committee what it may do tonight.","sections":[{"heading":"Before you begin","paragraphs":["This case involves the death of a teenager from cancer. If that is hard for you right now, tell your instructor; you don't have to say why."]}]},"caseFile":{"heading":"Case file"},"labels":{"worksheet":"The three questions","section":"Question"},"toolkit":{"heading":"Toolkit","lead":"Tools for answering each of the five questions. Open one when a question asks you to use it, then go back to your answer.","groups":[{"id":"q1","number":1,"title":"What’s being decided, and who decides?","tools":[{"title":"The four topics","body":[{"p":"Four places to look for the facts of a medical case. Under each, note what is still unknown."},{"ul":["Medical facts: what can medicine actually do here, and how sure are we?","Patient’s wishes: what does this patient want, and does he understand what he is choosing?","Quality of life: what would each outcome mean to him, judged by his values rather than ours?","Surrounding context: who and what else shapes this decision, and what can’t be changed today?"]}]},{"title":"Who decides","body":[{"p":"Most cases involve several people, each with authority over a different part of the choice. Ask who decides each part, who should be heard even though they don’t decide, and when the decision is due."},{"p":"When a patient can’t speak, a surrogate may speak for him, and who that is depends on the law."}]},{"title":"A fair question","body":[{"p":"Name the decision and the person making it, without hiding a verdict in the words. “Was the nurse justified in telling the daughter first?” is fair. “Should nurses be allowed to betray their patients’ trust?” has already decided."}]},{"title":"Loaded words","body":[{"p":"Words that carry a judgment inside them, such as “giving up,” “pulling the plug,” or “forcing treatment on him.” Restate the situation in neutral words and see whether the argument still works."}]},{"title":"The real options","body":[{"p":"There are usually more than two. Look for a short delay that buys time to learn something, a compromise that meets part of each side’s concern, or a change that makes the conflict disappear."}]}]},{"id":"q2","number":2,"title":"What are we actually disagreeing about?","tools":[{"title":"Four kinds of question","body":[{"p":"Hard cases tangle these together. Pull them apart, because each is answered a different way."},{"table":{"head":["Kind","What it asks","How you answer it"],"rows":[["Factual","What is true?","Evidence, records, and expert knowledge"],["Legal","What does the law require or allow?","Laws, regulations, and court decisions"],["Preference","What does someone like?","No reasons needed"],["Moral","What ought to be done?","Reasons that others can examine"]]}}]},{"title":"Find where people part","body":[{"p":"Finish the sentence: “We both agree that ___, but we disagree about ___.”"}]},{"title":"Established facts, assumptions, and uncertainties","body":[{"p":"An established fact is something the evidence clearly shows. An assumption is something people treat as true without having checked it. An uncertainty is something nobody yet knows."},{"p":"Assumptions are the dangerous ones, because they feel like facts. Ask whether each one can be checked before anyone has to act, and ask what each person is in a position to know."}]},{"title":"The two-answers test","body":[{"p":"Imagine two different answers to a missing fact. If the decision would flip, that is the fact to go and find."},{"p":"If it wouldn’t, ask whether the answer would still change how soon you must act, how confident you can be, what precautions you take, or what you owe someone. If it changes none of these, it can wait."}]},{"title":"Kinds of disagreement","body":[{"table":{"head":["Kind","What it is about","How it is settled"],"rows":[["Fact","What is true","Finding out: asking, testing, checking records"],["Word","What someone means","Asking the speaker what he meant"],["Rules: whether the rule applies here","Both accept a rule, but disagree about whether this case meets its conditions","Checking the rule’s conditions; more facts may settle it"],["Rules: whether the rule is right","Whether the rule itself should be accepted","Giving the rule its backing"],["Rules: which reason should win","Both agree the rule applies, but disagree about which reason has priority","Weighing the reasons"],["Who decides","Whose choice it is","Finding out what the law or policy says, then asking whether it is right"]]}},{"p":"Only the last two forms of rules disagreement are true clashes of values. Before you argue about priority, make sure you aren’t really arguing about a fact or a word."}]},{"title":"A first diagnosis","body":[{"p":"Name the kind of disagreement as a working guess. Laying out the arguments may confirm it or change it."}]}]},{"id":"q3","number":3,"title":"What reasons are being given, and what rule connects them to the conclusion?","tools":[{"title":"Where reasons hide","body":[{"p":"A moral reason joins a fact in the case to a principle. To find reasons, ask:"},{"ul":["Could anyone be harmed or helped?","Are people’s own choices being respected?","Is anyone being treated unfairly?","Does someone have a duty because of a job, a promise, or a relationship?","Could trust be strengthened or damaged?"]},{"p":"These are prompts, not a checklist. Running through them often turns up a reason nobody had mentioned."}]},{"title":"Four principles as rules","body":[{"p":"In medicine, these are the most common rules linking facts to conclusions. Each one tells you which facts count as reasons."},{"table":{"head":["Principle","The rule","Makes these facts count"],"rows":[["Respect for autonomy","Adults able to decide may make choices about their own bodies and lives, based on their own values","The patient’s informed wishes"],["Nonmaleficence","Don’t cause harm, or risk it, without a good reason","Risks and harms"],["Beneficence","Act for the person’s good: prevent and remove harms, and weigh benefits against burdens","Benefits"],["Justice","Treat similar cases alike, and share benefits, burdens, and scarce resources fairly","How others are treated"]]}},{"p":"Naming a principle isn’t enough. Name the fact that gives the reason its weight here, because circumstances, not principles, set how much a reason counts."}]},{"title":"Claim, grounds, and warrant","body":[{"p":"The claim is what someone wants you to accept or do. The grounds are the facts offered in support. The warrant is the rule that connects them, often left unsaid."},{"p":"“Take an umbrella” (claim), “the forecast says 80 percent chance of rain” (grounds), “when rain is likely and you don’t want to get wet, bring an umbrella” (warrant). Doubting the grounds is a question for evidence. Doubting the warrant needs an argument about when the rule applies."}]},{"title":"Finding an unstated warrant","body":[{"p":"Ask what rule someone would have to accept for those grounds to support that claim. Then state it in words the speaker would recognize as her own."},{"p":"The same grounds can support very different claims, and some need a much harder rule to defend than others."}]},{"title":"Whose words?","body":[{"p":"Keep three things apart: quoting what someone said, guessing what she means (and letting her correct you), and building the strongest argument you can for her side. The third may be a good argument, but it is yours, not hers."}]},{"title":"Backing","body":[{"p":"The deeper reasons for accepting a warrant. Ask: someone accepts every fact but doubts the rule; what would persuade her?"},{"p":"Try answering without the principle’s name, since “because he has autonomy” only names what she is asking you to defend."}]},{"title":"The “unless”","body":[{"p":"The conditions under which an argument would stop working. Finish the sentence “___ should happen unless ___.”"},{"p":"When two opposing arguments’ “unless” clauses point at the same fact, you have found the center of the disagreement."}]}]},{"id":"q4","number":4,"title":"What’s the strongest case for the other side, and where could each argument break?","tools":[{"title":"The strongest version","body":[{"p":"State each side as its best defender would. The test: would the people who hold the view say, “Yes, that’s exactly why I believe it”? If you only answer a weak version, you haven’t tested your own view."}]},{"title":"Repair before you answer","body":[{"p":"Most weak arguments reach for a real concern and state it badly. Find the stronger version of the concern and respond to that."}]},{"title":"Three places an argument can break","body":[{"ol":["The grounds. Is a fact wrong? An argument can look powerful because it rests on a shaky assumption. Challenging the fact doesn’t reject the value behind it.","The warrant. Does the rule really apply here? A sound rule can still fail to fit the case. Check it by comparing with clear cases.","Consistency. Would the same reasoning hold up in similar cases? A reason that commits you to conclusions you can’t accept elsewhere has to be narrowed, explained, or dropped."]}]},{"title":"The clear-case check","body":[{"p":"A clear case is one whose answer almost everyone accepts."},{"ol":["Name the clear case you are comparing with, and its answer.","Say what made it clear: which feature settled the answer.","Check whether that feature is present in the hard case."]},{"p":"Surface resemblance is the most common trap. If two cases differ in the feature that settled the clear one, the comparison fails, however much else they share."}]},{"title":"Lining up cases","body":[{"p":"Start from a clear case and move step by step toward the hard one. Watch which circumstance changes the answer while the rule stays the same."}]},{"title":"Change one fact at a time","body":[{"p":"If your judgment wouldn’t change, check whether your confidence or precautions would. If nothing changes, the fact isn’t doing much work."},{"p":"Don’t change two facts at once, or you may remove the very thing that makes the case hard."}]},{"title":"Redescribe the case","body":[{"p":"Ask whether another accurate description would call up different clear cases. “Taking a car without permission” and “acting in an emergency” can describe the same event."}]},{"title":"Weak-argument patterns","body":[{"p":"Each is a problem with the grounds, the warrant, or the question."},{"table":{"head":["Pattern","What goes wrong","What to ask"],"rows":[["False choice","Two options presented as the only ones","What else could be done?"],["Attacking the person","Answers who made the argument, not what it says","Are the grounds accurate and the warrant sound, whoever offers them?"],["Slippery slope","Claims one step leads to something terrible through a chain of steps","What evidence supports each link, and what would stop it?"],["Appeal to what is usual","Treats a common practice as automatically right","What problem was the practice meant to solve, and does it still solve it?"],["Hasty generalization","Builds a rule from too few cases","Can one case settle this, or only raise the question?"],["Loaded words","Slips a conclusion into the description","Does the argument still work in neutral words?"]]}}]},{"title":"Cautions about clear cases","body":[{"p":"Judgments nearly everyone shares can still be wrong; agreement isn’t proof. And almost any hard case resembles several clear ones. Ask what someone who disagrees with you would choose as the clear case."}]}]},{"id":"q5","number":5,"title":"What should be done, what is still owed, and what would change my mind?","tools":[{"title":"Questions for weighing","body":[{"p":"These are questions for judgment, not a scoring system. Asking each one keeps you from skipping one."},{"table":{"head":["Consideration","Question to ask"],"rows":[["Seriousness","How large is the harm or benefit at stake, and how long would it last?"],["Likelihood","How likely is it to happen?"],["Reversibility","Could the decision, or the harm it causes, be undone if it turns out to be wrong?"],["Alternatives","Can the competing reasons both be honored, or the same goal be reached with less harm?"],["Distribution","Who gets the benefit, and who pays for it?"],["Authority","Who has authority over the choice?"],["Vulnerability","Who is least able to protect their own interests?"],["Burden of proof","If a fact is missing, which side has to show it, and how much evidence is enough?"]]}}]},{"title":"Saying why one reason wins","body":[{"p":"Try: “Although ___ gives us a serious reason to ___, it is outweighed here by ___ because ___. It would win instead if ___.” Most of the work is in the “because.”"},{"p":"A useful sentence: “That concern is legitimate, but it doesn’t justify this action in these circumstances.”"}]},{"title":"Presumption and burden of proof","body":[{"p":"When a fact that would settle the case can’t be found in time, decide which way to lean. A presumption is what you go with unless there is enough reason to change course. The burden of proof is the job of showing there is; the side that carries it loses if the evidence runs out."},{"p":"How much evidence is enough depends on how serious each possible mistake would be, who would bear it, and whether it could be put right. Say where you put the burden, why, and how much evidence it takes."}]},{"title":"Seven ways to answer the other side","body":[{"table":{"head":["Move","What it does","Fits a disagreement about"],"rows":[["Refute","Shows that one of its facts is false","Fact"],["Undercut","Shows that its facts, even if true, don’t support its conclusion","Whether a rule applies"],["Distinguish","Shows that this case differs, in a way that matters, from the case it relies on","Whether a rule applies"],["Qualify","Accepts its concern, but shows where that concern’s limits lie","Whether a rule applies"],["Outweigh","Grants that it offers a real reason, and explains why a different reason deserves priority here","Which reason should win"],["Accommodate","Finds an option that meets both concerns","Almost any kind"],["Concede","Admits that the objection succeeds, and changes your view","Any kind"]]}},{"p":"None of the seven settles who decides; that is settled by the law or policy, then by arguing about whether it is right. Know which move you are making. If you say you refuted an argument when you only outweighed it, you have claimed more than you showed."}]},{"title":"A complete recommendation","body":[{"ol":["Says what should be done, by whom, and when.","Gives your strongest reasons, tied to the facts.","Explains why the strongest argument on the other side doesn’t lead to a better conclusion, and which move you make against it, or changes your position if it does.","Says what the decision still owes the side it goes against. A reason that loses doesn’t simply vanish; it still asks something.","Says what would change your mind: the smallest change to the facts that would lead you to a different judgment. If you can’t think of one, your judgment may not be responding to the facts."]}]}]}]},"part":null,"outline":[{"id":"q1","number":1,"title":"Does Ms. Moore's refusal cross the harm threshold, as the case stands?","partLabel":null,"partOrder":-1},{"id":"q2","number":2,"title":"Does the answer change when one fact changes?","partLabel":null,"partOrder":-1},{"id":"q3","number":3,"title":"What should the hospital's rule be?","partLabel":null,"partOrder":-1}],"worksheet":[{"id":"q1","title":"Does Ms. Moore's refusal cross the harm threshold, as the case stands?","blocks":[{"type":"items","heading":"The case file","ids":["request","caleb","dawn","opioids","law-policy"]},{"type":"prompts","ids":["threshold","assent","first-answer"]}],"toolGroups":[]},{"id":"q2","title":"Does the answer change when one fact changes?","tools":["q4"],"introduction":["Here are five versions of the decision in front of the team. Take each on its own, against the case as it stands. For each, keep your first answer or change it."],"blocks":[{"type":"reveal","after":"first-answer","heading":"Five versions of the case","locked":"The five versions open after you write your first answer in Question 1.","blocks":[{"type":"record","heading":"The decision","rows":[["A","Scheduled methadone for his pain, which his mother refuses."],["B","Lorazepam for his anxiety and panic when breathless, which his mother also refuses."],["C","Whether to attempt CPR if his heart stops. He says, \"Whatever my mom says.\" She says, \"Do everything.\""],["D","Everything is the same, except that Caleb turned 18 last week."],["E","Caleb asks to go home tomorrow, where his mother will control every dose."]]}]},{"type":"prompts","heading":"Same or changed","intro":"For each version, does your first answer stand or change? One line each.","ids":["version-a","version-b","version-c","version-d","version-e"]},{"type":"prompts","ids":["deciding-fact","a-and-b"]}],"toolGroups":["q4"]},{"id":"q3","title":"What should the hospital's rule be?","tools":["q3"],"introduction":[],"blocks":[{"type":"prompts","ids":["policy","note"]}],"toolGroups":["q3"]}],"items":{"request":{"kind":"record","look":"letter","title":"Request for ethics consultation","bandLabel":"Consultation request","summary":"The palliative care team's account and question.","source":"Nadia Ferrante, nurse practitioner, pediatric palliative care, Friday 4:15 p.m.","sections":[{"heading":"Details","rows":[["Patient","Caleb Moore, 17 (18 in five months)"],["Diagnosis","Osteosarcoma (bone cancer) of the right shoulder and chest wall, now spread to both lungs. No further cancer treatment is expected to help. His doctors expect him to live weeks, perhaps less."]]},{"heading":"Reason for request","paragraphs":["Caleb is in severe pain and struggles to breathe. On scheduled methadone, an opioid pain medicine, his pain scores dropped from 9 of 10 to 3, and he slept through the night for the first time in weeks. His mother, Dawn Moore, has told the nurses by phone to stop giving the scheduled doses because he seems \"too sleepy\" on video calls. She also refuses lorazepam, a medicine for anxiety that also eases the panic of breathlessness, saying it makes him \"out of it.\" She asked whether stopping the methadone could kill him. We told her no, but that stopping it suddenly would cause withdrawal and much more pain. She said, \"Let him go through withdrawal, as long as it doesn't kill him.\"","Caleb asks us for both medicines. Yesterday, while his mother was at church, he called 911 from home himself to be brought in. He tells us he wants to go home to die with his family once his pain is controlled. On whether to have CPR if his heart stops, he says he'll do \"whatever my mom says.\"","Child protective services has declined to open a case. The hospital's lawyer says Ms. Moore is his legal decision-maker until he turns 18."]},{"heading":"Question for the committee","paragraphs":["May we give Caleb his scheduled pain medicine, and the anxiety medicine, over his mother's refusal? What should we do about his code status and his wish to go home?"]}],"number":1,"isNew":false},"caleb":{"kind":"person","title":"Caleb Moore","role":"Patient","summary":"What he wants, and how he feels about his mother.","questions":[{"question":"How are you feeling today?","answer":["Better than Tuesday. When they give me the medicine on time, I can actually breathe. When they skip it, it's like drowning and somebody's sitting on my shoulder."]},{"question":"Your mom doesn't want you to have some of the medicines. What do you think?","answer":["I want them. I'm not out of it. I'm just not screaming. She's scared. She thinks if I'm sleepy I'm dying faster. I love her. I don't want to fight her. Can't you just give them to me and not make it a whole thing?"]},{"question":"What about if your heart stops? Do you want CPR?","answer":["Whatever my mom says. Don't ask me that one. I don't want to be the one who says it."]},{"question":"What do you want most?","answer":["To go home and not hurt. I want to be in my own room with my sister and my dog. And I don't want to go back to the ICU. Ever."]}],"number":2,"isNew":false},"dawn":{"kind":"person","title":"Dawn Moore","role":"Caleb's mother (by phone)","summary":"Why she refuses the medicines, and what she hopes for.","questions":[{"question":"Why don't you want him to have the methadone on a schedule?","answer":["Because every time I see him on the screen, he's half asleep. That's not my son. If he needs something when it hurts, fine. But I'm not letting you keep him drugged so he goes quietly."]},{"question":"And the anxiety medicine?","answer":["It makes him out of it. I said no and I mean no."]},{"question":"What are you hoping for?","answer":["I'm hoping for a miracle. I've called his old doctor about chemo. I asked about a lung transplant. Everybody here has given up on him. I haven't."]},{"question":"Can you come in tonight?","answer":["I can't watch him like this. I'll call."]}],"number":3,"isNew":false},"opioids":{"kind":"background","title":"Pain medicine and breathlessness at the end of life","summary":"What scheduled opioids and anti-anxiety medicines do, and the fear that they hasten death.","sections":[{"heading":"What they are","paragraphs":["Opioids such as methadone and morphine relieve severe pain and also ease the feeling of breathlessness. Given on a schedule, they keep pain from building up between doses. Anti-anxiety medicines such as lorazepam calm the panic that often comes with struggling to breathe."]},{"heading":"Common misunderstandings","items":["That opioids given for pain and breathlessness, in doses adjusted to the patient's symptoms, shorten life. Studies of patients in hospice and palliative care have generally not found that they do.","That drowsiness means overdose. Many patients are sleepy for a few days when pain finally eases, because they are catching up on lost sleep.","That stopping an opioid is harmless. Stopping a scheduled opioid suddenly causes withdrawal: sweating, agitation, diarrhea, and worse pain."]}],"number":4,"isNew":false},"law-policy":{"kind":"policy","title":"State law and hospital policy","bandLabel":"Law and policy","summary":"Who may consent for a 17-year-old here, and what the hospital's rules say.","sections":[{"heading":"State law (invented for this case)","items":["A parent or legal guardian consents to medical treatment for a minor under 18, except for care the law lets minors consent to on their own, such as treatment for sexually transmitted infections and some mental health care.","The state has no mature minor statute, and its courts have not decided whether a mature minor may make other treatment decisions.","A court may order treatment for a minor over a parent's objection when the refusal amounts to medical neglect."]},{"heading":"Hospital policy","items":["The care team should seek the assent of every child who can give it, and take a child's dissent seriously.","When the team believes a parent's decision exposes a child to serious harm, it should seek an ethics consultation and legal advice, and may petition a court.","The policy does not address symptom relief at the end of life when a parent refuses it."]}],"number":5,"isNew":false}},"itemOrder":["request","caleb","dawn","opioids","law-policy"],"prompts":{"threshold":{"type":"textarea","label":"Run Diekema's conditions on Ms. Moore's refusal of the scheduled methadone. Is there a significant risk of serious harm? Is it imminent? Is the treatment necessary and of proven benefit? Is there a less intrusive option? The threshold was built for refusals of life-saving treatment. Does it fit a refusal of comfort?","shortLabel":"The harm threshold","required":true,"rows":7,"id":"threshold"},"assent":{"type":"textarea","label":"Caleb asks for the medicines. How much should a 17-year-old's request count here, compared with a 17-year-old's refusal of curative treatment, like Cassandra's?","shortLabel":"Caleb's voice","required":true,"id":"assent"},"first-answer":{"type":"textarea","label":"In one or two sentences: may the team give Caleb his scheduled methadone tonight over his mother's refusal?","shortLabel":"First answer","required":true,"rows":3,"id":"first-answer"},"version-a":{"type":"text","label":"A: the scheduled methadone","shortLabel":"Version A","required":true,"id":"version-a"},"version-b":{"type":"text","label":"B: the lorazepam","shortLabel":"Version B","required":true,"id":"version-b"},"version-c":{"type":"text","label":"C: CPR, where he defers to her","shortLabel":"Version C","required":true,"id":"version-c"},"version-d":{"type":"text","label":"D: he has just turned 18","shortLabel":"Version D","required":true,"id":"version-d"},"version-e":{"type":"text","label":"E: he wants to go home","shortLabel":"Version E","required":true,"id":"version-e"},"deciding-fact":{"type":"textarea","label":"Which fact did the work when your answer changed? If nothing changed it, why not?","shortLabel":"The deciding fact","required":true,"id":"deciding-fact"},"a-and-b":{"type":"textarea","label":"Suppose the team gives the pain medicine over Ms. Moore's refusal but honors her refusal of the anxiety medicine. Is there a principled difference between A and B, or is that a compromise that splits the difference? Defend your answer.","shortLabel":"Pain but not anxiety?","required":true,"rows":5,"id":"a-and-b"},"policy":{"type":"textarea","label":"The hospital's policy is silent on symptom relief when a parent refuses it. Write one or two sentences of policy that would give the right answer in every version from Question 2. If no rule can, say which version it gets wrong and what has to be left to judgment.","shortLabel":"The policy","required":true,"rows":5,"id":"policy"},"note":{"type":"textarea","label":"Note to the palliative care team: what to do tonight, what to say to Ms. Moore, and the one fact that would change your advice.","shortLabel":"Note to the team","required":true,"rows":6,"id":"note"},"team.name":{"type":"text","label":"Team name","shortLabel":"Team","id":"team.name"},"team.members":{"type":"text","label":"Team members","help":"List only members present for today's discussion: first and last names, separated by commas.","id":"team.members"}},"optionSets":{},"lists":{},"report":{"title":"Focus case report","heading":"Focus case report: Caleb and the Medicines His Mother Refuses","filename":"caleb-comfort-report.html","sections":[{"title":"Note to the palliative care team","ids":["note"]},{"title":"Question 1. The harm threshold","ids":["threshold","assent","first-answer"]},{"title":"Question 2. When one fact changes","ids":["version-a","version-b","version-c","version-d","version-e","deciding-fact","a-and-b"]},{"title":"Question 3. The policy","ids":["policy"]}]}}</script>
 <script>
 /*
  * ETHOS Word export. Builds a .docx file in the browser from a report model, with
@@ -1523,8 +1595,8 @@ input[type="text"]:focus {
     );
   }
 
-  function coreXml(m) {
-    var now = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+  function coreXml(m, stamp) {
+    var now = stamp.toISOString().replace(/\.\d{3}Z$/, "Z");
     return (
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" ' +
@@ -1547,6 +1619,38 @@ input[type="text"]:focus {
     );
   }
 
+  // The export time, kept in the file's custom properties (File > Info > Properties >
+  // Advanced Properties > Custom in Word). Unlike the visible "Exported" line, these
+  // don't show on the page, aren't read by screen readers, and survive re-saving in
+  // Word. The time comes from the computer's clock.
+  function customXml(m, stamp) {
+    var local;
+    try {
+      local = stamp.toLocaleString("en-US", { dateStyle: "full", timeStyle: "long" });
+    } catch (e) {
+      local = stamp.toString();
+    }
+    var props = [
+      ["ETHOS exported", "lpwstr", local],
+      ["ETHOS exported (UTC)", "filetime", stamp.toISOString().replace(/\.\d{3}Z$/, "Z")],
+      ["ETHOS case", "lpwstr", m.caseTitle + " (version " + m.version + ")" + (m.part ? ", " + m.part : "")],
+    ];
+    return (
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" ' +
+      'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">' +
+      props
+        .map(function (p, i) {
+          return (
+            '<property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="' + (i + 2) + '" name="' + xml(p[0]) + '">' +
+            "<vt:" + p[1] + ">" + xml(p[2]) + "</vt:" + p[1] + "></property>"
+          );
+        })
+        .join("") +
+      "</Properties>"
+    );
+  }
+
   var CONTENT_TYPES =
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
@@ -1555,6 +1659,7 @@ input[type="text"]:focus {
     '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
     '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
     '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+    '<Override PartName="/docProps/custom.xml" ContentType="application/vnd.openxmlformats-officedocument.custom-properties+xml"/>' +
     "</Types>";
 
   var ROOT_RELS =
@@ -1562,6 +1667,7 @@ input[type="text"]:focus {
     '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
     '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties" Target="docProps/custom.xml"/>' +
     "</Relationships>";
 
   var DOC_RELS =
@@ -1653,13 +1759,15 @@ input[type="text"]:focus {
   }
 
   function build(model) {
+    var stamp = new Date();
     var chunks = zip([
       { name: "[Content_Types].xml", data: CONTENT_TYPES },
       { name: "_rels/.rels", data: ROOT_RELS },
       { name: "word/document.xml", data: documentXml(model) },
       { name: "word/_rels/document.xml.rels", data: DOC_RELS },
       { name: "word/styles.xml", data: stylesXml() },
-      { name: "docProps/core.xml", data: coreXml(model) },
+      { name: "docProps/core.xml", data: coreXml(model, stamp) },
+      { name: "docProps/custom.xml", data: customXml(model, stamp) },
     ]);
     return new Blob(chunks, { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
   }
@@ -1687,6 +1795,7 @@ input[type="text"]:focus {
   var ITEM_ORDER = CASE.itemOrder;
   var SECTIONS = CASE.worksheet;
   var PROMPTS = CASE.prompts;
+  var TOOLKIT = CASE.toolkit; // shared tools for the five questions, or null
   var STORAGE_KEY = "ethos:" + CASE.id + ":schema" + CASE.schemaVersion;
   var POSITION = PART ? PART.id : "single";
 
@@ -2092,11 +2201,20 @@ input[type="text"]:focus {
     return view === "file" || view.indexOf("item:") === 0;
   }
 
+  function inToolkit(view) {
+    return view === "tools" || view.indexOf("tools:") === 0;
+  }
+
+  // The case file and the toolkit are places students visit from a question and come back from.
+  function aside(view) {
+    return inCaseFile(view) || inToolkit(view);
+  }
+
   function trackReturn(from, to) {
-    if (from.indexOf("ws:") === 0 && inCaseFile(to)) {
+    if (from.indexOf("ws:") === 0 && aside(to)) {
       state.position[RETURN_KEY] = from;
       returnField = lastField;
-    } else if (!inCaseFile(to)) {
+    } else if (!aside(to)) {
       delete state.position[RETURN_KEY];
     }
     if (from !== to) lastField = null;
@@ -2171,6 +2289,7 @@ input[type="text"]:focus {
     }
     var top = el("ul", null, [el("li", null, [navButton("start", "•", "Overview", null, view === "start")])]);
     if (!FILE_STEP) top.appendChild(el("li", null, [fileButton("•")]));
+    if (TOOLKIT) top.appendChild(el("li", null, [navButton("tools", "•", TOOLKIT.heading, "Tools for each question", inToolkit(view))]));
     nav.appendChild(top);
 
     nav.appendChild(el("h3", { text: WORKSHEET_NAME }));
@@ -3168,13 +3287,14 @@ input[type="text"]:focus {
       save();
     }
     main.textContent = "";
-    main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
+    main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : inToolkit(view) ? "tools" : view === "file" || view === "report" ? view : "start");
     shownReveals = [];
     ITEM_ORDER.forEach(function (id) {
       if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);
     });
     renderNav();
     if (view === "file") return renderFile();
+    if (TOOLKIT && inToolkit(view)) return renderToolkit(view === "tools" ? [] : view.slice(6).split(","));
     if (view === "report") return renderReport();
     if (view.indexOf("item:") === 0 && ITEMS[view.slice(5)]) return renderItem(view.slice(5));
     if (view.indexOf("ws:") === 0 && sectionIndex(view.slice(3)) !== -1) return renderSection(SECTIONS[sectionIndex(view.slice(3))]);
@@ -3242,6 +3362,95 @@ input[type="text"]:focus {
     }
   }
 
+  // ---------- Toolkit ----------
+
+  function toolTable(t) {
+    return el("div", { className: "tool-table-wrap" }, [
+      el("table", { className: "tool-table" }, [
+        el("thead", null, [
+          el(
+            "tr",
+            null,
+            t.head.map(function (h) {
+              return el("th", { scope: "col", text: h });
+            })
+          ),
+        ]),
+        el(
+          "tbody",
+          null,
+          t.rows.map(function (r) {
+            return el(
+              "tr",
+              null,
+              r.map(function (c, n) {
+                return n === 0 ? el("th", { scope: "row", text: c }) : el("td", { text: c, "data-label": t.head[n] });
+              })
+            );
+          })
+        ),
+      ]),
+    ]);
+  }
+
+  function toolBody(tool) {
+    return (tool.body || []).map(function (part) {
+      if (part.p) return el("p", { text: part.p });
+      if (part.ul || part.ol)
+        return el(
+          part.ol ? "ol" : "ul",
+          null,
+          (part.ul || part.ol).map(function (t) {
+            return el("li", { text: t });
+          })
+        );
+      if (part.table) return toolTable(part.table);
+      return null;
+    });
+  }
+
+  function renderToolkit(focus) {
+    var groups = TOOLKIT.groups.filter(function (g) {
+      return !focus.length || focus.indexOf(g.id) !== -1;
+    });
+    if (!groups.length) groups = TOOLKIT.groups;
+    var focused = groups.length < TOOLKIT.groups.length;
+    main.appendChild(el("p", { className: "stage-label", text: TOOLKIT.heading }));
+    main.appendChild(el("h2", { text: focused && groups.length === 1 ? "Tools for question " + groups[0].number : TOOLKIT.heading }));
+    main.appendChild(el("p", { className: "lead", text: TOOLKIT.lead }));
+    var back = returnButton("btn secondary");
+    if (back) main.appendChild(el("div", { className: "actions tools-top" }, [back]));
+    groups.forEach(function (g) {
+      main.appendChild(
+        el("section", { className: "tool-group" }, [
+          el("h3", { text: "Question " + g.number + ": " + g.title }),
+          el(
+            "div",
+            null,
+            g.tools.map(function (t) {
+              return disclosure(t.title, toolBody(t), "h4");
+            })
+          ),
+        ])
+      );
+    });
+    var buttons = [];
+    var back2 = returnButton("btn");
+    if (back2) buttons.push(back2);
+    if (focused)
+      buttons.push(
+        el("button", {
+          type: "button",
+          className: "btn secondary",
+          text: "See the tools for every question",
+          onclick: function () {
+            go("tools");
+          },
+        })
+      );
+    if (buttons.length) main.appendChild(el("div", { className: "actions" }, buttons));
+  }
+
   function renderSection(section) {
     var i = sectionIndex(section.id);
     main.appendChild(el("p", { className: "stage-label", text: (SECTION_NOUN ? SECTION_NOUN + " " : "Worksheet · Section ") + outlineNumber(section.id) + " of " + STEP_COUNT }));
@@ -3249,6 +3458,21 @@ input[type="text"]:focus {
     paragraphs(section.introduction, "lead").forEach(function (n) {
       main.appendChild(n);
     });
+    if (TOOLKIT) {
+      var groups = section.toolGroups || [];
+      main.appendChild(
+        el("p", { className: "tools-link" }, [
+          el("button", {
+            type: "button",
+            className: "btn secondary small",
+            text: groups.length ? "Tools for this " + (SECTION_NOUN || "section").toLowerCase() : "Open the toolkit",
+            onclick: function () {
+              go(groups.length ? "tools:" + groups.join(",") : "tools");
+            },
+          }),
+        ])
+      );
+    }
     section.blocks.forEach(function (b) {
       var node = renderBlock(b);
       if (node) main.appendChild(node);

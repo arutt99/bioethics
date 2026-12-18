@@ -16,6 +16,7 @@
   var ITEM_ORDER = CASE.itemOrder;
   var SECTIONS = CASE.worksheet;
   var PROMPTS = CASE.prompts;
+  var TOOLKIT = CASE.toolkit; // shared tools for the five questions, or null
   var STORAGE_KEY = "ethos:" + CASE.id + ":schema" + CASE.schemaVersion;
   var POSITION = PART ? PART.id : "single";
 
@@ -421,11 +422,20 @@
     return view === "file" || view.indexOf("item:") === 0;
   }
 
+  function inToolkit(view) {
+    return view === "tools" || view.indexOf("tools:") === 0;
+  }
+
+  // The case file and the toolkit are places students visit from a question and come back from.
+  function aside(view) {
+    return inCaseFile(view) || inToolkit(view);
+  }
+
   function trackReturn(from, to) {
-    if (from.indexOf("ws:") === 0 && inCaseFile(to)) {
+    if (from.indexOf("ws:") === 0 && aside(to)) {
       state.position[RETURN_KEY] = from;
       returnField = lastField;
-    } else if (!inCaseFile(to)) {
+    } else if (!aside(to)) {
       delete state.position[RETURN_KEY];
     }
     if (from !== to) lastField = null;
@@ -500,6 +510,7 @@
     }
     var top = el("ul", null, [el("li", null, [navButton("start", "•", "Overview", null, view === "start")])]);
     if (!FILE_STEP) top.appendChild(el("li", null, [fileButton("•")]));
+    if (TOOLKIT) top.appendChild(el("li", null, [navButton("tools", "•", TOOLKIT.heading, "Tools for each question", inToolkit(view))]));
     nav.appendChild(top);
 
     nav.appendChild(el("h3", { text: WORKSHEET_NAME }));
@@ -1497,13 +1508,14 @@
       save();
     }
     main.textContent = "";
-    main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
+    main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : inToolkit(view) ? "tools" : view === "file" || view === "report" ? view : "start");
     shownReveals = [];
     ITEM_ORDER.forEach(function (id) {
       if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);
     });
     renderNav();
     if (view === "file") return renderFile();
+    if (TOOLKIT && inToolkit(view)) return renderToolkit(view === "tools" ? [] : view.slice(6).split(","));
     if (view === "report") return renderReport();
     if (view.indexOf("item:") === 0 && ITEMS[view.slice(5)]) return renderItem(view.slice(5));
     if (view.indexOf("ws:") === 0 && sectionIndex(view.slice(3)) !== -1) return renderSection(SECTIONS[sectionIndex(view.slice(3))]);
@@ -1571,6 +1583,95 @@
     }
   }
 
+  // ---------- Toolkit ----------
+
+  function toolTable(t) {
+    return el("div", { className: "tool-table-wrap" }, [
+      el("table", { className: "tool-table" }, [
+        el("thead", null, [
+          el(
+            "tr",
+            null,
+            t.head.map(function (h) {
+              return el("th", { scope: "col", text: h });
+            })
+          ),
+        ]),
+        el(
+          "tbody",
+          null,
+          t.rows.map(function (r) {
+            return el(
+              "tr",
+              null,
+              r.map(function (c, n) {
+                return n === 0 ? el("th", { scope: "row", text: c }) : el("td", { text: c, "data-label": t.head[n] });
+              })
+            );
+          })
+        ),
+      ]),
+    ]);
+  }
+
+  function toolBody(tool) {
+    return (tool.body || []).map(function (part) {
+      if (part.p) return el("p", { text: part.p });
+      if (part.ul || part.ol)
+        return el(
+          part.ol ? "ol" : "ul",
+          null,
+          (part.ul || part.ol).map(function (t) {
+            return el("li", { text: t });
+          })
+        );
+      if (part.table) return toolTable(part.table);
+      return null;
+    });
+  }
+
+  function renderToolkit(focus) {
+    var groups = TOOLKIT.groups.filter(function (g) {
+      return !focus.length || focus.indexOf(g.id) !== -1;
+    });
+    if (!groups.length) groups = TOOLKIT.groups;
+    var focused = groups.length < TOOLKIT.groups.length;
+    main.appendChild(el("p", { className: "stage-label", text: TOOLKIT.heading }));
+    main.appendChild(el("h2", { text: focused && groups.length === 1 ? "Tools for question " + groups[0].number : TOOLKIT.heading }));
+    main.appendChild(el("p", { className: "lead", text: TOOLKIT.lead }));
+    var back = returnButton("btn secondary");
+    if (back) main.appendChild(el("div", { className: "actions tools-top" }, [back]));
+    groups.forEach(function (g) {
+      main.appendChild(
+        el("section", { className: "tool-group" }, [
+          el("h3", { text: "Question " + g.number + ": " + g.title }),
+          el(
+            "div",
+            null,
+            g.tools.map(function (t) {
+              return disclosure(t.title, toolBody(t), "h4");
+            })
+          ),
+        ])
+      );
+    });
+    var buttons = [];
+    var back2 = returnButton("btn");
+    if (back2) buttons.push(back2);
+    if (focused)
+      buttons.push(
+        el("button", {
+          type: "button",
+          className: "btn secondary",
+          text: "See the tools for every question",
+          onclick: function () {
+            go("tools");
+          },
+        })
+      );
+    if (buttons.length) main.appendChild(el("div", { className: "actions" }, buttons));
+  }
+
   function renderSection(section) {
     var i = sectionIndex(section.id);
     main.appendChild(el("p", { className: "stage-label", text: (SECTION_NOUN ? SECTION_NOUN + " " : "Worksheet · Section ") + outlineNumber(section.id) + " of " + STEP_COUNT }));
@@ -1578,6 +1679,21 @@
     paragraphs(section.introduction, "lead").forEach(function (n) {
       main.appendChild(n);
     });
+    if (TOOLKIT) {
+      var groups = section.toolGroups || [];
+      main.appendChild(
+        el("p", { className: "tools-link" }, [
+          el("button", {
+            type: "button",
+            className: "btn secondary small",
+            text: groups.length ? "Tools for this " + (SECTION_NOUN || "section").toLowerCase() : "Open the toolkit",
+            onclick: function () {
+              go(groups.length ? "tools:" + groups.join(",") : "tools");
+            },
+          }),
+        ])
+      );
+    }
     section.blocks.forEach(function (b) {
       var node = renderBlock(b);
       if (node) main.appendChild(node);

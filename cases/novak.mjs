@@ -377,7 +377,7 @@ export default {
       id: "q2",
       title: "What are we actually disagreeing about?",
       introduction: [
-        "Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, a rule by argument, and who decides by law, policy, or the patient's own authority.",
+        "Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, a rule by checking whether it applies, giving it backing, or weighing reasons, and who decides by finding out what the law or policy says.",
       ],
       blocks: [{ type: "prompts", ids: ["disagreements", "soft-hard", "influence"] }],
     },
@@ -406,7 +406,7 @@ export default {
       id: "q5",
       title: "What should be done, what is still owed, and what would change my mind?",
       introduction: [
-        "Choose from your own options, then write the consult note. Its parts are the rest of question 5: what to do, why your reasons win, what the losing reasons still require, and what would change your recommendation.",
+        "Choose from your own options, then write the consult note. Its parts are the rest of question 5: what to do, why your reasons win, why the other side doesn't, what the losing reasons still require, and what would change your recommendation.",
       ],
       blocks: [
         { type: "prompts", ids: ["choice"] },
@@ -420,6 +420,11 @@ export default {
               key: "reasons",
               label: "Why these reasons win here",
               help: "In terms Riley, her mother, and Dr. Fisk could each recognize, and whether the rule it turns on holds up.",
+            },
+            {
+              key: "other-side",
+              label: "Why the other side doesn't win",
+              help: "Name the strongest argument against your recommendation and the move you make against it: refute, undercut, distinguish, qualify, outweigh, accommodate, or concede.",
             },
             { key: "owed", label: "What the losing reasons still require", help: "What the recommendation still owes the people it goes against." },
             { key: "followup", label: "What would change the recommendation", help: "And when the committee will check back." },
@@ -454,7 +459,7 @@ export default {
     disagreements: {
       type: "textarea",
       label:
-        "Name each disagreement on the team and in the family. Is it about a fact, a word, a rule (whether it applies or which reason should win), or who decides? How would each be settled?",
+        "Name each disagreement on the team and in the family. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision?",
       shortLabel: "The disagreements",
       help: "\"Capacity,\" \"end-of-life care,\" and \"suicidal\" are words worth pinning down.",
       required: true,
@@ -507,7 +512,7 @@ export default {
     },
     breaks: {
       type: "textarea",
-      label: "Where could each argument break? Name the fact, word, or rule each one depends on, and say what the case file shows about it.",
+      label: "Where could each argument break: in its grounds (is a fact wrong?), in whether its rule fits this case (compare a clear case), or in similar cases (would the same reasoning hold up there)? Say what the case file shows.",
       shortLabel: "Where each argument breaks",
       help: "The argument for a trial depends on the crisis being temporary and treatable; the argument for stopping depends on her wish being settled. What does the file show about each?",
       required: true,

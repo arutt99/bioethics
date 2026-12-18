@@ -303,7 +303,7 @@ export default {
       id: "q2",
       title: "What are we actually disagreeing about?",
       introduction: [
-        "A disagreement about a fact is settled by finding out. A disagreement about a word is settled by asking what each person means by it. Some disagreements are about neither.",
+        "Each kind of disagreement is settled a different way: a fact by finding out, a word by asking what the speaker meant, a rule by checking whether it applies, giving it backing, or weighing reasons, and who decides by finding out what the law or policy says.",
       ],
       blocks: [{ type: "prompts", ids: ["disagreements", "research-word"] }],
     },
@@ -332,7 +332,7 @@ export default {
       id: "q5",
       title: "What should be done, what is still owed, and what would change my mind?",
       introduction: [
-        "Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, whether the rule it turns on holds up, what it still owes, and what would change it.",
+        "Choose from your own options, then write the consult note. Its last parts are the rest of question 5: why the recommendation wins, why the other side doesn't, whether the rule it turns on holds up, what it still owes, and what would change it.",
       ],
       blocks: [
         { type: "prompts", ids: ["choice"] },
@@ -347,7 +347,12 @@ export default {
             {
               key: "reasons",
               label: "Why this recommendation",
-              help: "The main reasons, ideally ones the people it goes against could recognize, and the strongest concern you weighed against them.",
+              help: "The main reasons, ideally ones the people it goes against could recognize.",
+            },
+            {
+              key: "other-side",
+              label: "Why the other side doesn't win",
+              help: "Name the strongest argument against your recommendation and the move you make against it: refute, undercut, distinguish, qualify, outweigh, accommodate, or concede.",
             },
             {
               key: "rule",
@@ -372,7 +377,7 @@ export default {
     },
     deciders: {
       type: "textarea",
-      label: "Who gets to decide each part? Who else is affected?",
+      label: "Who decides each part of this decision, who should be heard without deciding, and when is it due?",
       shortLabel: "Who decides",
       help: "Think about the Whitleys, Dr. Lund, Dr. Greer, the research review board, the ICU team, and future babies.",
       required: true,
@@ -385,7 +390,7 @@ export default {
     },
     disagreements: {
       type: "textarea",
-      label: "Name each disagreement in the case. Is it about a fact, about what a word means, about what matters most, or about who decides? How would each be settled?",
+      label: "Name each disagreement in the case. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision?",
       shortLabel: "The disagreements",
       required: true,
     },
@@ -400,7 +405,7 @@ export default {
     },
     warrant: {
       type: "textarea",
-      label: "Lay out Dr. Lund's argument for starting with Owen on Monday. State the claim, its grounds, and its warrant.",
+      label: "Lay out Dr. Lund's argument for starting with Owen on Monday. State the claim, its grounds, and its warrant. Add its \"unless\": when would the argument stop working?",
       shortLabel: "Dr. Lund's argument",
       required: true,
     },
@@ -420,7 +425,7 @@ export default {
     },
     breaks: {
       type: "textarea",
-      label: "Where could each argument break? Name the fact, word, or rule each one depends on, and say what the case file shows about it.",
+      label: "Where could each argument break: in its grounds (is a fact wrong?), in whether its rule fits this case (compare a clear case), or in similar cases (would the same reasoning hold up there)? Say what the case file shows.",
       shortLabel: "Where each argument breaks",
       help: "Is there honest disagreement among experts about which operation is better for a baby like Owen? Does the answer change over a lifetime versus the first month?",
       required: true,
