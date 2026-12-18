@@ -90,6 +90,17 @@
       "path": "activities/novak.html"
     },
     {
+      "id": "mayfield-capacity",
+      "title": "Ms. Mayfield and the Breathing Tube (Focus Case)",
+      "topic": "Capacity and deciding for others",
+      "week": null,
+      "description": "A psychiatrist has found that a 23-year-old with severe pneumonia has the capacity to refuse a breathing tube, though she doesn't believe she is that sick. A short focus case: test the finding against the four abilities, then see how one changed fact moves it.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 8,
+      "path": "activities/mayfield-capacity.html"
+    },
+    {
       "id": "levy-carson",
       "title": "Martha Levy and Mr. Carson",
       "topic": "Conscience and professional duty",
@@ -101,6 +112,39 @@
       "path": "activities/levy-carson.html"
     },
     {
+      "id": "caleb-comfort",
+      "title": "Caleb and the Medicines His Mother Refuses (Focus Case)",
+      "topic": "Children, parents, and the state",
+      "week": null,
+      "description": "A dying 17-year-old asks for medicine for his pain and breathlessness, and his mother refuses it by phone. A short focus case: run the harm threshold on comfort care, then see how one changed fact moves the answer.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 15,
+      "path": "activities/caleb-comfort.html"
+    },
+    {
+      "id": "tull-dcd",
+      "title": "Mr. Tull and the Donation Plan (Focus Case)",
+      "topic": "Defining death and donating organs",
+      "week": null,
+      "description": "A registered donor's family has decided to stop life support, and the plan is to restore circulation to his organs after he is declared dead. A short focus case: test the plan against the dead donor rule, one fact at a time.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 16,
+      "path": "activities/tull-dcd.html"
+    },
+    {
+      "id": "abernathy-dnr",
+      "title": "Mr. Abernathy and the Code Status Order",
+      "topic": "Withdrawing treatment and futility",
+      "week": null,
+      "description": "A man on dialysis who refuses the blood that would save him wants CPR if his heart stops again, and his physician asks to write a do-not-resuscitate order without his agreement.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 17,
+      "path": "activities/abernathy-dnr.html"
+    },
+    {
       "id": "mary-thompson",
       "title": "Mary and Dr. Thompson",
       "topic": "Medical aid in dying",
@@ -110,6 +154,28 @@
       "status": "available",
       "order": 18,
       "path": "activities/mary-thompson.html"
+    },
+    {
+      "id": "switch-operation",
+      "title": "The First Switch Operation",
+      "topic": "Research on human subjects",
+      "week": null,
+      "description": "In 1985, a children's hospital must decide whether a four-day-old will be its first patient for a new heart operation, whether that is research, and what his parents must be told.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 19,
+      "path": "activities/switch-operation.html"
+    },
+    {
+      "id": "liver-committee",
+      "title": "Three Candidates for the Liver List",
+      "topic": "Scarce resources",
+      "week": null,
+      "description": "A transplant program's selection committee must decide which of three patients to place on the liver waiting list: a college student after an overdose, a man in prison, and a mother who has missed appointments.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 20,
+      "path": "activities/liver-committee.html"
     }
   ]
 }
