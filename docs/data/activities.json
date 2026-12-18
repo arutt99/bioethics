@@ -101,6 +101,50 @@
       "path": "activities/mayfield-capacity.html"
     },
     {
+      "id": "quinn",
+      "title": "Ms. Quinn and the Second Surgery Date",
+      "topic": "Capacity and deciding for others",
+      "week": null,
+      "description": "A 61-year-old woman with a profound intellectual disability, who doesn't speak, is due for a second attempt at cancer surgery after the first was canceled when she became terrified. The carer who agreed had no authority, and a disability advocate insists on the same treatment any woman would get.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 8,
+      "path": "activities/quinn.html"
+    },
+    {
+      "id": "rostami",
+      "title": "Mr. Rostami and His Son",
+      "topic": "Truth-telling",
+      "week": null,
+      "description": "A son interpreting for his father turned \"cancer\" into \"growths,\" and his father declined chemotherapy on the strength of what he heard. The team has just found out, and the son asks them to leave it that way.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 9,
+      "path": "activities/rostami.html"
+    },
+    {
+      "id": "pryor",
+      "title": "Mrs. Pryor and Her Sister",
+      "topic": "Confidentiality and its limits",
+      "week": null,
+      "description": "A woman with an inherited heart rhythm disorder won't tell the sister she hasn't spoken to in eleven years, whose teenage granddaughter is a competitive swimmer. Both sisters see the same doctor, and the sister's visit is in three weeks.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 10,
+      "path": "activities/pryor.html"
+    },
+    {
+      "id": "samuel",
+      "title": "Samuel and the Ethics Note",
+      "topic": "Culture, religion, and trust",
+      "week": null,
+      "description": "A refugee family's ten-year-old son with a fatal brain disease is ready to come off a ventilator, and his parents can no longer agree to it. A draft ethics note says they hold a \"false belief.\" The committee reviews the note before it is filed.",
+      "durationMinutes": null,
+      "status": "available",
+      "order": 11,
+      "path": "activities/samuel.html"
+    },
+    {
       "id": "levy-carson",
       "title": "Martha Levy and Mr. Carson",
       "topic": "Conscience and professional duty",

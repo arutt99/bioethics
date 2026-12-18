@@ -407,7 +407,7 @@ export default {
     },
     disagreements: {
       type: "textarea",
-      label: "Name each disagreement between Mr. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision?",
+      label: "Name each disagreement in the case, including those between Mr. Abernathy and Dr. Sato. Is each about a fact, a word, a rule (whether it applies, whether it's right, or which reason should win), or who decides? How would each be settled? Which missing fact, if any, would flip the decision?",
       shortLabel: "The disagreements",
       required: true,
     },
