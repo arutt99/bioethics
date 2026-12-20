@@ -291,6 +291,8 @@
   // When the case file is one of the numbered steps (caseFile.step), the steps are
   // the worksheet sections plus the case file.
   var FILE_STEP = (CASE.caseFile && CASE.caseFile.step) || null;
+  // How buttons name the case file: "the case file", or the case's own label (such as "The case").
+  var FILE_NAME = CASE.caseFile && CASE.caseFile.navLabel ? CASE.caseFile.navLabel.replace(/^The /, "the ") : "the case file";
   var STEP_COUNT = Math.max.apply(
     null,
     [FILE_STEP || 0].concat(
@@ -506,7 +508,9 @@
     }).length;
     var cf = CASE.caseFile || {};
     function fileButton(number) {
-      return navButton("file", number, cf.navLabel || "Case file", openedCount + " of " + shownItems().length + " items opened", view === "file" || view.indexOf("item:") === 0);
+      // A case with no items (the case text alone, in caseFile.intro) has nothing to count.
+      var status = shownItems().length ? openedCount + " of " + shownItems().length + " items opened" : null;
+      return navButton("file", number, cf.navLabel || "Case file", status, view === "file" || view.indexOf("item:") === 0);
     }
     var top = el("ul", null, [el("li", null, [navButton("start", "•", "Overview", null, view === "start")])]);
     if (!FILE_STEP) top.appendChild(el("li", null, [fileButton("•")]));
@@ -681,7 +685,7 @@
           el("button", {
             type: "button",
             className: "btn",
-            text: "Back to the case file",
+            text: "Back to " + FILE_NAME,
             onclick: function () {
               go("file");
             },
@@ -737,7 +741,7 @@
       el("button", {
         type: "button",
         className: back ? "btn secondary" : "btn",
-        text: "Back to the case file",
+        text: "Back to " + FILE_NAME,
         onclick: function () {
           go("file");
         },
@@ -1788,7 +1792,7 @@
       el("button", {
         type: "button",
         className: "btn secondary",
-        text: "Back to the case file",
+        text: "Back to " + FILE_NAME,
         onclick: function () {
           go("file");
         },

@@ -57,22 +57,11 @@
       "path": "activities/hodges-miller.html"
     },
     {
-      "id": "evans-collins-focus",
-      "title": "Mr. Evans and Dr. Collins (Focus Case)",
-      "topic": "Informed consent",
-      "week": null,
-      "description": "A first-year resident is about to get consent for a procedure she has never done. Does she have to say it's her first? A focus case: answer once, then see how the answer holds up as one fact changes, and write a consent policy.",
-      "durationMinutes": null,
-      "status": "available",
-      "order": 6,
-      "path": "activities/evans-collins-focus.html"
-    },
-    {
       "id": "evans-collins",
       "title": "Mr. Evans and Dr. Collins",
       "topic": "Informed consent",
       "week": null,
-      "description": "A first-year resident asks the ethics committee a quick question before she goes in to get a patient's consent for a procedure she has watched but never done: does she have to tell him it will be her first?",
+      "description": "A first-year resident is about to get a patient's consent for a procedure she has watched several times but never performed. Should she tell him it will be her first?",
       "durationMinutes": null,
       "status": "available",
       "order": 6,
