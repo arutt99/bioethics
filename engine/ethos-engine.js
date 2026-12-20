@@ -291,6 +291,8 @@
   // When the case file is one of the numbered steps (caseFile.step), the steps are
   // the worksheet sections plus the case file.
   var FILE_STEP = (CASE.caseFile && CASE.caseFile.step) || null;
+  // How buttons name the case file: "the case file", or the case's own label (such as "The case").
+  var FILE_NAME = CASE.caseFile && CASE.caseFile.navLabel ? CASE.caseFile.navLabel.replace(/^The /, "the ") : "the case file";
   var STEP_COUNT = Math.max.apply(
     null,
     [FILE_STEP || 0].concat(
@@ -506,7 +508,9 @@
     }).length;
     var cf = CASE.caseFile || {};
     function fileButton(number) {
-      return navButton("file", number, cf.navLabel || "Case file", openedCount + " of " + shownItems().length + " items opened", view === "file" || view.indexOf("item:") === 0);
+      // A case with no items (the case text alone, in caseFile.intro) has nothing to count.
+      var status = shownItems().length ? openedCount + " of " + shownItems().length + " items opened" : null;
+      return navButton("file", number, cf.navLabel || "Case file", status, view === "file" || view.indexOf("item:") === 0);
     }
     var top = el("ul", null, [el("li", null, [navButton("start", "•", "Overview", null, view === "start")])]);
     if (!FILE_STEP) top.appendChild(el("li", null, [fileButton("•")]));
@@ -681,7 +685,7 @@
           el("button", {
             type: "button",
             className: "btn",
-            text: "Back to the case file",
+            text: "Back to " + FILE_NAME,
             onclick: function () {
               go("file");
             },
@@ -737,7 +741,7 @@
       el("button", {
         type: "button",
         className: back ? "btn secondary" : "btn",
-        text: "Back to the case file",
+        text: "Back to " + FILE_NAME,
         onclick: function () {
           go("file");
         },
@@ -933,6 +937,80 @@
     return changed;
   }
   var revealAnnounced = {};
+
+  function renderOptions(block) {
+    var ids = listIds(block.id);
+    var min = block.min || 2;
+    var max = block.max || 6;
+    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
+    ids.forEach(function (uid, n) {
+      var parts = [el("legend", { text: "Option " + (n + 1) }), renderPrompt(block.id + "." + uid + ".name")];
+      (block.fields || []).forEach(function (f) {
+        parts.push(renderPrompt(block.id + "." + uid + "." + f.key));
+      });
+      if (ids.length > min) {
+        parts.push(
+          el("button", {
+            type: "button",
+            className: "link-button remove-option",
+            text: "Remove option " + (n + 1),
+            onclick: function () {
+              removeOption(block, uid, n);
+            },
+          })
+        );
+      }
+      nodes.push(el("fieldset", { className: "option-card", id: "card-" + uid }, parts));
+    });
+    if (ids.length < max) {
+      nodes.push(
+        el("button", {
+          type: "button",
+          className: "btn secondary add-option",
+          text: block.addLabel || "Add another option",
+          onclick: function () {
+            addOption(block);
+          },
+        })
+      );
+    } else {
+      nodes.push(el("p", { className: "muted", text: "You can list up to " + max + " options." }));
+    }
+    return el("section", { className: "options-block" }, nodes);
+  }
+
+  // More fields for each option listed in an earlier section (for example, arguments
+  // for and against, in a later section).
+  function renderOptionFields(block) {
+    var nodes = [block.heading ? el("h3", { text: block.heading }) : null].concat(paragraphs(block.intro));
+    var named = namedOptions(block.list);
+    var home = OPTION_BLOCKS[block.list] && OPTION_BLOCKS[block.list].section;
+    if (!named.length) {
+      nodes.push(
+        el("div", { className: "callout attention" }, [
+          el("p", { text: "This " + (SECTION_NOUN || "section").toLowerCase() + " works from the options you list" + (home ? " in “" + home.title + "”" : "") + ". Name at least one option there first." }),
+          home
+            ? el("button", {
+                type: "button",
+                className: "link-button",
+                text: "Go to " + home.title,
+                onclick: function () {
+                  go("ws:" + home.id);
+                },
+              })
+            : null,
+        ])
+      );
+    }
+    named.forEach(function (uid) {
+      var parts = [el("legend", { text: optionName(block.list, uid) })];
+      block.fields.forEach(function (f) {
+        parts.push(renderPrompt(block.list + "." + uid + "." + f.key));
+      });
+      nodes.push(el("fieldset", { className: "option-card" }, parts));
+    });
+    return el("section", null, nodes);
+  }
 
   // The note the committee leaves in the chart for the clinician who asked.
   function noteFrom(block) {
@@ -1714,7 +1792,7 @@
       el("button", {
         type: "button",
         className: "btn secondary",
-        text: "Back to the case file",
+        text: "Back to " + FILE_NAME,
         onclick: function () {
           go("file");
         },

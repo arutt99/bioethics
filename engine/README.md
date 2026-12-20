@@ -190,6 +190,10 @@ The material is hidden on the page, not kept secret: anyone who reads the page s
 
 Scaffolding cases (the reasoning chapters) are short single-file cases of three or four steps, each practicing one move. Set `labels: { worksheet: "Steps", section: "Step" }`, a `toolkit` level (1 or 2, or leave it out for the full toolkit), `tools` on each step, keep the case file to two to five items that everyone reads, and put the worked example above its prompt as a `callout` with `label: "Worked example"`. They use no `options` block, vote, or consult note; the last step asks for a short piece of writing instead.
 
+### Case-text-only cases (trial, 2026-12-20)
+
+A case can be just the case as its source tells it, followed by the five questions and the toolkit, with no case file to dig through. Set `items: {}`, give `caseFile` a `heading` and `navLabel` (for example "The case"), and put the source's text in `caseFile.intro`, one string per paragraph. The navigation column then shows "The case" with no item count, and the page shows the text with a button to the questions. Don't add interviews, policies, or facts beyond the source; prompts shouldn't refer to a case file. Mr. Evans and Dr. Collins (draft 0.2) is the first.
+
 ## New information
 
 A later part adds items to the case file. It doesn't have to change anyone's mind: most of the time it's simply more to weigh, such as a new person to hear from, a document, or a changed constraint. Write the prompt so that keeping a view is as acceptable as changing it, for example: "Does the new information change your recommendation, or how you would carry it out? It's fine if it doesn't. Explain why."
