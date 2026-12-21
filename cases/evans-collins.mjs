@@ -1,8 +1,10 @@
 // Mr. Evans and Dr. Collins: a first-year resident is about to get consent for a procedure
 // she has never done. Should she tell him it will be her first?
 //
-// Chapter 6, Informed Consent. Draft 0.2 (2026-12-20) is a trial of a simpler format, at the
-// instructor's request: the case exactly as the source gives it, then the five questions with
+// Chapter 6, Informed Consent. Draft 0.3 (2026-12-20) retells Part I of the source as a case
+// for the committee, in the book's voice, ending on Dr. Collins's question; the verbatim 0.2
+// text read as textbook questions to the reader. Draft 0.2 was a trial of a simpler format, at the
+// instructor's request: the case as the source gives it, then the five questions with
 // the toolkit. No case-file items, interviews, policies, or facts beyond the source. The text is
 // Part I of "(Informed Consent) Mr. Evans and Dr. Collins"; Parts II and III (the disclosure
 // standards and the residents' report) stay in the book.
@@ -17,7 +19,7 @@
 export default {
   schemaVersion: 2,
   id: "evans-collins",
-  version: "0.2-draft",
+  version: "0.3-draft",
   title: "Mr. Evans and Dr. Collins",
   labels: { worksheet: "The five questions", section: "Question" },
 
@@ -31,9 +33,12 @@ export default {
     heading: "The case",
     navLabel: "The case",
     intro: [
-      "Fifty-seven-year-old Mr. Evans arrives at the Emergency Department of a large teaching hospital complaining of chest pain, cough, and shortness of breath. Chest x-rays are obtained, and they reveal a large pleural effusion (a buildup of fluid between the layers of tissue that line the lungs and the chest cavity). Mr. Evans is admitted to the hospital and is assigned to a general internal medicine inpatient team. The team concludes that a thoracentesis (removal of accumulated pleural fluid with a needle inserted between the ribs) should be done to allow Mr. Evans's lungs to expand more freely, making breathing easier, and to obtain a fluid sample for testing. The senior resident asks Dr. Collins, the first-year resident on the team, to perform the thoracentesis, and she agrees. Dr. Collins has observed this procedure on multiple occasions, but she has never performed a thoracentesis before.",
-      "In obtaining Mr. Evans's consent, do you think she should inform him that this will be the first time she has performed this procedure? Does the fact that it's a teaching hospital matter? (Note: You may need to look up the difference between a teaching hospital and a community hospital to provide an informed answer to this question.)",
+      "Mr. Evans, who is 57, comes to the emergency department of a large teaching hospital with chest pain, a cough, and shortness of breath. (A teaching hospital is one where doctors in training, called residents, care for patients as part of their training.) A chest x-ray shows a large pleural effusion, a buildup of fluid between the layers of tissue that line the lungs and the chest cavity.",
+      "Mr. Evans is admitted and assigned to a general internal medicine team. The team decides he needs a thoracentesis, in which a needle is inserted between the ribs to drain the fluid. Draining it should let his lungs expand more freely and make breathing easier, and it gives the team a sample of the fluid to test.",
+      "The senior resident asks Dr. Collins, the team's first-year resident, to do the thoracentesis, and she agrees. She has watched the procedure several times, but she has never performed one herself.",
+      "Dr. Collins now has to get Mr. Evans's consent. Before she does, she asks the ethics committee whether she should tell him that this will be the first time she has done the procedure.",
     ],
+    notes: "Draft 0.3 (2026-12-20): Part I of the source retold as a case for the committee, at the instructor's request, because the verbatim text (textbook questions addressed to the reader, the 'look it up' note) didn't work on ETHOS. Every clinical fact is the source's. Drafted beyond the source, for review: the one-sentence definition of a teaching hospital (it replaces the source's note telling students to look the difference up, and says nothing about supervision on purpose), and the last sentence, where Dr. Collins asks the ethics committee (it matches the consult note, which is addressed to her). The source's question about whether the teaching hospital matters is no longer asked in the case; it is left for committees to raise.",
   },
 
   items: {},
