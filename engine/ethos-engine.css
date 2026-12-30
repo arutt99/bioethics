@@ -1216,10 +1216,56 @@ input[type="text"]:focus {
 .tools-link {
   margin: 4px 0 20px;
 }
-.actions.tools-top {
-  margin-top: 8px;
-  padding-top: 0;
-  border-top: none;
+.toolkit-dialog {
+  width: min(44rem, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(85vh, 52rem);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 48px rgba(16, 56, 76, 0.35);
+  overflow: hidden;
+}
+.toolkit-dialog::backdrop {
+  background: rgba(16, 56, 76, 0.45);
+}
+.toolkit-box {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+}
+.toolkit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--tint);
+}
+.toolkit-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--navy-dark);
+}
+.toolkit-head h2:focus {
+  outline: none;
+}
+.toolkit-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px 24px;
+}
+.toolkit-body > p:first-child {
+  margin-top: 0;
+}
+.toolkit-body .tool-group {
+  margin-top: 20px;
+}
+.toolkit-all {
+  margin: 24px 0 0;
 }
 .tool-group {
   margin-top: 28px;

@@ -46,9 +46,9 @@ Earlier cases used a six-step method with the case file as step 2 (`caseFile.ste
 
 Every case page has a **Toolkit** in the navigation column: the tools from the book's reasoning chapters (the four topics, kinds of disagreement, claim/grounds/warrant, the clear-case check, the seven moves, and so on), grouped by the five questions. It is written once, in `engine/toolkit.mjs`, and built into every page, so no case defines these tools itself. Change the instructor's "ETHOS Toolkit – Tools for the Five Questions" doc first, then the file.
 
-- Each worksheet section shows a **Tools for this question** (or step) button that opens the matching group. In a five-question case, question N opens group N. Any other section can list groups with `tools: ["q2", "q4"]`; a section with none opens the whole toolkit.
+- Each worksheet section shows a **Tools for this question** (or step) button that opens the matching group in a popup over the page. In a five-question case, question N opens group N. Any other section can list groups with `tools: ["q2", "q4"]`; a section with none opens the whole toolkit.
 - Each tool has a level. A case shows tools up to its `toolkit` level: `1` (Miss Whitfield), `2` (Baby Elias), or `3`, the default, for every other case. `toolkit: false` leaves it out.
-- The toolkit has no prompts, so it never appears in the report, the Word export, or the section counts. Students come back from it with the same **Return to Question N** button as the case file.
+- The toolkit has no prompts, so it never appears in the report, the Word export, or the section counts. It is always a popup, never a page of its own (decided 2026-12-30): closing it with **Close**, Esc, or a click outside leaves students where they were, answers and all. The **Toolkit** entry in the navigation column opens the same popup with every group.
 
 ### Standard hooks for committee consults
 

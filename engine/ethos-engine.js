@@ -424,20 +424,11 @@
     return view === "file" || view.indexOf("item:") === 0;
   }
 
-  function inToolkit(view) {
-    return view === "tools" || view.indexOf("tools:") === 0;
-  }
-
-  // The case file and the toolkit are places students visit from a question and come back from.
-  function aside(view) {
-    return inCaseFile(view) || inToolkit(view);
-  }
-
   function trackReturn(from, to) {
-    if (from.indexOf("ws:") === 0 && aside(to)) {
+    if (from.indexOf("ws:") === 0 && inCaseFile(to)) {
       state.position[RETURN_KEY] = from;
       returnField = lastField;
-    } else if (!aside(to)) {
+    } else if (!inCaseFile(to)) {
       delete state.position[RETURN_KEY];
     }
     if (from !== to) lastField = null;
@@ -498,6 +489,25 @@
     );
   }
 
+  // Looks like its neighbors, but opens the toolkit popup instead of changing the page.
+  function toolkitNavButton() {
+    return el(
+      "button",
+      {
+        type: "button",
+        className: "step",
+        "aria-haspopup": "dialog",
+        onclick: function () {
+          openToolkit([]);
+        },
+      },
+      [
+        el("span", { className: "num", text: "•", "aria-hidden": "true" }),
+        el("span", null, [TOOLKIT.heading, el("span", { className: "status", text: "Tools for each question" })]),
+      ]
+    );
+  }
+
   function renderNav() {
     nav.textContent = "";
     var view = currentView();
@@ -514,7 +524,7 @@
     }
     var top = el("ul", null, [el("li", null, [navButton("start", "•", "Overview", null, view === "start")])]);
     if (!FILE_STEP) top.appendChild(el("li", null, [fileButton("•")]));
-    if (TOOLKIT) top.appendChild(el("li", null, [navButton("tools", "•", TOOLKIT.heading, "Tools for each question", inToolkit(view))]));
+    if (TOOLKIT) top.appendChild(el("li", null, [toolkitNavButton()]));
     nav.appendChild(top);
 
     nav.appendChild(el("h3", { text: WORKSHEET_NAME }));
@@ -1586,14 +1596,13 @@
       save();
     }
     main.textContent = "";
-    main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : inToolkit(view) ? "tools" : view === "file" || view === "report" ? view : "start");
+    main.className = "panel view-" + (view.indexOf("item:") === 0 ? "item" : view.indexOf("ws:") === 0 ? "step" : view === "file" || view === "report" ? view : "start");
     shownReveals = [];
     ITEM_ORDER.forEach(function (id) {
       if (ITEMS[id].revealAfter && revealAnnounced["reveal:" + id] === undefined) revealAnnounced["reveal:" + id] = released(id);
     });
     renderNav();
     if (view === "file") return renderFile();
-    if (TOOLKIT && inToolkit(view)) return renderToolkit(view === "tools" ? [] : view.slice(6).split(","));
     if (view === "report") return renderReport();
     if (view.indexOf("item:") === 0 && ITEMS[view.slice(5)]) return renderItem(view.slice(5));
     if (view.indexOf("ws:") === 0 && sectionIndex(view.slice(3)) !== -1) return renderSection(SECTIONS[sectionIndex(view.slice(3))]);
@@ -1708,19 +1717,36 @@
     });
   }
 
-  function renderToolkit(focus) {
+  // The toolkit is a popup over whatever page is open, never a page of its own, so
+  // closing it leaves students exactly where they were.
+  var toolkitDialog = null;
+
+  function openToolkit(focus, title) {
+    if (!toolkitDialog) {
+      toolkitDialog = el("dialog", {
+        className: "toolkit-dialog",
+        "aria-labelledby": "toolkit-title",
+        onclick: function (e) {
+          // The box fills the dialog, so a click on the dialog itself is on the backdrop.
+          if (e.target === toolkitDialog) toolkitDialog.close();
+        },
+      });
+      document.body.appendChild(toolkitDialog);
+    }
+    fillToolkit(focus, title);
+    if (!toolkitDialog.open) toolkitDialog.showModal();
+    toolkitDialog.querySelector(".toolkit-body").scrollTop = 0;
+  }
+
+  function fillToolkit(focus, title) {
     var groups = TOOLKIT.groups.filter(function (g) {
       return !focus.length || focus.indexOf(g.id) !== -1;
     });
     if (!groups.length) groups = TOOLKIT.groups;
-    var focused = groups.length < TOOLKIT.groups.length;
-    main.appendChild(el("p", { className: "stage-label", text: TOOLKIT.heading }));
-    main.appendChild(el("h2", { text: focused && groups.length === 1 ? "Tools for question " + groups[0].number : TOOLKIT.heading }));
-    main.appendChild(el("p", { className: "lead", text: TOOLKIT.lead }));
-    var back = returnButton("btn secondary");
-    if (back) main.appendChild(el("div", { className: "actions tools-top" }, [back]));
+    var heading = el("h2", { id: "toolkit-title", tabindex: "-1", text: title || TOOLKIT.heading });
+    var body = el("div", { className: "toolkit-body" }, [el("p", { text: TOOLKIT.lead })]);
     groups.forEach(function (g) {
-      main.appendChild(
+      body.appendChild(
         el("section", { className: "tool-group" }, [
           el("h3", { text: "Question " + g.number + ": " + g.title }),
           el(
@@ -1733,21 +1759,37 @@
         ])
       );
     });
-    var buttons = [];
-    var back2 = returnButton("btn");
-    if (back2) buttons.push(back2);
-    if (focused)
-      buttons.push(
-        el("button", {
-          type: "button",
-          className: "btn secondary",
-          text: "See the tools for every question",
-          onclick: function () {
-            go("tools");
-          },
-        })
+    if (groups.length < TOOLKIT.groups.length)
+      body.appendChild(
+        el("p", { className: "toolkit-all" }, [
+          el("button", {
+            type: "button",
+            className: "link-button",
+            text: "See the tools for every question",
+            onclick: function () {
+              openToolkit([]);
+              document.getElementById("toolkit-title").focus();
+            },
+          }),
+        ])
       );
-    if (buttons.length) main.appendChild(el("div", { className: "actions" }, buttons));
+    toolkitDialog.textContent = "";
+    toolkitDialog.appendChild(
+      el("div", { className: "toolkit-box" }, [
+        el("div", { className: "toolkit-head" }, [
+          heading,
+          el("button", {
+            type: "button",
+            className: "btn secondary small",
+            text: "Close",
+            onclick: function () {
+              toolkitDialog.close();
+            },
+          }),
+        ]),
+        body,
+      ])
+    );
   }
 
   function renderSection(section) {
@@ -1759,14 +1801,16 @@
     });
     if (TOOLKIT) {
       var groups = section.toolGroups || [];
+      var toolsLabel = "Tools for this " + (SECTION_NOUN || "section").toLowerCase();
       main.appendChild(
         el("p", { className: "tools-link" }, [
           el("button", {
             type: "button",
             className: "btn secondary small",
-            text: groups.length ? "Tools for this " + (SECTION_NOUN || "section").toLowerCase() : "Open the toolkit",
+            "aria-haspopup": "dialog",
+            text: groups.length ? toolsLabel : "Open the toolkit",
             onclick: function () {
-              go(groups.length ? "tools:" + groups.join(",") : "tools");
+              openToolkit(groups, groups.length ? toolsLabel : null);
             },
           }),
         ])
@@ -1811,6 +1855,11 @@
     clearSaved();
     go("start");
     announce("Saved answers cleared.");
+  });
+
+  // The toolkit used to be a page. A browser that was left on it goes back to the question it was opened from.
+  [POSITION, POSITION + ":last"].forEach(function (key) {
+    if (/^tools(:|$)/.test(state.position[key] || "")) state.position[key] = state.position[RETURN_KEY] || "start";
   });
 
   render();
