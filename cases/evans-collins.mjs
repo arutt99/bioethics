@@ -19,7 +19,7 @@
 export default {
   schemaVersion: 2,
   id: "evans-collins",
-  version: "0.3-draft",
+  version: "0.3",
   title: "Mr. Evans and Dr. Collins",
   labels: { worksheet: "The five questions", section: "Question" },
 

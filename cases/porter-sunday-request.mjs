@@ -14,9 +14,8 @@
 export default {
   schemaVersion: 2,
   id: "porter-sunday-request",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Baby Elias and the Sunday Request",
-  versionNote: "Draft 0.1. The clinical summary, the Friday note, and the remarks at the nurses' station are still being reviewed.",
   toolkit: 2,
   labels: { worksheet: "Steps", section: "Step" },
 

@@ -78,6 +78,7 @@ The instructor cleaned up ETHOS on 2026-12-08. Every new or edited case follows 
 - **No "what opens when" lines in an introduction.** Not "Question 2 opens once you have written your first answer." (A `reveal` block's own locked note is fine.)
 - **No "Options others have considered."** The `perspectives` block, `perspectives` data, and the case's own `optionSets` for comparison are gone from the engine; the build rejects a `perspectives` block. Keep the case's options in the instructor notes for the debrief.
 - **No "What this can't tell you" boxes.** Removed from every case, and the engine no longer draws them; the build rejects an item with `limits`. If a law or policy is invented for the case, say so in the instructor notes.
+- **No draft or unfinished language (decided 2027-01-01).** Nothing students see may say that a case is a draft, unfinished, under review, or still needs checking: no banner, no "-draft" in `version`, no such line in an item, a prompt, or the homepage list. The build rejects `versionNote` and a version containing "draft". Open checks go in an item's `notes` or the instructor notes. Two things are fine: a document that is a draft inside the story (a draft referral, a draft consent form), and the label "(invented for this case)" on a made-up law or policy.
 - Medical background items no longer carry the fixed "Plain-language background…" line; the engine dropped it.
 - The homepage has no tagline under the title.
 
@@ -112,8 +113,7 @@ A case file is an ES module (`export default { ... }`) or JSON.
 | Key | Contents |
 | --- | --- |
 | `schemaVersion` | `2` |
-| `id`, `version`, `title` | Stable lowercase id; version string shown in reports |
-| `versionNote` | Optional banner on the opening screen (for drafts) |
+| `id`, `version`, `title` | Stable lowercase id; plain version number such as `"0.1"`, shown in reports (never "draft") |
 | `start` | Opening screen: `heading`, `lead`, `startLabel` (default "Open the case file"), `sections[]`. Can be set per part instead |
 | `labels` | Optional `{ worksheet, section }`: the worksheet's name in the navigation column and the name of one section. For the five questions: `{ worksheet: "The five questions", section: "Question" }` |
 | `caseFile` | Optional `{ heading, step, navLabel }`. `heading` appears above the tiles. `step` makes the case file a numbered step (six-step cases only); `navLabel` is its name in the navigation column. Can be set per part |
@@ -204,7 +204,7 @@ A later part adds items to the case file. It doesn't have to change anyone's min
 export default {
   schemaVersion: 2,
   id: "my-case",
-  version: "0.1-draft",
+  version: "0.1",
   title: "My Case",
   labels: { worksheet: "The five questions", section: "Question" },
   caseFile: { heading: "Case file" },

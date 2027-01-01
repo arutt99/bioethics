@@ -14,9 +14,8 @@
 export default {
   schemaVersion: 2,
   id: "reese-tracheostomy",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Mr. Reese and the Tracheostomy",
-  versionNote: "Draft 0.1. The tracheostomy background needs a clinician's check, and the hospital policy is invented for this case.",
   labels: { worksheet: "Steps", section: "Step" },
 
   start: {

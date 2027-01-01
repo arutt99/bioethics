@@ -17,10 +17,8 @@
 export default {
   schemaVersion: 2,
   id: "hodges-miller",
-  version: "0.2-draft",
+  version: "0.2",
   title: "Ellen Hodges and Mrs. Miller",
-  versionNote:
-    "Draft 0.2. Some facts and the medical background are still being checked.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {

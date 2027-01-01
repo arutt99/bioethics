@@ -16,10 +16,8 @@
 export default {
   schemaVersion: 2,
   id: "downs-jenkins",
-  version: "0.2-draft",
+  version: "0.2",
   title: "Marion Downs and Miss Jenkins",
-  versionNote:
-    "Draft 0.2. Some facts, the background, and the law are still being checked.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {

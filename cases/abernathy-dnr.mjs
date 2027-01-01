@@ -12,9 +12,8 @@
 export default {
   schemaVersion: 2,
   id: "abernathy-dnr",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Mr. Abernathy and the Code Status Order",
-  versionNote: "Draft 0.1. The medical background needs a clinician's check, and the hospital policy and state law are invented for this case.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {
@@ -245,7 +244,7 @@ export default {
     policy: {
       kind: "policy",
       title: "Hospital policy: requests for treatment the care team believes should not be given",
-      bandLabel: "Hospital policy",
+      bandLabel: "Hospital policy (invented for this case)",
       summary: "When a physician may write a do-not-resuscitate order without consent, and the process when she may not.",
       sections: [
         {

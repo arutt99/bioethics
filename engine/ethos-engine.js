@@ -70,6 +70,8 @@
   var state = load();
   // Answers are keyed by stable prompt IDs. If the case version changed, keep them but say so.
   var versionNotice = null;
+  // Versions once ended in "-draft"; the same number without it is the same case.
+  if (state.caseVersion) state.caseVersion = String(state.caseVersion).replace(/-draft$/, "");
   if (state.caseVersion !== CASE.version) {
     if (Object.keys(state.responses).length) versionNotice = state.caseVersion;
     state.caseVersion = CASE.version;
@@ -1657,7 +1659,6 @@
         ])
       );
     }
-    if (CASE.versionNote) main.appendChild(el("div", { className: "callout attention" }, [el("p", { className: "callout-label", text: "Draft" }), el("p", { text: CASE.versionNote })]));
     (s.sections || []).forEach(function (sec) {
       main.appendChild(el("h3", { text: sec.heading }));
       paragraphs(sec.paragraphs).forEach(function (n) {

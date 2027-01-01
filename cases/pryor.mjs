@@ -15,9 +15,8 @@
 export default {
   schemaVersion: 2,
   id: "pryor",
-  version: "0.2-draft",
+  version: "0.2",
   title: "Mrs. Pryor and Her Sister",
-  versionNote: "Draft 0.2. The medical background needs a clinician's check, and this case's state law is invented.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {

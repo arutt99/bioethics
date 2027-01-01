@@ -14,9 +14,8 @@
 export default {
   schemaVersion: 2,
   id: "samuel",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Samuel and the Ethics Note",
-  versionNote: "Draft 0.1. The medical background needs a clinician's check, and the hospital policy is invented for this case.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {

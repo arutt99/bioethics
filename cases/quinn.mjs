@@ -13,9 +13,8 @@
 export default {
   schemaVersion: 2,
   id: "quinn",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Ms. Quinn and the Second Surgery Date",
-  versionNote: "Draft 0.1. The medical background needs a clinician's check, and the state's rules are invented for this case.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {

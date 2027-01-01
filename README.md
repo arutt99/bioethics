@@ -132,7 +132,7 @@ Each entry in `docs/data/activities.json` looks like this:
 
 `coming-soon` and `hidden` only change the homepage. A file in `docs/activities/` can still be opened by anyone who knows its address.
 
-The list currently holds one case, *Mary and Dr. Thompson* (draft 0.2). The older locked pages (the Nurse case and the demonstration activity) were removed on 2026-12-05.
+The list currently holds one case, *Mary and Dr. Thompson* (version 0.2). The older locked pages (the Nurse case and the demonstration activity) were removed on 2026-12-05.
 
 ## Replace an activity
 

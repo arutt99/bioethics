@@ -13,9 +13,8 @@
 export default {
   schemaVersion: 2,
   id: "switch-operation",
-  version: "0.1-draft",
+  version: "0.1",
   title: "The First Switch Operation",
-  versionNote: "Draft 0.1. The medical background needs a clinician's check, and the hospital, its people, and its policies are invented.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {
@@ -265,7 +264,7 @@ export default {
     "hospital-policy": {
       kind: "policy",
       title: "Lakeshore Children's Hospital: research review and new procedures",
-      bandLabel: "Hospital policy",
+      bandLabel: "Hospital policy (invented for this case)",
       summary: "What the hospital's rules require, and what they leave out.",
       sections: [
         {

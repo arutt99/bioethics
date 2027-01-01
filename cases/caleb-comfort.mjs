@@ -14,9 +14,8 @@
 export default {
   schemaVersion: 2,
   id: "caleb-comfort",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Caleb and the Medicines His Mother Refuses (Focus Case)",
-  versionNote: "Draft 0.1. The medical background needs a clinician's check, and the state's law is invented for this case.",
   labels: { worksheet: "The three questions", section: "Question" },
 
   start: {
