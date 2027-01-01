@@ -54,6 +54,8 @@ if (source.schemaVersion === 1) {
 need(source.schemaVersion === 2, "schemaVersion must be 2");
 need(/^[a-z0-9][a-z0-9-]*$/.test(source.id || ""), "id must use lowercase letters, numbers and hyphens");
 for (const k of ["version", "title", "items", "worksheet", "prompts"]) need(source[k], `missing "${k}"`);
+need(!source.versionNote, 'remove "versionNote": student pages carry no draft banners (put open checks in an item\'s "notes")');
+need(!/draft/i.test(source.version || ""), '"version" is shown to students; use a plain number such as "0.1", without "draft"');
 need(source.start || ((source.parts || []).length && source.parts.every((p) => p.start)), 'missing "start" (on the case, or on every part)');
 
 const KINDS = ["record", "person", "background", "policy"];
@@ -351,7 +353,6 @@ function assemble(part, partIndex) {
     id: source.id,
     version: source.version,
     title: source.title,
-    versionNote: source.versionNote || null,
     start: (part && part.start) || source.start,
     caseFile: (part && part.caseFile) || source.caseFile || null,
     labels: source.labels || null,

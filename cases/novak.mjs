@@ -14,9 +14,8 @@
 export default {
   schemaVersion: 2,
   id: "novak",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Riley Novak and the Care Team",
-  versionNote: "Draft 0.1. Some facts, the medical background, and the law are still being checked.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {

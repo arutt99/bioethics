@@ -12,10 +12,8 @@
 export default {
   schemaVersion: 2,
   id: "levy-carson",
-  version: "0.3-draft",
+  version: "0.3",
   title: "Martha Levy and Mr. Carson",
-  versionNote:
-    "Draft 0.3. The medical background still needs a clinician's check.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {

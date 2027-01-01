@@ -15,9 +15,8 @@
 export default {
   schemaVersion: 2,
   id: "tull-dcd",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Mr. Tull and the Donation Plan (Focus Case)",
-  versionNote: "Draft 0.1. The medical background and the summary of the national policy need checking, and the hospital policy is invented for this case.",
   labels: { worksheet: "The three questions", section: "Question" },
 
   start: {
@@ -148,7 +147,7 @@ export default {
           ],
         },
         {
-          heading: "Hospital policy on donation after circulatory death",
+          heading: "Hospital policy on donation after circulatory death (invented for this case)",
           items: [
             "The decision to withdraw life support must be made and documented before donation is discussed, by the patient or surrogate with the patient's own care team.",
             "The ICU physician who declares death may have no role in organ recovery or transplantation.",

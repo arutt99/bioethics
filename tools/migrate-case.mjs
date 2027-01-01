@@ -81,10 +81,10 @@ const worksheet = (old.stages || []).map((stage) => {
 const out = {
   schemaVersion: 2,
   id: old.id,
-  version: old.version,
+  version: String(old.version || "0.1").replace(/-draft$/, ""),
   title: old.title,
 };
-for (const k of ["eyebrow", "versionNote", "start"]) if (old[k]) out[k] = old[k];
+for (const k of ["eyebrow", "start"]) if (old[k]) out[k] = old[k];
 out.items = items;
 out.worksheet = worksheet;
 out.prompts = prompts;

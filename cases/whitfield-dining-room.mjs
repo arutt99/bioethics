@@ -13,9 +13,8 @@
 export default {
   schemaVersion: 2,
   id: "whitfield-dining-room",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Miss Whitfield and the Dining Room",
-  versionNote: "Draft 0.1. Some facts and the four cards in Step 3 are still being reviewed.",
   toolkit: 1,
   labels: { worksheet: "Steps", section: "Step" },
 

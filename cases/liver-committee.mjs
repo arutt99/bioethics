@@ -14,9 +14,8 @@
 export default {
   schemaVersion: 2,
   id: "liver-committee",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Three Candidates for the Liver List",
-  versionNote: "Draft 0.1. The medical background needs a clinician's check, and the program's policy is invented for this case.",
   labels: { worksheet: "The five questions", section: "Question" },
 
   start: {
@@ -248,7 +247,7 @@ export default {
     "program-policy": {
       kind: "policy",
       title: "Program policy: psychosocial criteria for listing",
-      bandLabel: "Program policy",
+      bandLabel: "Program policy (invented for this case)",
       summary: "The criteria the selection committee is supposed to apply.",
       sections: [
         {

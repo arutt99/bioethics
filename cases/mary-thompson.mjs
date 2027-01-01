@@ -9,10 +9,8 @@
 export default {
   schemaVersion: 2,
   id: "mary-thompson",
-  version: "0.2-draft",
+  version: "0.2",
   title: "Mary and Dr. Thompson",
-  versionNote:
-    "Draft 0.1. The medical background, the law summary and the professional code still need checking before this case is used in class.",
   start: {
     heading: "Mary and Dr. Thompson",
     lead:

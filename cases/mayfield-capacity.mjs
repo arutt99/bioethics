@@ -14,9 +14,8 @@
 export default {
   schemaVersion: 2,
   id: "mayfield-capacity",
-  version: "0.1-draft",
+  version: "0.1",
   title: "Ms. Mayfield and the Breathing Tube (Focus Case)",
-  versionNote: "Draft 0.1. The medical background needs a clinician's check, and the hospital policy is invented for this case.",
   labels: { worksheet: "The three questions", section: "Question" },
 
   start: {
@@ -125,7 +124,7 @@ export default {
     "capacity-policy": {
       kind: "policy",
       title: "Hospital policy: assessing decision-making capacity",
-      bandLabel: "Hospital policy",
+      bandLabel: "Hospital policy (invented for this case)",
       summary: "Who decides capacity here, and what happens when clinicians disagree.",
       sections: [
         {
